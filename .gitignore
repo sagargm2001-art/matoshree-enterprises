@@ -1,0 +1,6 @@
+# build output (GitHub Actions builds and publishes it to the gh-pages branch)
+dist/
+node_modules/
+*.log
+.DS_Store
+Thumbs.db

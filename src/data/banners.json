@@ -1,0 +1,45 @@
+{
+  "banner-collage": {
+    "width": 1536,
+    "height": 1024,
+    "widths": [
+      480,
+      800,
+      1200,
+      1536
+    ]
+  },
+  "banner-marathi": {
+    "width": 1983,
+    "height": 793,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      1983
+    ]
+  },
+  "banner-services-1": {
+    "width": 1672,
+    "height": 941,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      1672
+    ]
+  },
+  "banner-services-2": {
+    "width": 1672,
+    "height": 941,
+    "widths": [
+      480,
+      800,
+      1200,
+      1600,
+      1672
+    ]
+  }
+}

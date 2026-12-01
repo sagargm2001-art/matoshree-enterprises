@@ -1,0 +1,139 @@
+{
+  "_readme": "Business details used on every page. Anything listed in _toConfirm must be checked with the owner before launch.",
+  "_toConfirm": [
+    "hours (sample values below)",
+    "since (old site says 2015)",
+    "centreId (Aaple Sarkar centre / VLE ID). The site now shows the Aaple Sarkar + Maha e-Seva Kendra logo, so confirm the centre is authorised to use it",
+    "email (old site uses mssetu.gov@gmail.com, which looks like a government address; use a domain email instead)",
+    "geo (exact map coordinates of the shop)",
+    "googleReviewUrl (from the Google Business Profile > Ask for reviews)",
+    "branches (Kalachowki branch taken from the owner's banner: confirm address, hours and whether to list it)",
+    "banners: three of the four old banners show the State Emblem of India / Maharashtra Govt seal; ask the designer for versions without them before launch",
+    "stats (figures from the old website): confirm they come from the centre's records, then update them and asOf every few months"
+  ],
+  "name": "Tuljabhavani Enterprises",
+  "descriptor": "Aaple Sarkar Seva Kendra, Worli",
+  "url": "https://tuljabhavanienterprises.in",
+  "phoneDisplay": "98929 20688",
+  "phoneE164": "+919892920688",
+  "whatsapp": "919892920688",
+  "email": null,
+  "centreId": null,
+  "since": 2015,
+  "stats": {
+    "_note": "Shown on the home and About pages, counting up on scroll. 'years' is worked out from 'since' (calendar years served, 2015–2026 = 12), so it updates itself each January.",
+    "asOf": "December 2026",
+    "items": [
+      { "value": 5320, "label": "Certificates issued", "labelMr": "प्रमाणपत्रे दिली", "icon": "doc" },
+      { "value": 4210, "label": "Happy citizens", "labelMr": "समाधानी नागरिक", "icon": "users" },
+      { "value": "years", "label": "Years of service", "labelMr": "वर्षांची सेवा", "icon": "award" },
+      { "value": 8500, "label": "Government services processed", "labelMr": "सरकारी सेवा पूर्ण", "icon": "check" }
+    ]
+  },
+  "address": {
+    "line1": "Shop No. 7, Ground Floor, A Wing, Parel Shivneri CHS",
+    "line2": "Kasturba Gandhi Nagar, Dainik Shivner Marg",
+    "locality": "Worli",
+    "city": "Mumbai",
+    "region": "Maharashtra",
+    "postalCode": "400018",
+    "country": "IN"
+  },
+  "geo": null,
+  "mapsQuery": "Tuljabhavani Enterprises, Parel Shivneri CHS, Worli, Mumbai 400018",
+  "googleReviewUrl": null,
+  "hours": {
+    "confirmed": false,
+    "timezone": "Asia/Kolkata",
+    "week": [
+      {
+        "day": "Monday",
+        "open": "10:00",
+        "close": "19:00"
+      },
+      {
+        "day": "Tuesday",
+        "open": "10:00",
+        "close": "19:00"
+      },
+      {
+        "day": "Wednesday",
+        "open": "10:00",
+        "close": "19:00"
+      },
+      {
+        "day": "Thursday",
+        "open": "10:00",
+        "close": "19:00"
+      },
+      {
+        "day": "Friday",
+        "open": "10:00",
+        "close": "19:00"
+      },
+      {
+        "day": "Saturday",
+        "open": "10:00",
+        "close": "19:00"
+      },
+      {
+        "day": "Sunday",
+        "open": null,
+        "close": null
+      }
+    ]
+  },
+  "languages": [
+    "Marathi",
+    "Hindi",
+    "English"
+  ],
+  "categories": {
+    "cert": {
+      "name": "Certificates",
+      "nameMr": "प्रमाणपत्रे"
+    },
+    "biz": {
+      "name": "Business & licences",
+      "nameMr": "व्यवसाय व परवाने"
+    },
+    "legal": {
+      "name": "Property & legal",
+      "nameMr": "मालमत्ता व कायदेशीर"
+    },
+    "id": {
+      "name": "ID & transport",
+      "nameMr": "ओळखपत्र व वाहन"
+    },
+    "other": {
+      "name": "Insurance & schemes",
+      "nameMr": "विमा व योजना"
+    }
+  },
+  "branches": [
+    {
+      "name": "Branch office, Kalachowki",
+      "line1": "Building No. 11, Abhyudaya Nagar",
+      "locality": "Kalachowki",
+      "city": "Mumbai",
+      "postalCode": "400033"
+    }
+  ],
+  "banners": {
+    "home": [
+      {
+        "name": "banner-services-1",
+        "alt": "Aaple Sarkar Seva Kendra – Tuljabhavani Enterprises, Worli, Mumbai. Services: domicile, income, caste, non-creamy layer and EWS certificates, senior citizen and heirship certificates, gazette name change, passport, Shop Act / Gumasta licence, Udyam and marriage registration, PAN card, DSC and property card. Main office Worli, branch office Kalachowki. Call or WhatsApp 98929 20688."
+      },
+      {
+        "name": "banner-services-2",
+        "alt": "Tuljabhavani Enterprises – government documentation and online services centre in Worli, Mumbai. Domicile, income, caste, NCL, EWS, passport, gazette name change, Shop Act, Udyam, marriage and senior citizen certificates and more. Call now on 98929 20688 or WhatsApp."
+      }
+    ],
+    "about": {
+      "name": "banner-marathi",
+      "alt": "आपले सरकार सेवा केंद्र – Tuljabhavani Enterprises: domicile, income, caste, non-creamy layer, EWS and heirship certificates, gazette name change, Shop Act / Gumasta licence and passport assistance. Call or WhatsApp 98929 20688. Shop No. 7, Parel Shivneri CHS, Kasturba Gandhi Nagar, Worli, Mumbai 400018.",
+      "caption": "Our centre in Worli"
+    }
+  }
+}
