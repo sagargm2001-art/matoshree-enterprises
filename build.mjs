@@ -281,6 +281,80 @@ ${groups.map((g) => `<section class="desk-panel" id="panel-${g.key}" data-panel=
 </div>`;
 };
 
+/* ---------------- feature assets: hashed JS/CSS files, loaded only on the pages that use them ---------------- */
+const featureFiles = {};
+const asset = (name, ext, content) => { const rel = `assets/${name}.${sha(content, "hex").slice(0, 10)}.${ext}`; featureFiles[rel] = content; return "/" + rel; };
+
+/* ---------------- service card deck (home) ----------------
+   Every service as a certificate-style card. src/deck.js turns the row into a swipeable stack (phones) or a
+   coverflow (wide screens); tap a card to flip it for the document list and a WhatsApp button.
+   Without JS it is a scroll-snap row of card links. The crest and seal are the centre's own marks, not government ones. */
+const deckHead = () => `<link rel="stylesheet" href="${asset("deck", "css", minCss(readFileSync(join(SRC, "deck.css"), "utf8")))}">\n<script src="${asset("deck", "js", readFileSync(join(SRC, "deck.js"), "utf8"))}" defer></script>`;
+const deck = () => {
+  const order = [...services.filter((s) => s.popular), ...services.filter((s) => !s.popular)];
+  const f1 = (n) => n.toFixed(1);
+  // seal: a serrated wax rosette; crest: "TE" monogram between two leaf sprigs
+  const star = Array.from({ length: 48 }, (_, k) => { const a = (Math.PI * k) / 24 - Math.PI / 2, r = k % 2 ? 28.6 : 31.5; return `${f1(40 + r * Math.cos(a))},${f1(40 + r * Math.sin(a))}`; }).join(" ");
+  const leaves = [-1, 1].flatMap((side) => [0, 1, 2, 3, 4].map((k) => {
+    const t = ((28 + k * 26) * Math.PI) / 180, x = 36 + side * 21 * Math.sin(t), y = 25 + 21 * Math.cos(t);
+    const ang = (Math.atan2(-Math.sin(t), side * Math.cos(t)) * 180) / Math.PI + side * 22;
+    return `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="4.6" ry="1.9" transform="rotate(${f1(ang)} ${f1(x)} ${f1(y)})"/>`;
+  })).join("");
+  const defs = `<svg class="sprite" width="0" height="0" aria-hidden="true"><defs>
+<radialGradient id="dk-wax" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#f7934a"/><stop offset=".5" stop-color="#d9541a"/><stop offset="1" stop-color="#9c3208"/></radialGradient>
+<path id="dk-top" d="M23 40a17 17 0 0 1 34 0"/><path id="dk-bot" d="M19.5 40a20.5 20.5 0 0 0 41 0"/>
+<symbol id="dk-seal" viewBox="0 0 80 100"><path d="M27 56 15 96l8.5-6 7 8.5L39 61z" fill="#9c3208"/><path d="M53 56l12 40-8.5-6-7 8.5L41 61z" fill="#c2410c"/><polygon points="${star}" fill="url(#dk-wax)"/><circle cx="40" cy="40" r="24.5" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width=".8"/><circle cx="40" cy="40" r="14.2" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width=".6" stroke-dasharray="1 1.5"/><g font-family="Georgia,serif" font-size="5.4" font-weight="700" letter-spacing="1" fill="#fff"><text><textPath href="#dk-top" startOffset="50%" text-anchor="middle">CHECKED</textPath></text><text><textPath href="#dk-bot" startOffset="50%" text-anchor="middle">TULJABHAVANI</textPath></text></g><path d="M33.5 40.5l4.6 4.6 9-9.6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="dk-crest" viewBox="0 0 72 50"><g fill="currentColor">${leaves}</g><circle cx="36" cy="25" r="16.5" fill="#12306b"/><circle cx="36" cy="25" r="13.8" fill="none" stroke="#ffc928" stroke-width=".9"/><circle cx="36" cy="25" r="18.6" fill="none" stroke="currentColor" stroke-width=".8" stroke-dasharray="1.2 1.6"/><text x="36" y="29.6" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="700" fill="#fff" letter-spacing=".6">TE</text></symbol>
+</defs></svg>`;
+  const card = (s, i) => {
+    const cat = site.categories[s.category], no = String(i + 1).padStart(2, "0"), id = `dk-${s.slug}`;
+    // as many documents as fit on the back (about 38 characters a line, at most 2 lines each)
+    const shown = [];
+    for (let lines = 0, k = 0; k < s.documents.length && shown.length < 5; k++) {
+      const l = Math.min(2, Math.ceil(s.documents[k].length / 38));
+      if (lines + l > 7 || (lines + l) * 17.3 + (shown.length + 1) * 13 > 158) break;
+      shown.push(s.documents[k]); lines += l;
+    }
+    const more = s.documents.length - shown.length;
+    const size = s.name.length > 34 ? " dc-xl" : s.name.length > 24 ? " dc-l" : "";
+    const fee = s.fee != null ? `₹${Number(s.fee).toLocaleString("en-IN")}+` : "Ask us";
+    const msg = wa(`Hello ${site.name}, I need help with ${s.name}. Please tell me the documents and fee.`);
+    return `<li class="dcard" data-c="${s.category}" data-pop="${s.popular ? 1 : 0}" data-name="${esc(s.name)}" data-docs="${s.documents.length}"><div class="dcard-in">
+<a class="dcard-face dcard-front" href="${svcUrl(s)}" draggable="false"><div class="dc-frame">
+<div class="dc-top"><span>${esc(cat.name)}</span><span class="dc-no">Nº ${no}</span></div>
+<svg class="dc-crest" aria-hidden="true"><use href="#dk-crest"/></svg>
+<h3 class="dc-name${size}">${esc(s.name)}</h3><p class="dc-mr" lang="mr">${esc(s.nameMr)}</p>
+<div class="dc-rule" aria-hidden="true"></div>
+<div class="dc-facts"><p><b>${s.documents.length}</b>documents</p><p><b>${fee}</b>fee</p>${s.processingTime ? `<p><b>${esc(s.processingTime)}</b>time</p>` : ""}</div>
+<p class="dc-sum">${esc(s.summary)}</p>
+<div class="dc-foot"><p class="dc-sign"><span aria-hidden="true">Tuljabhavani</span>Tuljabhavani Enterprises · Worli</p><svg class="dc-seal" aria-hidden="true"><use href="#dk-seal"/></svg></div>
+</div></a>
+<div class="dcard-face dcard-back" id="${id}" hidden><div class="dc-frame">
+<div class="dc-top"><span lang="mr">आवश्यक कागदपत्रे</span><span class="dc-no">Nº ${no}</span></div>
+<h4 class="dc-bh">Documents you need</h4><p class="dc-bfor">for ${esc(s.name)}</p>
+<ul class="dc-docs">${shown.map((d) => `<li>${esc(d)}</li>`).join("")}</ul>
+${more > 0 ? `<p class="dc-more">+ ${more} more on the full checklist</p>` : ""}
+<div class="dc-acts"><a class="btn btn-wa btn-sm" href="${msg}" ${ext}>${ic("whatsapp")}WhatsApp us<span class="sr"> about ${esc(s.name)}</span></a><div><a class="btn btn-ghost btn-sm" href="${svcUrl(s)}">Full checklist<span class="sr"> for ${esc(s.name)}</span></a><button class="btn btn-ghost btn-sm" type="button" data-flip>Flip back</button></div></div>
+</div></div>
+</div></li>`;
+  };
+  const chips = [["all", "All", order.length], ["popular", "Popular", order.filter((s) => s.popular).length], ...Object.entries(site.categories).map(([k, c]) => [k, c.name, services.filter((s) => s.category === k).length])];
+  return `${defs}
+<div class="deck" data-deck>
+<div class="deck-chips" role="group" aria-label="Show cards for" data-js hidden>${chips.map(([k, t, n], i) => `<button class="deck-chip" type="button" data-f="${k}" data-c="${k}" aria-pressed="${i === 0}">${esc(t)}<span>${n}</span></button>`).join("")}</div>
+<ol class="deck-track" aria-label="Service cards">${order.map(card).join("")}</ol>
+<p class="deck-hint" aria-hidden="true" data-js hidden>Swipe for more ${ic("arrow")}</p>
+<div class="deck-bar" data-js hidden>
+<button class="deck-nav deck-prev" type="button" aria-label="Previous card">${ic("arrow")}</button>
+<div class="deck-meter"><p class="deck-count" aria-live="polite"><b data-n>1</b> / <span data-t>${order.length}</span><span class="sr" data-now></span></p><div class="deck-progress" aria-hidden="true"><i></i></div></div>
+<button class="deck-nav deck-next" type="button" aria-label="Next card">${ic("arrow")}</button>
+</div>
+<div class="deck-tools" data-js hidden><button class="btn btn-ghost btn-sm" type="button" data-flipcur>Flip card</button><button class="btn btn-ghost btn-sm" type="button" data-shuffle>Shuffle</button></div>
+<p class="deck-tip" data-js hidden><span class="tip-touch">Swipe for more. Tap a card to see the documents.</span><span class="tip-mouse">Drag, use the arrows or the ← → keys. Click a card to flip it.</span></p>
+</div>
+<p class="desk-foot deck-foot"><a href="/services">View all ${services.length} services as a list</a> · Can't find yours? <a href="${waGeneral}" ${ext}>Ask us on WhatsApp</a></p>`;
+};
+
 const hoursTable = () => `<table class="hours"><caption class="sr">Opening hours</caption><tbody>${site.hours.week.map((d) => `<tr data-day="${d.day}"><th scope="row">${d.day}</th><td>${d.open ? `${nice(d.open)} – ${nice(d.close)}` : "Closed"}</td></tr>`).join("")}</tbody></table>${site.hours.confirmed ? "" : '<p class="note">Hours are being confirmed. Please call before visiting.</p>'}`;
 
 const branchHtml = () => branches.map((b) => `<p class="branch"><strong>${esc(b.name)}</strong>${esc(b.line1)}, ${esc(b.locality)}, ${esc(b.city)} ${esc(b.postalCode)}</p>`).join("");
@@ -355,7 +429,7 @@ emit("/", "index.html", {
   title: `Aaple Sarkar Seva Kendra in Worli | ${site.name}`,
   description: `Caste, income, domicile, PAN, passport, Gumasta and 20+ government services in Worli, Mumbai. Documents checked, filed and followed up. Call ${site.phoneDisplay}.`,
   schema: [business, faqSchema],
-  head: site.banners?.home?.length ? preloadBanner(site.banners.home[0]) : "",
+  head: (site.banners?.home?.length ? preloadBanner(site.banners.home[0]) : "") + deckHead(),
   body: `
 ${carousel(site.banners?.home || [])}
 <section class="hero"><div class="wrap hero-grid">
@@ -377,9 +451,9 @@ ${carousel(site.banners?.home || [])}
 </div>
 </div></section>
 ${statsBand()}
-<section class="sec" id="services" aria-labelledby="services-h"><div class="wrap">
-<div class="sec-head"><div><p class="kicker">Services</p><h2 id="services-h">Everything we help with</h2></div><p>Pick a category, then open a service to see its document checklist.</p></div>
-${desk({ search: false, level: 3 })}
+<section class="sec deck-sec" id="services" aria-labelledby="services-h"><div class="wrap">
+<div class="sec-head"><div><p class="kicker">Services</p><h2 id="services-h">Everything we help with</h2></div><p>Swipe through our ${services.length} service cards. Tap one to see the documents you need.</p></div>
+${deck()}
 </div></section>
 
 <section class="sec sec-alt" id="how" aria-labelledby="how-h"><div class="wrap">
@@ -607,6 +681,7 @@ if (existsSync(STATIC)) {
   warnings.push("src/static missing: run `node tools/make-images.mjs` to create og.png and icons.");
 }
 for (const { rel, buf } of Object.values(bannerFiles)) write(rel, buf);
+for (const [rel, content] of Object.entries(featureFiles)) write(rel, content);
 if (PAGES_URL) {
   copyFileSync(join(OUT, "services.html"), join(OUT, "services", "index.html")); // serves /services/
   write(".nojekyll", ""); // publish files exactly as built

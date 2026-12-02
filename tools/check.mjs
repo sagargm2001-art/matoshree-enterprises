@@ -51,6 +51,8 @@ const pairs = {
   buttons: [["white on navy", "#ffffff", "#12306b"], ["white on WhatsApp green", "#ffffff", "#13703a"], ["white on dark saffron", "#ffffff", "#c2410c"], ["navy on yellow", "#0b1f4a", "#ffc928"], ["CTA card text", "#dbe3f2", "#12306b"]],
   topbar: [["white on saffron end", "#ffffff", "#c2410c"], ["white on saffron mid", "#ffffff", "#a1430f"], ["white on green mid", "#ffffff", "#1f6b37"], ["white on green end", "#ffffff", "#15803d"]],
   footer: [["footer text", "#d6deeb", "#0b1f4a"], ["footer headings", "#ffb27a", "#0b1f4a"], ["footer note", "#b8c4da", "#0b1f4a"], ["footer links", "#ffffff", "#0b1f4a"]],
+  // service card deck (home): text on the cream card paper, worst case = the darker paper edge #f5e8cf
+  deck: [["card name navy on paper", "#12306b", "#f5e8cf"], ["card muted on paper", "#4a5873", "#f5e8cf"], ["certificates text on paper", "#b34100", "#f5e8cf"], ["business text on paper", "#13703a", "#f5e8cf"], ["property text on paper", "#12306b", "#f5e8cf"], ["ID text on paper", "#5b2a86", "#f5e8cf"], ["insurance text on paper", "#0c5f68", "#f5e8cf"], ["card body text on paper", "#0f1f3d", "#f5e8cf"], ["swipe hint", "#ffffff", "#0b1f4a"], ["chip count on pressed chip", "#ffffff", "#c2410c"]],
   // stat cards: navy-deep + 9% white (hover state, the lightest case) = #213359
   stats: [["stats Marathi line", "#ffb27a", "#0b1f4a"], ["stat label", "#e9eef7", "#213359"], ["stat Marathi label", "#b8c4da", "#213359"], ["stats note", "#b8c4da", "#0b1f4a"]],
 };
