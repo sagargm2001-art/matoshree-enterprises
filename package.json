@@ -1,8 +1,8 @@
 {
-  "name": "tuljabhavani-site",
+  "name": "matoshree-enterprises-site",
   "private": true,
   "type": "module",
-  "description": "Static website for tuljabhavanienterprises.in. No dependencies.",
+  "description": "Static website for Matoshree Enterprises, Parel, Mumbai. No dependencies.",
   "scripts": {
     "build": "node build.mjs",
     "check": "node tools/check.mjs",

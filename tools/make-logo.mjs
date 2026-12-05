@@ -1,5 +1,5 @@
-// Prepares the Aaple Sarkar / Maha e-Seva Kendra logo (the one the old site used) for the web, with headless Chrome.
-// Input:  src/brand/logo-original.png   (old site: /admin/assets/images/logo/1759816423aaple-sarkar.png)
+// Prepares the Aaple Sarkar / Maha e-Seva Kendra logo for the web, with headless Chrome.
+// Input:  src/brand/logo-original.png
 // Output: src/static/logo/logo-<w>.webp  responsive copies for the header and footer
 //         src/brand/logo.png             trimmed full-size PNG (make-images uses it for og.png and the app icons)
 //         src/brand/logo-mark.png        only the tricolour "e" symbol, for sizes where the full logo is unreadable (favicon)

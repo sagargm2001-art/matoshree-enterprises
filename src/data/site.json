@@ -1,46 +1,41 @@
 {
   "_readme": "Business details used on every page. Anything listed in _toConfirm must be checked with the owner before launch.",
   "_toConfirm": [
-    "hours (sample values below)",
-    "since (old site says 2015)",
-    "centreId (Aaple Sarkar centre / VLE ID). The site now shows the Aaple Sarkar + Maha e-Seva Kendra logo, so confirm the centre is authorised to use it",
-    "email (old site uses mssetu.gov@gmail.com, which looks like a government address; use a domain email instead)",
-    "geo (exact map coordinates of the shop)",
-    "googleReviewUrl (from the Google Business Profile > Ask for reviews)",
-    "branches (Kalachowki branch taken from the owner's banner: confirm address, hours and whether to list it)",
-    "banners: three of the four old banners show the State Emblem of India / Maharashtra Govt seal; ask the designer for versions without them before launch",
-    "stats (figures from the old website): confirm they come from the centre's records, then update them and asOf every few months"
+    "url: matoshreeenterprises.in is a placeholder. Register the domain (or pick another) and set it here; it is used for canonical links, the sitemap and link previews",
+    "hours: Google shows 'closes 9 PM'. The opening time (10 am) and the closed day (Sunday) are guesses; confirm them, then set hours.confirmed = true",
+    "phone / whatsapp: 070451 32313 is the number on Google and the FSSAI banner. The other banners also list 75064 64355, 91527 40070 and 99873 15956; confirm which number takes calls and WhatsApp",
+    "since: the year the centre opened (not known yet). Leave it null to hide 'since …' everywhere",
+    "centreId (Aaple Sarkar centre / CSC VLE ID). The site shows the Aaple Sarkar + Maha e-Seva Kendra logo and the banners say 'Aple Sarkar Kendra (CSC Center)', so confirm the centre is authorised",
+    "email: a domain email once the domain is registered",
+    "geo (exact map coordinates of the shop) and googleReviewUrl (Google Business Profile > Ask for reviews)",
+    "banners: the Aadhaar banner shows the State Emblem of India on its sample card; ask the designer for a version without it",
+    "stats: none yet. Add figures only from the centre's own records (see README)"
   ],
-  "name": "Tuljabhavani Enterprises",
-  "descriptor": "Aaple Sarkar Seva Kendra, Worli",
-  "url": "https://tuljabhavanienterprises.in",
-  "phoneDisplay": "98929 20688",
-  "phoneE164": "+919892920688",
-  "whatsapp": "919892920688",
+  "name": "Matoshree Enterprises",
+  "shortName": "Matoshree",
+  "monogram": "ME",
+  "descriptor": "Aaple Sarkar Seva Kendra, Parel",
+  "url": "https://matoshreeenterprises.in",
+  "urlConfirmed": false,
+  "phoneDisplay": "70451 32313",
+  "phoneE164": "+917045132313",
+  "whatsapp": "917045132313",
   "email": null,
   "centreId": null,
-  "since": 2015,
-  "stats": {
-    "_note": "Shown on the home and About pages, counting up on scroll. 'years' is worked out from 'since' (calendar years served, 2015–2026 = 12), so it updates itself each January.",
-    "asOf": "December 2026",
-    "items": [
-      { "value": 5320, "label": "Certificates issued", "labelMr": "प्रमाणपत्रे दिली", "icon": "doc" },
-      { "value": 4210, "label": "Happy citizens", "labelMr": "समाधानी नागरिक", "icon": "users" },
-      { "value": "years", "label": "Years of service", "labelMr": "वर्षांची सेवा", "icon": "award" },
-      { "value": 8500, "label": "Government services processed", "labelMr": "सरकारी सेवा पूर्ण", "icon": "check" }
-    ]
-  },
+  "since": null,
   "address": {
-    "line1": "Shop No. 7, Ground Floor, A Wing, Parel Shivneri CHS",
-    "line2": "Kasturba Gandhi Nagar, Dainik Shivner Marg",
-    "locality": "Worli",
+    "line1": "Shop No. 5, Building No. 5, Parijat CHS",
+    "line2": "Jerbai Wadia Road, Nisarga Society, Bhoiwada",
+    "locality": "Parel",
     "city": "Mumbai",
     "region": "Maharashtra",
-    "postalCode": "400018",
+    "postalCode": "400012",
     "country": "IN"
   },
+  "landmark": "Opposite Indian Cancer Society",
+  "areasServed": ["Parel", "Bhoiwada", "Lalbaug", "Naigaon", "Sewri", "Dadar", "Mumbai"],
   "geo": null,
-  "mapsQuery": "Tuljabhavani Enterprises, Parel Shivneri CHS, Worli, Mumbai 400018",
+  "mapsQuery": "Matoshree Enterprises, Parijat CHS, Jerbai Wadia Road, Bhoiwada, Parel, Mumbai 400012",
   "googleReviewUrl": null,
   "hours": {
     "confirmed": false,
@@ -49,32 +44,32 @@
       {
         "day": "Monday",
         "open": "10:00",
-        "close": "19:00"
+        "close": "21:00"
       },
       {
         "day": "Tuesday",
         "open": "10:00",
-        "close": "19:00"
+        "close": "21:00"
       },
       {
         "day": "Wednesday",
         "open": "10:00",
-        "close": "19:00"
+        "close": "21:00"
       },
       {
         "day": "Thursday",
         "open": "10:00",
-        "close": "19:00"
+        "close": "21:00"
       },
       {
         "day": "Friday",
         "open": "10:00",
-        "close": "19:00"
+        "close": "21:00"
       },
       {
         "day": "Saturday",
         "open": "10:00",
-        "close": "19:00"
+        "close": "21:00"
       },
       {
         "day": "Sunday",
@@ -110,30 +105,28 @@
       "nameMr": "विमा व योजना"
     }
   },
-  "branches": [
-    {
-      "name": "Branch office, Kalachowki",
-      "line1": "Building No. 11, Abhyudaya Nagar",
-      "locality": "Kalachowki",
-      "city": "Mumbai",
-      "postalCode": "400033"
-    }
-  ],
+  "branches": [],
   "banners": {
+    "_note": "Posters from the owner (D:\\matoshree). Originals in src/banners-src; run `node tools/make-banners.mjs` after changing one. 'review' adds a pre-launch warning to the build.",
     "home": [
       {
-        "name": "banner-services-1",
-        "alt": "Aaple Sarkar Seva Kendra – Tuljabhavani Enterprises, Worli, Mumbai. Services: domicile, income, caste, non-creamy layer and EWS certificates, senior citizen and heirship certificates, gazette name change, passport, Shop Act / Gumasta licence, Udyam and marriage registration, PAN card, DSC and property card. Main office Worli, branch office Kalachowki. Call or WhatsApp 98929 20688."
+        "name": "matoshree-certificates",
+        "alt": "Matoshree Enterprises: government certificates for students (विद्यार्थ्यांसाठी शासकीय दाखले व प्रमाणपत्र सेवा). Certificates needed for college admission and scholarships: income, domicile, caste, caste validity, non-creamy layer, EWS and gap certificates. Help with MahaDBT scholarship applications, online forms and document checking. Shop No. 5, Parijat SRA Co-operative Housing Society, Jerbai Wadia Road, Parel, Bhoiwada, Mumbai 400012. Contact 75064 64355 / 99873 15956."
       },
       {
-        "name": "banner-services-2",
-        "alt": "Tuljabhavani Enterprises – government documentation and online services centre in Worli, Mumbai. Domicile, income, caste, NCL, EWS, passport, gazette name change, Shop Act, Udyam, marriage and senior citizen certificates and more. Call now on 98929 20688 or WhatsApp."
+        "name": "aadhaar-services",
+        "alt": "Aadhaar service available at Matoshree Enterprises, Aple Sarkar Kendra (CSC Center): new Aadhaar enrolment, Aadhaar update and correction, address, mobile number, email and biometric update, Aadhaar download and print, and linking with PAN, bank and mobile. Carry original documents and your Aadhaar-registered mobile. Shop No. 5, Parijat Building, near Bhoiwada BEST Colony, Parel, Mumbai 400012. Contact 75064 64355 / 91527 40070.",
+        "review": "The Aadhaar banner shows the State Emblem of India on its sample Aadhaar card: ask the designer for a version without it."
+      },
+      {
+        "name": "fssai-food-licence",
+        "alt": "Get your FSSAI food licence: make your food business safe, legal and trusted. For manufacturing units, restaurants, hotels and retail outlets, with hassle-free documentation and guidance at every step. Mobile 70451 32313. Shop No. 5, Parijat SRA Co-operative Housing Society, Jerbai Wadia Road, Parel, Bhoiwada, Mumbai 400012."
       }
     ],
     "about": {
-      "name": "banner-marathi",
-      "alt": "आपले सरकार सेवा केंद्र – Tuljabhavani Enterprises: domicile, income, caste, non-creamy layer, EWS and heirship certificates, gazette name change, Shop Act / Gumasta licence and passport assistance. Call or WhatsApp 98929 20688. Shop No. 7, Parel Shivneri CHS, Kasturba Gandhi Nagar, Worli, Mumbai 400018.",
-      "caption": "Our centre in Worli"
+      "name": "matoshree-certificates",
+      "alt": "Matoshree Enterprises poster: income, domicile, caste, caste validity, non-creamy layer, EWS and gap certificates for college admission and MahaDBT scholarships, with guidance for students and parents. Shop No. 5, Parijat SRA CHS, Jerbai Wadia Road, Parel, Bhoiwada, Mumbai 400012.",
+      "caption": "Certificates for college admission and scholarships"
     }
   }
 }

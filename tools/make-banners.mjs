@@ -1,4 +1,4 @@
-// Converts the banner originals in src/banners-src/*.png into responsive WebP files using headless Chrome
+// Converts the banner originals in src/banners-src/*.{png,jpg,webp} into responsive WebP files using headless Chrome
 // (no image libraries needed). Output: src/static/banners/<name>-<width>.webp + src/data/banners.json
 // Usage: node tools/make-banners.mjs    (re-run whenever a banner in src/banners-src changes)
 import { createServer } from "node:http";
@@ -19,7 +19,9 @@ const CHROME = [process.env.CHROME_PATH, "C:/Program Files/Google/Chrome/Applica
   .find((p) => p && existsSync(p));
 if (!CHROME) throw new Error("Chrome/Edge not found. Set CHROME_PATH.");
 
-const files = readdirSync(SRC).filter((f) => /\.(png|jpe?g)$/i.test(f));
+const TYPES = { png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", webp: "image/webp" };
+const files = readdirSync(SRC).filter((f) => TYPES[f.split(".").pop().toLowerCase()]);
+if (!files.length) throw new Error(`No PNG, JPEG or WebP files in ${SRC}`); // never wipe the output for nothing
 const page = `<!doctype html><meta charset="utf-8"><body><script>
 (async () => {
   const files = ${JSON.stringify(files)}, widths = ${JSON.stringify(WIDTHS)}, out = {};
@@ -56,7 +58,7 @@ const server = createServer((req, res) => {
   if (req.url.startsWith("/src/")) {
     const f = join(SRC, decodeURIComponent(req.url.slice(5)));
     if (!f.startsWith(SRC) || !existsSync(f)) { res.writeHead(404); return res.end(); }
-    res.writeHead(200, { "Content-Type": f.endsWith(".png") ? "image/png" : "image/jpeg" });
+    res.writeHead(200, { "Content-Type": TYPES[f.split(".").pop().toLowerCase()] });
     return res.end(readFileSync(f));
   }
   res.writeHead(200, { "Content-Type": "text/html; charset=utf-8" }); res.end(page);

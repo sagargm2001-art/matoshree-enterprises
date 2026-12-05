@@ -55,7 +55,7 @@ shot("og", 1200, 630, `
   <div style="position:relative;margin-top:22px;font:500 28px/1.4 ${font};opacity:.85">सरकारी प्रमाणपत्रे · परवाने · कायदेशीर कागदपत्रे</div>
   <div style="position:absolute;left:80px;bottom:64px;display:flex;gap:16px">
     <div style="background:#fff;color:#12306b;border-radius:16px;padding:16px 26px;font:700 28px/1 ${font}">Call / WhatsApp ${site.phoneDisplay}</div>
-    <div style="border:2px solid #ffffff66;border-radius:16px;padding:14px 24px;font:600 26px/1 ${font}">${count} services · since ${site.since}</div>
+    <div style="border:2px solid #ffffff66;border-radius:16px;padding:14px 24px;font:600 26px/1 ${font}">${count} services${site.since ? ` · since ${site.since}` : ` · ${site.address.locality}, ${site.address.city}`}</div>
   </div>
 </div>`);
 

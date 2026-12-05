@@ -1,4 +1,4 @@
-// Tuljabhavani Enterprises — progressive enhancement only. Every page works without this file.
+// Matoshree Enterprises — progressive enhancement only. Every page works without this file.
 // No innerHTML / eval anywhere, so the site can run under a strict CSP with Trusted Types.
 (() => {
   "use strict";
@@ -179,7 +179,7 @@
     const share = $("[data-share]", list);
     share && share.addEventListener("click", () => {
       const lines = boxes.map((b) => (b.checked ? "✅ " : "⬜ ") + b.closest("label").textContent.trim());
-      const msg = `Documents for ${list.dataset.name}\n\n${lines.join("\n")}\n\n${site.name}, Worli · Call/WhatsApp ${site.phone}\n${location.href}`;
+      const msg = `Documents for ${list.dataset.name}\n\n${lines.join("\n")}\n\n${site.name}, ${site.area} · Call/WhatsApp ${site.phone}\n${location.href}`;
       window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank", "noopener");
     });
     const print = $("[data-print]", list);
@@ -223,43 +223,60 @@
     });
   });
 
-  /* ---------- banner carousel (swipe works without JS; this adds arrows, dots, autoplay) ---------- */
+  /* ---------- banner carousel (swipe works without JS; this adds arrows, dots, autoplay) ----------
+     Slides may differ in width (posters on wide screens sit in one row). When every slide already fits,
+     the controls stay hidden and nothing auto-advances. */
   $$("[data-carousel]").forEach((car) => {
     const track = $(".car-track", car);
     const slides = $$(".car-slide", track);
     if (slides.length < 2) return;
-    $$("[data-js]", car).forEach((el) => { el.hidden = false; });
+    const controls = $$("[data-js]", car);
     const dots = $$(".car-dot", car);
     const pauseBtn = $(".car-pause", car);
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let index = 0, timer = null, hovering = false, visible = true, userPaused = reduce;
+    let index = 0, timer = null, hovering = false, visible = true, userPaused = reduce, scrolls = false;
+    const maxLeft = () => track.scrollWidth - track.clientWidth;
+    const leftOf = (i) => Math.min(slides[i].offsetLeft - slides[0].offsetLeft, maxLeft());
     const mark = (n) => {
       index = n;
       dots.forEach((d, k) => (k === n ? d.setAttribute("aria-current", "true") : d.removeAttribute("aria-current")));
     };
     const go = (n) => {
       const i = (n + slides.length) % slides.length;
-      track.scrollTo({ left: i * track.clientWidth, behavior: reduce ? "auto" : "smooth" });
+      track.scrollTo({ left: leftOf(i), behavior: reduce ? "auto" : "smooth" });
       mark(i);
+    };
+    const nearest = () => {
+      const x = track.scrollLeft;
+      if (x >= maxLeft() - 2) return slides.length - 1; // the last slides may be unable to reach the start edge
+      return slides.reduce((best, s, k) => (Math.abs(leftOf(k) - x) < Math.abs(leftOf(best) - x) ? k : best), 0);
     };
     let raf = 0;
     track.addEventListener("scroll", () => {
       cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => mark(Math.round(track.scrollLeft / Math.max(1, track.clientWidth))));
+      raf = requestAnimationFrame(() => mark(nearest()));
     }, { passive: true });
     const stop = () => { clearInterval(timer); timer = null; };
-    const start = () => { stop(); if (!userPaused && !hovering && visible) timer = setInterval(() => go(index + 1), 6000); };
+    const start = () => { stop(); if (scrolls && !userPaused && !hovering && visible) timer = setInterval(() => go(index + 1), 6000); };
+    const fit = () => {
+      scrolls = track.scrollWidth > track.clientWidth + 2;
+      controls.forEach((el) => { el.hidden = !scrolls; });
+      track.tabIndex = scrolls ? 0 : -1; // the posters are links, so a row that cannot scroll needs no extra tab stop
+      if (scrolls) track.scrollTo({ left: leftOf(index) }); else mark(0);
+      start();
+    };
     $(".car-prev", car).addEventListener("click", () => { go(index - 1); start(); });
     $(".car-next", car).addEventListener("click", () => { go(index + 1); start(); });
     dots.forEach((d, k) => d.addEventListener("click", () => { go(k); start(); }));
     const setPaused = (p) => { userPaused = p; pauseBtn.textContent = p ? "Play" : "Pause"; start(); };
-    setPaused(userPaused);
+    pauseBtn.textContent = userPaused ? "Play" : "Pause";
     pauseBtn.addEventListener("click", () => setPaused(!userPaused));
     car.addEventListener("pointerenter", () => { hovering = true; stop(); });
     car.addEventListener("pointerleave", () => { hovering = false; start(); });
     car.addEventListener("focusin", () => { hovering = true; stop(); });
     car.addEventListener("focusout", () => { hovering = false; start(); });
     track.addEventListener("keydown", (e) => {
+      if (!scrolls || e.target !== track) return;
       if (e.key === "ArrowRight") { e.preventDefault(); go(index + 1); }
       if (e.key === "ArrowLeft") { e.preventDefault(); go(index - 1); }
     });
@@ -267,8 +284,42 @@
       new IntersectionObserver(([en]) => { visible = en.isIntersecting; start(); }, { threshold: 0.3 }).observe(car);
     }
     document.addEventListener("visibilitychange", () => { visible = document.visibilityState === "visible"; start(); });
-    window.addEventListener("resize", () => track.scrollTo({ left: index * track.clientWidth }), { passive: true });
+    if ("ResizeObserver" in window) new ResizeObserver(() => fit()).observe(track);
+    else window.addEventListener("resize", fit, { passive: true });
+    fit();
   });
+
+  /* ---------- banner zoom: show the full poster in a dialog (without JS the link opens the image itself) ---------- */
+  const zooms = $$("[data-zoom]");
+  if (zooms.length && typeof HTMLDialogElement === "function") {
+    const dlg = document.createElement("dialog");
+    dlg.className = "zoom";
+    dlg.setAttribute("aria-label", "Banner, full size");
+    const shut = document.createElement("button");
+    shut.type = "button";
+    shut.className = "zoom-close";
+    shut.textContent = "Close";
+    const big = document.createElement("img");
+    big.decoding = "async";
+    dlg.append(shut, big);
+    document.body.append(dlg);
+    let opener = null;
+    shut.addEventListener("click", () => dlg.close());
+    dlg.addEventListener("click", (e) => { if (e.target === dlg || e.target === big) dlg.close(); });
+    dlg.addEventListener("close", () => { big.removeAttribute("src"); opener && opener.focus(); });
+    zooms.forEach((a) => a.addEventListener("click", (e) => {
+      if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; // let "open in new tab" work
+      e.preventDefault();
+      const small = $("img", a);
+      opener = a;
+      big.width = Number(small.getAttribute("width"));
+      big.height = Number(small.getAttribute("height"));
+      big.alt = small.alt;
+      big.src = a.href;
+      dlg.showModal();
+      shut.focus();
+    }));
+  }
 
   /* ---------- trust numbers: count up once when they scroll into view ---------- */
   // The real figure is already in the HTML (for search engines, no-JS and reduced motion); this only animates it.
@@ -305,7 +356,7 @@
     const box = btn.closest(".map");
     const f = document.createElement("iframe");
     f.src = btn.dataset.map;
-    f.title = "Map showing " + site.name + " in Worli";
+    f.title = "Map showing " + site.name + " in " + site.area;
     f.loading = "lazy";
     f.referrerPolicy = "no-referrer-when-downgrade";
     f.allowFullscreen = true;

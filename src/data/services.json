@@ -1,14 +1,13 @@
 [
   {
     "slug": "senior-citizen-certificate",
-    "oldSlug": null,
     "name": "Senior Citizen Certificate",
     "nameMr": "ज्येष्ठ नागरिक प्रमाणपत्र",
     "category": "cert",
     "keywords": "senior old age jyeshtha nagrik 60",
     "summary": "Proof of age for citizens 60+, for travel, medical and scheme concessions.",
     "intro": [
-      "The Senior Citizen Card is an official government document issued to citizens aged 60 years and above. It serves as proof of age and identity, enabling access to various government benefits, healthcare discounts, and travel concessions. At Tuljabhavani Enterprises, we help you apply for your Senior Citizen Card quickly and without any hassle."
+      "The Senior Citizen Card is an official government document issued to citizens aged 60 years and above. It serves as proof of age and identity, enabling access to various government benefits, healthcare discounts, and travel concessions. At Matoshree Enterprises, we help you apply for your Senior Citizen Card quickly and without any hassle."
     ],
     "documents": [
       "Recent Passport Size Photo",
@@ -43,7 +42,7 @@
         "heading": "How we help",
         "items": [],
         "paragraphs": [
-          "Our team at Tuljabhavani Enterprises assists you with form filling, document verification, and online submission. We ensure your Senior Citizen Card application is processed smoothly and without delays. You'll be guided at every step — from document preparation to final approval.",
+          "Our team at Matoshree Enterprises assists you with form filling, document verification, and online submission. We ensure your Senior Citizen Card application is processed smoothly and without delays. You'll be guided at every step — from document preparation to final approval.",
           "Visit us today and make your Senior Citizen Card application quick, simple, and stress-free."
         ]
       }
@@ -54,14 +53,13 @@
   },
   {
     "slug": "caste-certificate-document",
-    "oldSlug": null,
     "name": "Caste Certificate",
     "nameMr": "जात प्रमाणपत्र",
     "category": "cert",
     "keywords": "caste jaat jati sc st obc sbc nt vjnt",
     "summary": "SC, ST, OBC, SBC, NT and VJNT caste certificates for education, jobs and reservations.",
     "intro": [
-      "A Caste Certificate is an official document issued by the government to certify a person's caste. It is required for availing caste-based reservations, scholarships, educational benefits, and government jobs. Tuljabhavani Enterprises assists applicants in Mumbai and Maharashtra in obtaining SC/ST/OBC/SBC/NT/VJNT caste certificates efficiently and without hassle."
+      "A Caste Certificate is an official document issued by the government to certify a person's caste. It is required for availing caste-based reservations, scholarships, educational benefits, and government jobs. Matoshree Enterprises assists applicants in Mumbai and Maharashtra in obtaining SC/ST/OBC/SBC/NT/VJNT caste certificates efficiently and without hassle."
     ],
     "documents": [
       "Recent Passport Size Photo of the applicant",
@@ -97,7 +95,6 @@
   },
   {
     "slug": "caste-validity-certificate",
-    "oldSlug": "caste-validity-certificate-",
     "name": "Caste Validity Certificate",
     "nameMr": "जात वैधता प्रमाणपत्र",
     "category": "cert",
@@ -105,7 +102,7 @@
     "summary": "Verification of your caste certificate, needed for professional admissions and government jobs.",
     "intro": [
       "A Caste Validity Certificate is an essential government document that verifies the authenticity of your Caste Certificate. Obtaining Caste Validity is mandatory for securing reserved seats in professional courses (such as Engineering, Medical, and Pharmacy), applying for government scholarships, and availing reservation benefits in government jobs.",
-      "Tuljabhavani Enterprises assists you in completing the Caste Validity application process quickly, accurately, and hassle-free."
+      "Matoshree Enterprises assists you in completing the Caste Validity application process quickly, accurately, and hassle-free."
     ],
     "documents": [
       "Caste Certificate (original and copy)",
@@ -126,14 +123,13 @@
   },
   {
     "slug": "non-creamy-layer-certificate",
-    "oldSlug": null,
     "name": "Non-Creamy Layer Certificate",
     "nameMr": "नॉन-क्रिमीलेयर प्रमाणपत्र",
     "category": "cert",
     "keywords": "ncl non creamy layer obc",
     "summary": "For OBC applicants under the income limit, to claim OBC reservation.",
     "intro": [
-      "A Non-Creamy Layer Certificate is issued to individuals belonging to the OBC (Other Backward Classes) category whose family income is below the threshold set by the government. It is required to avail OBC reservations in education, government jobs, and other welfare schemes. Tuljabhavani Enterprises provides full support to ensure a smooth and timely application process for obtaining your Non-Creamy Layer Certificate."
+      "A Non-Creamy Layer Certificate is issued to individuals belonging to the OBC (Other Backward Classes) category whose family income is below the threshold set by the government. It is required to avail OBC reservations in education, government jobs, and other welfare schemes. Matoshree Enterprises provides full support to ensure a smooth and timely application process for obtaining your Non-Creamy Layer Certificate."
     ],
     "documents": [
       "Recent Passport Size Photo of the applicant",
@@ -163,14 +159,13 @@
   },
   {
     "slug": "ews-certificate-document",
-    "oldSlug": null,
     "name": "EWS Certificate",
     "nameMr": "ईडब्ल्यूएस प्रमाणपत्र",
     "category": "cert",
     "keywords": "ews economically weaker section",
     "summary": "Economically Weaker Section certificate for reservation in education and jobs.",
     "intro": [
-      "The EWS Certificate is issued to individuals and families who fall under the Economically Weaker Section criteria defined by the government. It is used for availing government reservations in education, scholarships, and various welfare schemes. Tuljabhavani Enterprises provides complete assistance for EWS certificate application in Mumbai and Maharashtra, ensuring a smooth and hassle-free process."
+      "The EWS Certificate is issued to individuals and families who fall under the Economically Weaker Section criteria defined by the government. It is used for availing government reservations in education, scholarships, and various welfare schemes. Matoshree Enterprises provides complete assistance for EWS certificate application in Mumbai and Maharashtra, ensuring a smooth and hassle-free process."
     ],
     "documents": [
       "Recent Passport Size Photo of the candidate",
@@ -202,14 +197,13 @@
   },
   {
     "slug": "income-certificate-document-education",
-    "oldSlug": null,
     "name": "Income Certificate (Education)",
     "nameMr": "उत्पन्न प्रमाणपत्र (शैक्षणिक)",
     "category": "cert",
     "keywords": "income utpanna dakhla scholarship college fee",
     "summary": "Family income proof for scholarships, fee concessions and quota admissions.",
     "intro": [
-      "The Income Certificate (Education) is an official document issued by the government to verify the annual income of a student's family. It is required for availing educational benefits, scholarships, fee concessions, and government quota admissions. Tuljabhavani Enterprises assists students and parents in Mumbai and Maharashtra with the entire application process, ensuring fast and hassle-free approval."
+      "The Income Certificate (Education) is an official document issued by the government to verify the annual income of a student's family. It is required for availing educational benefits, scholarships, fee concessions, and government quota admissions. Matoshree Enterprises assists students and parents in Mumbai and Maharashtra with the entire application process, ensuring fast and hassle-free approval."
     ],
     "documents": [
       "Aadhaar Card of Father / Son / Daughter",
@@ -237,14 +231,13 @@
   },
   {
     "slug": "income-certificate-document-medical",
-    "oldSlug": null,
     "name": "Income Certificate (Medical)",
     "nameMr": "उत्पन्न प्रमाणपत्र (वैद्यकीय)",
     "category": "cert",
     "keywords": "income utpanna medical hospital",
     "summary": "Income proof for hospital assistance and government health schemes.",
     "intro": [
-      "The Income Certificate (Medical) is an official document issued by the government to verify the income of an individual or family for medical purposes. It is required for availing medical benefits, subsidies, government healthcare schemes, and hospital assistance. Tuljabhavani Enterprises provides complete support for applying and obtaining your medical income certificate quickly and accurately."
+      "The Income Certificate (Medical) is an official document issued by the government to verify the income of an individual or family for medical purposes. It is required for availing medical benefits, subsidies, government healthcare schemes, and hospital assistance. Matoshree Enterprises provides complete support for applying and obtaining your medical income certificate quickly and accurately."
     ],
     "documents": [
       "Aadhaar Card of Applicant / Patient",
@@ -272,14 +265,13 @@
   },
   {
     "slug": "domicile-certificate-document",
-    "oldSlug": null,
     "name": "Domicile Certificate",
     "nameMr": "अधिवास प्रमाणपत्र",
     "category": "cert",
     "keywords": "domicile adhivas nationality maharashtra",
     "summary": "Proof that you are a resident of Maharashtra, for admissions and state jobs.",
     "intro": [
-      "The Domicile Certificate is an official government document certifying that a person is a resident of Maharashtra. It is required for government jobs, educational admissions, scholarships, and other state-specific benefits. Tuljabhavani Enterprises provides complete assistance to apply for and obtain your Domicile Certificate smoothly and efficiently."
+      "The Domicile Certificate is an official government document certifying that a person is a resident of Maharashtra. It is required for government jobs, educational admissions, scholarships, and other state-specific benefits. Matoshree Enterprises provides complete assistance to apply for and obtain your Domicile Certificate smoothly and efficiently."
     ],
     "documents": [
       "Birth Certificate of the applicant",
@@ -312,14 +304,13 @@
   },
   {
     "slug": "residence-certificate",
-    "oldSlug": null,
     "name": "Residence Certificate",
     "nameMr": "रहिवासी प्रमाणपत्र",
     "category": "cert",
     "keywords": "residence rahivasi address proof",
     "summary": "Official proof of your current address for admissions, banks and schemes.",
     "intro": [
-      "A Residence Certificate is an official document issued by the government to certify that an individual resides at a particular address. It is widely used for government schemes, school and college admissions, bank account openings, and other official purposes. Tuljabhavani Enterprises provides professional assistance in obtaining your Residence Certificate quickly and efficiently."
+      "A Residence Certificate is an official document issued by the government to certify that an individual resides at a particular address. It is widely used for government schemes, school and college admissions, bank account openings, and other official purposes. Matoshree Enterprises provides professional assistance in obtaining your Residence Certificate quickly and efficiently."
     ],
     "documents": [
       "Recent Passport Size Photo of the applicant",
@@ -348,14 +339,13 @@
   },
   {
     "slug": "heirship-certificate",
-    "oldSlug": null,
     "name": "Heirship Certificate",
     "nameMr": "वारस प्रमाणपत्र",
     "category": "cert",
     "keywords": "heirship legal heir waras",
     "summary": "Legal heir certificate for claiming bank accounts, property and insurance.",
     "intro": [
-      "A Heirship Certificate, also known as a Legal Heir Certificate, is an official document issued by the government to certify the legal heirs of a deceased person. It is required for claiming inheritance, bank accounts, property, insurance, and other legal purposes. Tuljabhavani Enterprises provides professional assistance in preparing and submitting applications to obtain your Heirship Certificate quickly and accurately."
+      "A Heirship Certificate, also known as a Legal Heir Certificate, is an official document issued by the government to certify the legal heirs of a deceased person. It is required for claiming inheritance, bank accounts, property, insurance, and other legal purposes. Matoshree Enterprises provides professional assistance in preparing and submitting applications to obtain your Heirship Certificate quickly and accurately."
     ],
     "documents": [
       "Death Certificate of the deceased",
@@ -384,14 +374,13 @@
   },
   {
     "slug": "digital-life-certificate",
-    "oldSlug": null,
     "name": "Digital Life Certificate",
     "nameMr": "डिजिटल हयात प्रमाणपत्र",
     "category": "cert",
     "keywords": "life certificate jeevan pramaan hayat pension",
     "summary": "Jeevan Pramaan for pensioners, done with a fingerprint scan. No pension office visit.",
     "intro": [
-      "A Digital Life Certificate, also known as Jeevan Pramaan, is an online certificate issued to pensioners to confirm their existence for continued pension payments. It eliminates the need for physical submission of life certificates and allows pensioners to submit their proof digitally through government-approved channels. Tuljabhavani Enterprises assists pensioners in creating and submitting their Digital Life Certificate safely and efficiently."
+      "A Digital Life Certificate, also known as Jeevan Pramaan, is an online certificate issued to pensioners to confirm their existence for continued pension payments. It eliminates the need for physical submission of life certificates and allows pensioners to submit their proof digitally through government-approved channels. Matoshree Enterprises assists pensioners in creating and submitting their Digital Life Certificate safely and efficiently."
     ],
     "documents": [
       "Valid Pensioner ID / Pension Payment Order",
@@ -418,14 +407,13 @@
   },
   {
     "slug": "gumasta-license",
-    "oldSlug": null,
     "name": "Gumasta License (Shop Act)",
     "nameMr": "गुमास्ता परवाना (शॉप ॲक्ट)",
     "category": "biz",
     "keywords": "gumasta shop act establishment licence",
     "summary": "Shop and Establishment registration for every shop or business in Maharashtra.",
     "intro": [
-      "The Gumasta License, also known as the Shop and Establishment License, is mandatory for every business or shop operating within Maharashtra. It is issued by the Municipal Corporation under the Maharashtra Shops and Establishments Act to regulate business operations, working hours, and employee welfare. Our team at Tuljabhavani Enterprises ensures that your Gumasta registration is completed smoothly and efficiently."
+      "The Gumasta License, also known as the Shop and Establishment License, is mandatory for every business or shop operating within Maharashtra. It is issued by the Municipal Corporation under the Maharashtra Shops and Establishments Act to regulate business operations, working hours, and employee welfare. Our team at Matoshree Enterprises ensures that your Gumasta registration is completed smoothly and efficiently."
     ],
     "documents": [
       "Recent Passport Size Photo",
@@ -462,7 +450,7 @@
         "heading": "How we help",
         "items": [],
         "paragraphs": [
-          "At Tuljabhavani Enterprises, we assist with document collection, verification, and online submission for your Gumasta License application. Our team ensures error-free processing and timely delivery of your license approval. Whether you're starting a new business or renewing an existing registration, we make the entire process simple and hassle-free.",
+          "At Matoshree Enterprises, we assist with document collection, verification, and online submission for your Gumasta License application. Our team ensures error-free processing and timely delivery of your license approval. Whether you're starting a new business or renewing an existing registration, we make the entire process simple and hassle-free.",
           "Start your Gumasta registration today with our expert assistance and get your business legally recognized in Maharashtra."
         ]
       }
@@ -473,14 +461,13 @@
   },
   {
     "slug": "udyam-registration-msme",
-    "oldSlug": null,
     "name": "Udyam Registration (MSME)",
     "nameMr": "उद्यम नोंदणी (MSME)",
     "category": "biz",
     "keywords": "udyam msme udyog aadhaar small business",
     "summary": "MSME registration for cheaper loans, subsidies and tender benefits.",
     "intro": [
-      "Udyam Registration, also known as MSME Registration, is an official government certification provided to micro, small, and medium enterprises under the Ministry of MSME, Government of India. This registration allows businesses to avail of various benefits such as loans at lower interest rates, subsidies, priority in government tenders, and easier access to credit and technology support. Tuljabhavani Enterprises provides complete assistance in applying for Udyam Registration quickly and efficiently."
+      "Udyam Registration, also known as MSME Registration, is an official government certification provided to micro, small, and medium enterprises under the Ministry of MSME, Government of India. This registration allows businesses to avail of various benefits such as loans at lower interest rates, subsidies, priority in government tenders, and easier access to credit and technology support. Matoshree Enterprises provides complete assistance in applying for Udyam Registration quickly and efficiently."
     ],
     "documents": [
       "Aadhaar Card of Proprietor / Partner / Director",
@@ -509,14 +496,13 @@
   },
   {
     "slug": "mcgm-license-renewal",
-    "oldSlug": null,
     "name": "MCGM License Renewal",
     "nameMr": "महानगरपालिका परवाना नूतनीकरण",
     "category": "biz",
     "keywords": "mcgm bmc municipal licence renewal trade",
     "summary": "Renew your BMC trade or business licence on time and avoid penalties.",
     "intro": [
-      "MCGM License Renewal refers to the process of renewing licenses issued by the Municipal Corporation of Greater Mumbai (MCGM) for trade, business, or commercial activities. Timely renewal ensures compliance with municipal regulations and avoids penalties or legal issues. Tuljabhavani Enterprises helps businesses and individuals in Mumbai complete the MCGM license renewal process smoothly and accurately."
+      "MCGM License Renewal refers to the process of renewing licenses issued by the Municipal Corporation of Greater Mumbai (MCGM) for trade, business, or commercial activities. Timely renewal ensures compliance with municipal regulations and avoids penalties or legal issues. Matoshree Enterprises helps businesses and individuals in Mumbai complete the MCGM license renewal process smoothly and accurately."
     ],
     "documents": [
       "Existing MCGM License copy",
@@ -544,14 +530,13 @@
   },
   {
     "slug": "digital-signature-certificate",
-    "oldSlug": null,
     "name": "Digital Signature Certificate",
     "nameMr": "डिजिटल स्वाक्षरी प्रमाणपत्र",
     "category": "biz",
     "keywords": "dsc digital signature class 3 dgft",
     "summary": "Class 2, Class 3 and DGFT DSC for GST, income tax and e-tenders.",
     "intro": [
-      "A Digital Signature Certificate (DSC) is an electronic key that validates the identity of the certificate holder. It is used to sign electronic documents, forms, and applications securely and legally under the Information Technology Act, 2000. Tuljabhavani Enterprises helps individuals and organizations obtain government-approved DSCs quickly and securely."
+      "A Digital Signature Certificate (DSC) is an electronic key that validates the identity of the certificate holder. It is used to sign electronic documents, forms, and applications securely and legally under the Information Technology Act, 2000. Matoshree Enterprises helps individuals and organizations obtain government-approved DSCs quickly and securely."
     ],
     "documents": [
       "Aadhaar Card and PAN Card of the applicant",
@@ -586,14 +571,13 @@
   },
   {
     "slug": "gazette-name-change",
-    "oldSlug": null,
     "name": "Gazette Name Change",
     "nameMr": "गॅझेट नाव बदल",
     "category": "legal",
     "keywords": "gazette name change spelling marriage",
     "summary": "Legally change or correct your name through the Maharashtra Government Gazette.",
     "intro": [
-      "A Gazette Name Change is the official process of changing your name legally through publication in the Maharashtra Government Gazette. Whether due to marriage, numerology, spelling correction, or personal reasons, this process ensures your new name is legally recognized for all government and private records. At Tuljabhavani Enterprises, we help you complete the name change process efficiently — from preparing your documents to submitting your application."
+      "A Gazette Name Change is the official process of changing your name legally through publication in the Maharashtra Government Gazette. Whether due to marriage, numerology, spelling correction, or personal reasons, this process ensures your new name is legally recognized for all government and private records. At Matoshree Enterprises, we help you complete the name change process efficiently — from preparing your documents to submitting your application."
     ],
     "documents": [
       "Recent Passport Size Photo",
@@ -612,14 +596,13 @@
   },
   {
     "slug": "marriage-registration",
-    "oldSlug": null,
     "name": "Marriage Registration",
     "nameMr": "विवाह नोंदणी",
     "category": "legal",
     "keywords": "marriage vivah lagna nondani certificate",
     "summary": "Register your marriage and get the certificate needed for passport, visa and name change.",
     "intro": [
-      "Marriage Registration is the official process of legally recording a marriage with the government. A valid Marriage Certificate serves as legal proof of the union, which is required for inheritance, passport, visa, and other official purposes. Tuljabhavani Enterprises assists couples in Mumbai and Maharashtra with smooth, accurate, and timely marriage registration."
+      "Marriage Registration is the official process of legally recording a marriage with the government. A valid Marriage Certificate serves as legal proof of the union, which is required for inheritance, passport, visa, and other official purposes. Matoshree Enterprises assists couples in Mumbai and Maharashtra with smooth, accurate, and timely marriage registration."
     ],
     "documents": [
       "School / College Leaving Certificate of bride and groom",
@@ -648,14 +631,13 @@
   },
   {
     "slug": "notary",
-    "oldSlug": null,
     "name": "Notary",
     "nameMr": "नोटरी",
     "category": "legal",
     "keywords": "notary affidavit attestation stamp",
     "summary": "Notarised affidavits, declarations and agreements.",
     "intro": [
-      "Notary services involve the official verification and attestation of legal documents to make them authentic and legally valid. These services are essential for affidavits, agreements, property documents, and other legal papers. Tuljabhavani Enterprises provides expert assistance to get your documents notarized efficiently and in compliance with government regulations."
+      "Notary services involve the official verification and attestation of legal documents to make them authentic and legally valid. These services are essential for affidavits, agreements, property documents, and other legal papers. Matoshree Enterprises provides expert assistance to get your documents notarized efficiently and in compliance with government regulations."
     ],
     "documents": [
       "Original documents to be notarized (Affidavits, Agreements, Declarations, etc.)",
@@ -683,14 +665,13 @@
   },
   {
     "slug": "agreement-registration",
-    "oldSlug": null,
     "name": "Agreement Registration",
     "nameMr": "करारनामा नोंदणी",
     "category": "legal",
     "keywords": "agreement registration karar sale deed",
     "summary": "Register property, business and other agreements so they are legally valid.",
     "intro": [
-      "Agreement Registration is the legal process of registering contracts, property agreements, rental agreements, and other official documents with the government to make them enforceable by law. It ensures the document is legally valid and provides protection for all parties involved. Tuljabhavani Enterprises assists clients with complete agreement registration services quickly and efficiently."
+      "Agreement Registration is the legal process of registering contracts, property agreements, rental agreements, and other official documents with the government to make them enforceable by law. It ensures the document is legally valid and provides protection for all parties involved. Matoshree Enterprises assists clients with complete agreement registration services quickly and efficiently."
     ],
     "documents": [
       "Original Agreement Document (Rental, Property, or Business Agreement)",
@@ -719,14 +700,13 @@
   },
   {
     "slug": "leave-and-license-agreement",
-    "oldSlug": null,
     "name": "Leave and License Agreement",
     "nameMr": "लिव्ह अँड लायसन्स करार",
     "category": "legal",
     "keywords": "leave license rent agreement bhade karar tenant",
     "summary": "Registered rent agreement for owners and tenants, drafted and registered for you.",
     "intro": [
-      "A Leave and License Agreement is a legal contract between a property owner (licensor) and a tenant (licensee) for leasing property on a short-term or long-term basis. It ensures the rights and responsibilities of both parties are clearly defined and legally enforceable. Tuljabhavani Enterprises provides professional assistance for drafting, notarizing, and registering your Leave and License Agreements efficiently."
+      "A Leave and License Agreement is a legal contract between a property owner (licensor) and a tenant (licensee) for leasing property on a short-term or long-term basis. It ensures the rights and responsibilities of both parties are clearly defined and legally enforceable. Matoshree Enterprises provides professional assistance for drafting, notarizing, and registering your Leave and License Agreements efficiently."
     ],
     "documents": [
       "Original Agreement Document drafted for leave and license purpose",
@@ -755,14 +735,13 @@
   },
   {
     "slug": "inspector-general-of-registration-igr",
-    "oldSlug": null,
     "name": "IGR Services (Registration & Stamp Duty)",
     "nameMr": "नोंदणी व मुद्रांक (IGR) सेवा",
     "category": "legal",
     "keywords": "igr inspector general registration stamp duty mutation",
     "summary": "Property registration, stamp duty, mutation and IGR records.",
     "intro": [
-      "IGR Services involve official property-related processes managed by the Inspector General of Registration, Maharashtra. These services ensure legal ownership, proper documentation, and compliance with state property laws. Tuljabhavani Enterprises provides professional support for all IGR-related services in Mumbai, helping you complete property registration and related formalities efficiently."
+      "IGR Services involve official property-related processes managed by the Inspector General of Registration, Maharashtra. These services ensure legal ownership, proper documentation, and compliance with state property laws. Matoshree Enterprises provides professional support for all IGR-related services in Mumbai, helping you complete property registration and related formalities efficiently."
     ],
     "documents": [
       "Original property documents (Sale Deed, Gift Deed, etc.)",
@@ -800,14 +779,13 @@
   },
   {
     "slug": "deemed-conveyance",
-    "oldSlug": null,
     "name": "Deemed Conveyance",
     "nameMr": "मानीव अभिहस्तांतरण",
     "category": "legal",
     "keywords": "deemed conveyance society land builder",
     "summary": "Transfer land ownership from the builder to your housing society.",
     "intro": [
-      "Deemed Conveyance is a legal process through which the ownership of land or property is transferred from a builder or developer to the members of a cooperative housing society. It ensures that the society legally owns the land and building, protecting the rights of all residents. Tuljabhavani Enterprises provides professional assistance in preparing documents, submitting applications, and completing the Deemed Conveyance process smoothly in Mumbai."
+      "Deemed Conveyance is a legal process through which the ownership of land or property is transferred from a builder or developer to the members of a cooperative housing society. It ensures that the society legally owns the land and building, protecting the rights of all residents. Matoshree Enterprises provides professional assistance in preparing documents, submitting applications, and completing the Deemed Conveyance process smoothly in Mumbai."
     ],
     "documents": [
       "Society Registration Certificate",
@@ -835,14 +813,13 @@
   },
   {
     "slug": "property-card",
-    "oldSlug": null,
     "name": "Property Card",
     "nameMr": "मालमत्ता पत्रक",
     "category": "legal",
     "keywords": "property card land record ownership",
     "summary": "Get, update or verify the property card for your land or building.",
     "intro": [
-      "A Property Card is an official document that contains detailed information about a property, including ownership, land dimensions, survey numbers, and encumbrances. It serves as legal proof of ownership and helps in property transactions, taxation, and verification processes. Tuljabhavani Enterprises assists property owners in Mumbai to obtain, update, or verify their Property Card through government-authorized channels."
+      "A Property Card is an official document that contains detailed information about a property, including ownership, land dimensions, survey numbers, and encumbrances. It serves as legal proof of ownership and helps in property transactions, taxation, and verification processes. Matoshree Enterprises assists property owners in Mumbai to obtain, update, or verify their Property Card through government-authorized channels."
     ],
     "documents": [
       "Proof of Property Ownership (Sale Deed, Gift Deed, or Conveyance Deed)",
@@ -870,14 +847,13 @@
   },
   {
     "slug": "collector-land-noc-service",
-    "oldSlug": null,
     "name": "Collector Land NOC",
     "nameMr": "जिल्हाधिकारी जमीन ना-हरकत प्रमाणपत्र",
     "category": "legal",
     "keywords": "collector noc land no objection",
     "summary": "No Objection Certificate from the Collector for property sale or transfer.",
     "intro": [
-      "A Collector Land NOC is an official No Objection Certificate issued by the District Collector or Revenue Department that confirms a property is free from any legal disputes or restrictions. This NOC is often required during property registration, sale, or transfer to ensure legal compliance. Tuljabhavani Enterprises assists property owners in Mumbai with the preparation, verification, and submission process for obtaining a Collector Land NOC efficiently."
+      "A Collector Land NOC is an official No Objection Certificate issued by the District Collector or Revenue Department that confirms a property is free from any legal disputes or restrictions. This NOC is often required during property registration, sale, or transfer to ensure legal compliance. Matoshree Enterprises assists property owners in Mumbai with the preparation, verification, and submission process for obtaining a Collector Land NOC efficiently."
     ],
     "documents": [
       "Proof of Property Ownership (Sale Deed / Conveyance Deed / Land Records)",
@@ -905,14 +881,13 @@
   },
   {
     "slug": "pan-card",
-    "oldSlug": null,
     "name": "PAN Card",
     "nameMr": "पॅन कार्ड",
     "category": "id",
     "keywords": "pan card new correction income tax",
     "summary": "New PAN card, corrections and reprints.",
     "intro": [
-      "A PAN (Permanent Account Number) Card is a mandatory identification document for individuals and businesses in India, issued by the Income Tax Department. It is required for financial transactions, tax filings, bank account openings, and various government processes. Tuljabhavani Enterprises provides complete assistance for applying for a new PAN card, updating details, or correcting any existing information quickly and accurately."
+      "A PAN (Permanent Account Number) Card is a mandatory identification document for individuals and businesses in India, issued by the Income Tax Department. It is required for financial transactions, tax filings, bank account openings, and various government processes. Matoshree Enterprises provides complete assistance for applying for a new PAN card, updating details, or correcting any existing information quickly and accurately."
     ],
     "documents": [
       "Recent Passport Size Photo of the applicant",
@@ -940,14 +915,13 @@
   },
   {
     "slug": "passport-application",
-    "oldSlug": null,
     "name": "Passport Application",
     "nameMr": "पासपोर्ट अर्ज",
     "category": "id",
     "keywords": "passport new renewal tatkal appointment",
     "summary": "New passport, renewal and corrections, including appointment booking.",
     "intro": [
-      "Passport Application is an official government process handled by the Ministry of External Affairs, Government of India, for issuing travel documents to Indian citizens. This service allows applicants to obtain a new passport, renew an existing passport, or apply for other passport-related services such as reissue, name change, or address update. Tuljabhavani Enterprises provides complete assistance in submitting passport applications, scheduling appointments, and ensuring smooth verification for fast processing."
+      "Passport Application is an official government process handled by the Ministry of External Affairs, Government of India, for issuing travel documents to Indian citizens. This service allows applicants to obtain a new passport, renew an existing passport, or apply for other passport-related services such as reissue, name change, or address update. Matoshree Enterprises provides complete assistance in submitting passport applications, scheduling appointments, and ensuring smooth verification for fast processing."
     ],
     "documents": [
       "Aadhaar Card or Voter ID as address proof",
@@ -976,14 +950,13 @@
   },
   {
     "slug": "rto-services",
-    "oldSlug": null,
     "name": "RTO Services",
     "nameMr": "आरटीओ सेवा",
     "category": "id",
     "keywords": "rto driving licence learner vehicle rc transfer",
     "summary": "Learner and driving licence, RC transfer, vehicle NOC and other RTO work.",
     "intro": [
-      "RTO Services cover all vehicle and transport-related legal processes regulated by the Regional Transport Office in Mumbai. These services include vehicle registration, driving license issuance, permits, and transfers, ensuring compliance with government regulations. Tuljabhavani Enterprises provides professional guidance and support for completing RTO procedures smoothly and quickly."
+      "RTO Services cover all vehicle and transport-related legal processes regulated by the Regional Transport Office in Mumbai. These services include vehicle registration, driving license issuance, permits, and transfers, ensuring compliance with government regulations. Matoshree Enterprises provides professional guidance and support for completing RTO procedures smoothly and quickly."
     ],
     "documents": [
       "Aadhaar Card and PAN Card of the applicant",
@@ -1022,14 +995,13 @@
   },
   {
     "slug": "insurance-service",
-    "oldSlug": null,
     "name": "Insurance Services",
     "nameMr": "विमा सेवा",
     "category": "other",
     "keywords": "insurance vima life health vehicle",
     "summary": "Life, health, vehicle and travel insurance: new policies and renewals.",
     "intro": [
-      "Insurance provides financial protection against unforeseen risks such as accidents, illness, or loss of property. Through Tuljabhavani Enterprises, you can easily apply for or renew different types of insurance policies with guidance and support from authorized service partners. We ensure that your policy is genuine, up to date, and offers the right coverage for your needs."
+      "Insurance provides financial protection against unforeseen risks such as accidents, illness, or loss of property. Through Matoshree Enterprises, you can easily apply for or renew different types of insurance policies with guidance and support from authorized service partners. We ensure that your policy is genuine, up to date, and offers the right coverage for your needs."
     ],
     "documents": [
       "Aadhaar Card and PAN Card of the applicant",
@@ -1067,14 +1039,13 @@
   },
   {
     "slug": "government-scheme-services",
-    "oldSlug": null,
     "name": "Government Scheme Services",
     "nameMr": "शासकीय योजना सेवा",
     "category": "other",
     "keywords": "government scheme yojana pmay ayushman pension",
     "summary": "Find and apply for central and state schemes like PMAY, Ayushman Bharat and APY.",
     "intro": [
-      "Government Schemes are welfare programs launched by the Central and State Governments to support citizens through financial aid, subsidies, and social benefits. These schemes cover sectors such as education, healthcare, housing, employment, agriculture, and women empowerment. Tuljabhavani Enterprises helps applicants in Mumbai to identify, apply for, and track eligible government schemes conveniently and correctly."
+      "Government Schemes are welfare programs launched by the Central and State Governments to support citizens through financial aid, subsidies, and social benefits. These schemes cover sectors such as education, healthcare, housing, employment, agriculture, and women empowerment. Matoshree Enterprises helps applicants in Mumbai to identify, apply for, and track eligible government schemes conveniently and correctly."
     ],
     "documents": [
       "Aadhaar Card and PAN Card of the applicant",

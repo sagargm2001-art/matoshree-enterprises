@@ -1,45 +1,28 @@
 {
-  "banner-collage": {
-    "width": 1536,
-    "height": 1024,
+  "aadhaar-services": {
+    "width": 1020,
+    "height": 1020,
     "widths": [
       480,
       800,
-      1200,
-      1536
+      1020
     ]
   },
-  "banner-marathi": {
-    "width": 1983,
-    "height": 793,
+  "fssai-food-licence": {
+    "width": 1163,
+    "height": 1020,
     "widths": [
       480,
       800,
-      1200,
-      1600,
-      1983
+      1163
     ]
   },
-  "banner-services-1": {
-    "width": 1672,
-    "height": 941,
+  "matoshree-certificates": {
+    "width": 680,
+    "height": 1020,
     "widths": [
       480,
-      800,
-      1200,
-      1600,
-      1672
-    ]
-  },
-  "banner-services-2": {
-    "width": 1672,
-    "height": 941,
-    "widths": [
-      480,
-      800,
-      1200,
-      1600,
-      1672
+      680
     ]
   }
 }

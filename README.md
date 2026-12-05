@@ -1,6 +1,6 @@
-# tuljabhavanienterprises.in: rebuild
+# Matoshree Enterprises: website
 
-A static, multi-page rebuild of the Tuljabhavani Enterprises website (a document and government-services centre in Worli, Mumbai). It has no framework and no dependencies, and it makes no third-party requests on page load.
+A static, multi-page website for Matoshree Enterprises, an Aaple Sarkar Seva Kendra and CSC centre in Parel, Mumbai (Shop No. 5, Building No. 5, Parijat CHS, Jerbai Wadia Road, Bhoiwada, opposite Indian Cancer Society, 400012). It has no framework and no dependencies, and it makes no third-party requests on page load.
 
 ```
 npm run build     # node build.mjs        → dist/
@@ -8,90 +8,76 @@ npm run check     # node tools/check.mjs  → SEO / a11y / contrast checks on di
 npm run preview   # node serve.mjs 4321   → http://localhost:4321 (behaves like Cloudflare Pages)
 npm run logo      # node tools/make-logo.mjs → src/brand/logo-original.png → header/footer WebP, trimmed PNG, "e" mark (needs Chrome/Edge)
 npm run images    # node tools/make-images.mjs → og.png, icons, favicon.ico from the logo (needs Chrome/Edge)
-npm run banners   # node tools/make-banners.mjs → src/banners-src/*.png → responsive WebP (needs Chrome/Edge)
+npm run banners   # node tools/make-banners.mjs → src/banners-src/* → responsive WebP (needs Chrome/Edge)
 ```
 
-**Look:** a government-portal theme (saffron, navy and green, a tricolour strip and a navy footer) to match the old site and the shop's banners. Light theme only.
+**One source of truth:** every business detail (name, address, landmark, phone, WhatsApp, hours, areas served, banners) lives in `src/data/site.json`. Titles, copy, structured data, the card deck's crest and seal, the WhatsApp preview image and the manifest are all built from it. To change the business, edit that file and rebuild.
 
-**Logo:** the same Aaple Sarkar + Maha e-Seva Kendra logo the old site used, shown in the header (next to the centre's name) and footer of every page, in the app icons and in the WhatsApp/Facebook preview image. The favicon uses only the tricolour "e" symbol from it, because the full logo can't be read at 16–48 px. The original is the old site's `/admin/assets/images/logo/1759816423aaple-sarkar.png` (583×380 PNG, 34 KB), now 4–17 KB WebP with `srcset`.
+**Look:** a government-portal theme (saffron, navy and green, a tricolour strip and a navy footer). Light theme only.
 
-## 1. What was wrong with the old site
+**Logo:** the Aaple Sarkar + Maha e-Seva Kendra logo in the header, footer, app icons and the WhatsApp/Facebook preview image. The favicon uses only the tricolour "e" symbol, because the full logo can't be read at 16–48 px. If the owner has a file of the Matoshree "M" logo, put it in `src/brand/logo-original.png` and run `npm run logo && npm run images && npm run build`.
 
-Source: Lighthouse 13.5 report from 30 Nov 2026 (desktop): **Performance 62 · Accessibility 71 · Best Practices 69 · SEO 77 · Agentic 0/2**, plus a manual code review.
-
-| Area | Problem on the old site | What the rebuild does |
-|---|---|---|
-| Performance | 15.8 MB page. Banner PNGs of 1.6–2.4 MB each, with no caching (`Cache-Control: none`) | Banners and the logo are responsive WebP (logo 4–17 KB, banners 34–193 KB), cached for a year under hashed names. HTML is about 16 KB gzipped, with CSS inlined |
-| Performance | LCP 6.5 s: the hero is a CSS background image in an Owl carousel, found late | The hero is text, so LCP is the `<h1>`. Nothing blocks rendering |
-| Performance | CLS 0.222 from web fonts (Font Awesome ×3, Themify, Open Sans) and unsized images | System fonts and inline SVG icons. No web fonts, so nothing shifts |
-| Performance | jQuery, Bootstrap, Popper, plugins.css (89 KB, 95% unused), core.min.js, Google Translate, Elfsight, hit counter | One 8.7 KB deferred script (app.js), which is only enhancement |
-| Best practices | 22 third-party cookies (Google Translate, Elfsight); console errors: `countdown` TypeError, Elfsight `APP_VIEWS_LIMIT_REACHED` | No third parties and no cookies. The Google map loads only when someone taps "Show map here" |
-| Best practices / security | No CSP, HSTS, XFO or COOP; PHP 7.4 (end of life) exposed in a header; PHPSESSID cookie on every page | `_headers` sets a strict CSP (hash-pinned styles, `script-src 'self'`, Trusted Types), HSTS, XFO, COOP, nosniff and Permissions-Policy. No server code |
-| Accessibility | Zoom disabled (`user-scalable=no`), no `<main>`, unnamed buttons and links (carousel dots, flip cards, WhatsApp/Call icons), images without alt, low-contrast text, auto-scrolling service list | Zoom allowed, plus an A+ larger-text button. Landmarks and a skip link. Every control is named. All colour pairs are 5.5:1 or better in both themes. No auto-motion, and `prefers-reduced-motion` is respected |
-| SEO | Malformed meta description (`<meta description=…>`), so none on any page; 30 "Click Here" links; the same `<title>` on several pages; no LocalBusiness schema; no Open Graph, so WhatsApp shares had no preview | A unique title and description on each of the 36 pages. Descriptive link text. ProfessionalService, Service, BreadcrumbList, ItemList and FAQ JSON-LD. OG image for WhatsApp previews. Sitemap, robots.txt and llms.txt |
-| Leads | The form's WhatsApp button used `wa.me/9892920688` (no 91, so it failed); on Contact it crashed; email was required and phone optional; State/City/Pincode asked for a walk-in shop | Name, mobile and service only, with the mobile number validated. Sends to `wa.me/91…`. Floating Call and WhatsApp buttons on every page (on service pages the WhatsApp message names the service) |
-| Trust | Template leftovers ("World-Wide Logistic Services", "48+ Clients Worldwide"), contradictory numbers (12 vs 20+ years), `mssetu.gov@gmail.com`, government branding, no disclaimer, no privacy policy | One source of truth (`site.json`). A "private facilitation centre, not a government office" notice. DPDP-style privacy policy |
-
-## 2. What's in it
+## 1. What's in it
 
 - **36 pages**, all plain HTML: home, `/services`, 29 service pages, about, contact, feedback, privacy policy, and 404.
-- **The same URLs as the old site** (`/about`, `/contact`, `/feedback`, `/services/<old-slug>`), so existing Google rankings carry over. Two URLs change, with 301s in `_redirects`: `/gallery → /about`, and `/services/caste-validity-certificate- → /services/caste-validity-certificate`.
-- **Banners:** the old homepage banners, about 2 MB PNGs each, are now WebP at 480–1672 px (34–193 KB). Phones download about 35–70 KB. The homepage carousel is chosen in `site.json → banners.home`, and the About page banner in `banners.about`.
+- **Banners:** the owner's three posters (Matoshree student certificates, Aadhaar services, FSSAI food licence) from `src/banners-src/`, as WebP at 480 px up to their full size (43–174 KB). The home carousel is chosen in `site.json → banners.home`, and the About page poster in `banners.about`. A banner with a `review` note adds a pre-launch warning to the build.
 - **Interactive parts.** Every page works without JavaScript; the script only adds these features.
-  - A banner carousel. Swiping works without JavaScript. The script adds arrows, dots, auto-advance every 6 seconds and a Pause button. It pauses on hover, on keyboard focus, when the banner is off screen, and when the visitor has asked for reduced motion.
+  - **Banner posters.** The posters are square or portrait, so on wide screens (960 px and up) they sit in one row at the same height, with no carousel controls. On phones and tablets they form a carousel: one poster per view in a fixed-height stage, so swiping never changes the page height. Swiping works without JavaScript. The script adds arrows (tablets), dots, auto-advance every 6 seconds and a Pause button. It pauses on hover, on keyboard focus, when the banner is off screen, and when the visitor has asked for reduced motion. Tap or click a poster to see it full size in a dialog (Esc, the Close button or a tap closes it); without JavaScript the link opens the image itself.
   - The home page has a "What do you need?" finder with instant search. It matches English, Marathi and transliterated keywords such as *jaat*, *utpanna* and *bhade*.
-  - **Service card deck** (home, "Everything we help with"). Every service is a certificate-style card: cream paper, a guilloche border in its category colour, the centre's own "TE" crest and a "Checked" wax seal. These are not government emblems. On phones the cards form a stack you swipe left or right (vertical swipes still scroll the page). On wide screens they form a coverflow you can drag, click or move with ← →. Tap or press Enter/Space to flip the top card. The back lists the first documents, with a pre-filled **WhatsApp** button and a link to the full checklist. Category chips filter the deck, Shuffle re-deals it, and a counter shows "7 / 29". The cards deal in from a pile the first time the section scrolls into view. Touch screens get a one-time "Swipe for more" nudge. On phones, the floating Call/WhatsApp buttons step aside while the deck fills the screen. Without JavaScript, the cards are a sideways-scrolling row of links. With reduced motion, nothing animates. Code: `src/deck.js` and `src/deck.css`, loaded only on the home page as hashed files under `assets/`.
+  - **Service card deck** (home, "Everything we help with"). Every service is a certificate-style card: cream paper, a guilloche border in its category colour, the centre's own "ME" crest and a "Checked" wax seal. These are not government emblems. On phones the cards form a stack you swipe left or right (vertical swipes still scroll the page). On wide screens they form a coverflow you can drag, click or move with ← →. Tap or press Enter/Space to flip the top card. The back lists the first documents, with a pre-filled **WhatsApp** button and a link to the full checklist. Category chips filter the deck, Shuffle re-deals it, and a counter shows "7 / 29". Without JavaScript, the cards are a sideways-scrolling row of links. With reduced motion, nothing animates. Code: `src/deck.js` and `src/deck.css`, loaded only on the home page as hashed files under `assets/`.
   - The service directory has category filters and search.
   - Each service page has a **document checklist**. Visitors tick what they have and see a progress bar. They can share the list on WhatsApp or print it. Ticks are saved on the device only.
-  - An "Open now / closes 7 pm" status, worked out in India time, with today highlighted in the hours table.
+  - An "Open now / closes 9 pm" status, worked out in India time, with today highlighted in the hours table.
   - An enquiry form that opens WhatsApp with the message already written.
-  - A "Trusted by thousands of applicants in Mumbai" band on the home and About pages: 5,320+ certificates issued, 4,210+ happy citizens, 12 years of service, 8,500+ services processed (English and Marathi). The numbers count up once when they scroll into view. The real figure is always in the HTML, so search engines, no-JS visitors and reduced-motion users see it directly. Edit them in `site.json → stats`. "Years" is worked out from `since`.
-  - Floating Call and WhatsApp buttons, bottom right, like the old site but smaller. They show a label on hover or keyboard focus. The WhatsApp button pulses softly three times after the page loads, then stays still (no pulse for reduced motion). On phones they slide away while someone is typing in a form. Directions are on the home "Visit us" panel and the Contact page.
+  - Floating Call and WhatsApp buttons, bottom right. On service pages the WhatsApp message names the service. On phones they slide away while someone is typing in a form.
   - A larger-text toggle. Cards slide in gently on scroll; they only move and never fade, so text contrast always stays full.
-- **Content** for the 29 service pages comes from the old site's own service pages (`tools/import-old-content.py`). The repeated "Why choose…" block was removed because it was duplicate content.
+  - **Trust numbers band (off).** `site.json → stats` can show figures such as certificates issued, counting up on scroll (home and About). It is empty until the owner gives figures from the centre's own records; overstated figures are a consumer-protection risk.
+- **Security and speed:** `_headers` sets a strict CSP (hash-pinned styles, `script-src 'self'`, Trusted Types), HSTS, XFO, COOP, nosniff and Permissions-Policy. System fonts and inline SVG icons, one small deferred script, CSS inlined, images cached for a year under hashed names. The Google map loads only when someone taps "Show map here".
+- **SEO:** a unique title and description on each page, ProfessionalService, Service, BreadcrumbList, ItemList and FAQ JSON-LD, an OG image for WhatsApp previews, sitemap, robots.txt and llms.txt. A "private facilitation centre, not a government office" notice and a DPDP-style privacy policy.
 
-## 3. Before launch: confirm with the owner
+## 2. Before launch: confirm with the owner
 
 `node build.mjs` prints this list every time it runs.
 
-- [ ] **Opening hours.** The current hours are a sample (Mon–Sat 10–7). Set `hours.confirmed: true` in `src/data/site.json`, which also removes the "please call before visiting" note.
-- [ ] **Fees and processing times** per service (`fee`, `processingTime` in `src/data/services.json`). They show "Ask us" and "Varies" until they are filled in.
-- [ ] **Caste Validity document list.** The old page had none, so I wrote a general list; it needs checking.
-- [ ] **Domain email** (for example `info@tuljabhavanienterprises.in` on Zoho Mail's free plan) to replace `mssetu.gov@gmail.com`. Then set `email`.
-- [ ] **Centre ID and authorisation.** The header and footer now show the Aaple Sarkar and Maha e-Seva Kendra logo, which tells visitors this is an authorised centre. Confirm the owner holds that authorisation and set `centreId` (the footer then says "Aaple Sarkar Seva Kendra, Centre ID …"). If they are not authorised, remove the logo: delete `src/data/logo.json` and rebuild.
-- [ ] **Map coordinates** (`geo`) and the **Google review link** (`googleReviewUrl`) from their Google Business Profile.
+- [ ] **Domain.** `matoshreeenterprises.in` is a placeholder. Register the domain (or choose another), set `url` in `site.json` and set `urlConfirmed: true`.
+- [ ] **Opening hours.** Google shows "closes 9 PM". The opening time (10 am) and the closed day (Sunday) are guesses. Confirm them and set `hours.confirmed: true`, which also removes the "please call before visiting" note.
+- [ ] **Phone and WhatsApp.** The site uses 70451 32313 (the number on Google and on the FSSAI poster) for both. The posters also list 75064 64355, 91527 40070 and 99873 15956. Confirm which number answers calls and WhatsApp.
+- [ ] **Opening year** (`since`). Unknown, so "since …" is hidden everywhere. Set it to show "Serving Parel since …" and the year in structured data.
+- [ ] **Centre ID and authorisation.** The header shows the Aaple Sarkar + Maha e-Seva Kendra logo and the posters say "Aple Sarkar Kendra (CSC Center)". Confirm the owner holds that authorisation and set `centreId` (the footer then shows it). If not, remove the logo: delete `src/data/logo.json` and rebuild.
+- [ ] **Aadhaar poster and the national emblem.** The sample Aadhaar card on that poster shows the State Emblem of India. The State Emblem of India (Prohibition of Improper Use) Act, 2005 does not allow a private business to use it. Ask the designer for a version without it, save it as `src/banners-src/aadhaar-services.webp` (or .png) and run `npm run banners && npm run build`.
+- [ ] **Map coordinates** (`geo`) and the **Google review link** (`googleReviewUrl`) from the Google Business Profile.
+- [ ] **Services.** The 29 services are the same set as before. The posters also advertise Aadhaar enrolment and updates, FSSAI food licences, the gap certificate and MahaDBT scholarship help, which have no service pages yet. Add them to `src/data/services.json` if the owner wants them listed.
+- [ ] **Fees and processing times** per service (`fee`, `processingTime` in `services.json`). They show "Ask us" and "Varies" until they are filled in.
+- [ ] **Caste Validity document list** needs checking.
 - [ ] **Copy on the home and about pages**: "documents checked before filing", "updates on WhatsApp" and "clear about cost". Make sure the owner agrees these are true.
-- [ ] **Banners and the national emblem.** Three of the four old banners show the State Emblem of India (with "भारत सरकार" or "सत्यमेव जयते"), and the fourth shows the Maharashtra Government seal. The State Emblem of India (Prohibition of Improper Use) Act, 2005 does not allow a private business to use the emblem. Ask the designer for versions without it, put them in `src/banners-src/` under the same file names, and run `npm run banners && npm run build`.
-- [ ] **Trust numbers** (`site.json → stats`): 5,320 certificates, 4,210 citizens, 8,500 services, taken from the old site. Confirm they come from the centre's records (overstated figures are a consumer-protection risk), and update them and `asOf` every few months. "12 years" counts 2015–2026; if they started in another year, change `since`.
-- [ ] **Kalachowki branch** (Building No. 11, Abhyudaya Nagar, 400033). The address comes from the owner's banner. Confirm it, and give it its own Google Business Profile if it is a staffed office.
+- [ ] **Domain email** (for example on Zoho Mail's free plan) once the domain is registered. Then set `email`.
 - [ ] Real photos of the shop front and counter (optional). Add them as WebP files under 100 KB each, with `width`/`height` set.
 
-## 4. Deploy (Cloudflare Pages, free)
+## 3. Deploy (Cloudflare Pages, free)
 
-1. **The domain comes first.** It is registered to Smart Info Technology and expires on **13 Dec 2026**. It must be renewed and moved into the owner's name before anything else.
+1. Register the domain in the owner's name.
 2. Cloudflare Pages → Create project → upload `dist/` (or connect a Git repo with build command `node build.mjs` and output directory `dist`). `_headers` and `_redirects` are picked up automatically, and Netlify reads the same files.
 3. Test on `*.pages.dev`: every Call and WhatsApp link on a real phone, the form, and the checklist share.
-4. Add a custom domain: apex `tuljabhavanienterprises.in`, plus a redirect from `www` to the apex (Cloudflare redirect rule). **Copy the existing MX records first** if any mailbox is in use.
-5. Search Console: re-verify through DNS, submit `https://tuljabhavanienterprises.in/sitemap.xml`, and watch coverage for 4–6 weeks. Update the website link in the Google Business Profile.
+4. Add a custom domain: the apex, plus a redirect from `www` to the apex (Cloudflare redirect rule).
+5. Search Console: verify through DNS, submit `https://<domain>/sitemap.xml`. Add the website link to the Google Business Profile.
 6. Run PageSpeed Insights on the live URL (mobile and desktop).
 
-**Shareable preview (GitHub Pages):** every push to `main` runs `.github/workflows/pages.yml`. It builds and checks the site, then builds a preview with `PAGES_URL=https://<owner>.github.io/<repo>` and publishes it to the `gh-pages` branch. In that build all links carry the `/<repo>/` prefix, WhatsApp previews point at the preview, and every page is `noindex` so Google never sees it as a copy of the real site. GitHub Pages ignores `_headers` and `_redirects`, so the CSP and security headers only apply on Cloudflare Pages or Netlify.
+**Shareable preview (GitHub Pages):** every push to `main` runs `.github/workflows/pages.yml`. It builds and checks the site, then builds a preview with `PAGES_URL=https://<owner>.github.io/<repo>` and publishes it to the `gh-pages` branch. In that build all links carry the `/<repo>/` prefix, WhatsApp previews point at the preview, and every page is `noindex`. GitHub Pages ignores `_headers` and `_redirects`, so the CSP and security headers only apply on Cloudflare Pages or Netlify.
 
 **Note:** the CSP pins the exact hash of the inline CSS. Always deploy the `dist/` that a single `node build.mjs` run produced. If you hand-edit CSS inside `dist/`, the browser will refuse to load it.
 
-## 5. Layout
+## 4. Layout
 
 ```
-src/data/site.json       business details, hours, categories (edit this)
+src/data/site.json       business details, hours, areas, banners (edit this)
 src/data/services.json   29 services: names, Marathi names, documents, sections (edit this)
-src/styles.css           all styles (inlined into each page)
+src/styles.css           all styles (inlined into each page; build.mjs adds each home banner's aspect ratio)
 src/app.js               progressive enhancement (no innerHTML, so it is Trusted-Types safe)
 src/deck.js, deck.css    home-page service card deck (separate hashed files, home page only)
 src/static/              og.png, icons, favicon.ico (from tools/make-images.mjs)
-src/brand/               logo-original.png (from the old site); logo.png + logo-mark.png and src/static/logo/ + src/data/logo.json are generated by tools/make-logo.mjs
-src/banners-src/         banner originals (PNG); src/static/banners/ + src/data/banners.json are generated from them
+src/brand/               logo-original.png; logo.png + logo-mark.png and src/static/logo/ + src/data/logo.json are generated by tools/make-logo.mjs
+src/banners-src/         banner originals (PNG, JPEG or WebP); src/static/banners/ + src/data/banners.json are generated from them
 build.mjs                generator → dist/
 serve.mjs                local preview with the real headers, redirects and compression
 tools/check.mjs          pre-launch checks
-tools/import-old-content.py, tools/old-site-services.json   one-time import from the old site
 ```

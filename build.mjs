@@ -1,4 +1,5 @@
-// Static site generator for tuljabhavanienterprises.in — zero dependencies (Node 18+).
+// Static site generator for the Matoshree Enterprises website — zero dependencies (Node 18+).
+// Every business detail (name, address, phone, hours, area) comes from src/data/site.json.
 // Usage: node build.mjs   → writes ./dist
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync, readdirSync, copyFileSync, statSync } from "node:fs";
 import { createHash } from "node:crypto";
@@ -36,7 +37,10 @@ const directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeU
 const mapEmbed = `https://www.google.com/maps?q=${encodeURIComponent(site.mapsQuery)}&output=embed`;
 const reviewUrl = site.googleReviewUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.mapsQuery)}`;
 const addrLine = `${site.address.line1}, ${site.address.line2}, ${site.address.locality}, ${site.address.city} ${site.address.postalCode}`;
-const years = YEAR - site.since + 1; // calendar years served, counting this one (2015–2026 = 12); same number everywhere
+const years = site.since ? YEAR - site.since + 1 : null; // calendar years served, counting this one; null hides every "since …"
+const AREA = site.address.locality; // the neighbourhood named in titles and copy, e.g. "Parel"
+const BRAND = site.shortName || site.name; // short name at the end of page titles
+const nearby = (site.areasServed || []).filter((a) => a !== AREA && a !== site.address.city);
 const waGeneral = wa(`Hello ${site.name}, I need help with a service.`);
 const ext = 'target="_blank" rel="noopener"';
 const warnings = [];
@@ -52,7 +56,7 @@ const hashedImg = (dir, key) => {
   return "/" + bannerFiles[key].rel;
 };
 const bannerSrc = (name, w) => hashedImg("banners", `${name}-${w}`);
-// Aaple Sarkar / Maha e-Seva Kendra logo, as on the old site (tools/make-logo.mjs). `w` = CSS width in px.
+// Aaple Sarkar / Maha e-Seva Kendra logo (tools/make-logo.mjs). `w` = CSS width in px.
 const logoMeta = existsSync(join(SRC, "data/logo.json")) ? JSON.parse(readFileSync(join(SRC, "data/logo.json"), "utf8")) : null;
 const LOGO_ALT = "Aaple Sarkar and Maha e-Seva Kendra logo";
 const logoImg = ({ w, sizes = `${w}px`, cls = "logo", alt = LOGO_ALT }) => {
@@ -63,13 +67,26 @@ const logoImg = ({ w, sizes = `${w}px`, cls = "logo", alt = LOGO_ALT }) => {
   return `<img class="${cls}" src="${hashedImg("logo", `logo-${def}`)}" srcset="${set}" sizes="${sizes}" width="${w}" height="${h}" alt="${esc(alt)}" decoding="async">`;
 };
 const srcset = (name) => bannerMeta[name].widths.map((w) => `${bannerSrc(name, w)} ${w}w`).join(", ");
-const BANNER_SIZES = "(min-width: 1120px) 1072px, (min-width: 720px) calc(100vw - 48px), calc(100vw - 32px)";
-const bannerImg = (b, { eager = false, sizes = BANNER_SIZES } = {}) => {
+const bannerImg = (b, { eager = false, sizes } = {}) => {
   const m = bannerMeta[b.name];
   if (!m) { warnings.push(`Banner ${b.name} not found: run node tools/make-banners.mjs`); return ""; }
   const def = m.widths.find((w) => w >= 800) || m.widths[m.widths.length - 1];
   return `<img src="${bannerSrc(b.name, def)}" srcset="${srcset(b.name)}" sizes="${sizes}" width="${m.width}" height="${m.height}" alt="${esc(b.alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 };
+// The banners are posters (square or portrait), so each one links to its full-size file; app.js opens that in a dialog.
+const zoomable = (b, img) => img && `<a class="zoom-link" href="${bannerSrc(b.name, bannerMeta[b.name].width)}" data-zoom>${img}<span class="zoom-tag" aria-hidden="true">${ic("zoom")}</span><span class="sr">Open the full-size banner</span></a>`;
+// Home banner row. Phones and tablets: one poster per view in a fixed-height stage (swipe). Wide screens (960px+):
+// every poster in one row at the same height. Each slide grows in proportion to its aspect ratio (--a), which is
+// written into the inline CSS below, because the CSP blocks style attributes.
+const homeBanners = (site.banners?.home || []).filter((b) => bannerMeta[b.name] || !warnings.push(`Banner ${b.name} not found: run node tools/make-banners.mjs`));
+const aspect = (b) => bannerMeta[b.name].width / bannerMeta[b.name].height;
+const sumAspect = homeBanners.reduce((t, b) => t + aspect(b), 0);
+const posterSizes = (b) => {
+  const a = aspect(b);
+  const row = Math.round(((1072 - 14 * (homeBanners.length - 1)) * a) / sumAspect); // wrap is 1120px wide less 2 × 24px padding
+  return `(min-width: 960px) ${row}px, (min-width: 720px) ${Math.min(Math.round(540 * a), 911)}px, ${a < 0.83 ? `${Math.round(120 * a)}vw` : "calc(100vw - 32px)"}`;
+};
+const bannerCss = homeBanners.map((b, i) => `.car-slide:nth-child(${i + 1}){--a:${aspect(b).toFixed(4)}}`).join("");
 
 const nice = (t) => { const [h, m] = t.split(":").map(Number); return `${((h + 11) % 12) + 1}${m ? ":" + String(m).padStart(2, "0") : ""} ${h < 12 ? "am" : "pm"}`; };
 const hoursSummary = (() => {
@@ -82,10 +99,12 @@ if (!site.hours.confirmed) warnings.push("Opening hours are sample values (site.
 if (!site.email) warnings.push("No email set (site.json → email). Pages show phone/WhatsApp only.");
 if (!site.geo) warnings.push("No map coordinates (site.json → geo). LocalBusiness schema has no geo.");
 if (!site.googleReviewUrl) warnings.push("No Google review link (site.json → googleReviewUrl). Falls back to a Maps search link.");
-branches.length && warnings.push("Branch office (Kalachowki) comes from the owner's banner: confirm before launch.");
+if (!site.urlConfirmed) warnings.push(`Domain ${site.url} is a placeholder (site.json → url): register it or change it, then set urlConfirmed = true.`);
+if (!site.since) warnings.push("No opening year (site.json → since), so 'since …' and the years count are hidden.");
+branches.length && warnings.push("Branch offices are listed (site.json → branches): confirm each address before launch.");
 logoMeta && !site.centreId && warnings.push("Header/footer show the Aaple Sarkar + Maha e-Seva Kendra logo: confirm the centre is authorised and add its Centre ID (site.json → centreId).");
-(site.banners?.home?.length || site.banners?.about) && warnings.push("Banners show the State Emblem of India / Maharashtra Govt seal: get emblem-free versions before launch.");
-site.stats?.items?.length && warnings.push(`Trust numbers (${site.stats.items.filter((i) => i.value !== "years").map((i) => i.value).join(", ")}) come from the old site: confirm with the owner and keep site.json → stats.asOf current.`);
+[...(site.banners?.home || []), site.banners?.about].filter((b) => b?.review).forEach((b) => warnings.push(`Banner ${b.name}: ${b.review}`));
+site.stats?.items?.length && warnings.push(`Trust numbers (${site.stats.items.filter((i) => i.value !== "years").map((i) => i.value).join(", ")}): confirm they come from the centre's records and keep site.json → stats.asOf current.`);
 services.filter((s) => s.documentsNeedReview).forEach((s) => warnings.push(`Document list needs owner review: ${s.name}`));
 services.filter((s) => s.fee == null).length && warnings.push(`${services.filter((s) => s.fee == null).length} services have no fee set (shown as "Ask us").`);
 
@@ -113,6 +132,7 @@ const ICONS = {
   bell: '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/>',
   users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.4 3.2-5.5 6.5-5.5s5.9 2.1 6.5 5.5M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c2 .7 3.2 2.5 3.5 5.2"/>',
   award: '<circle cx="12" cy="9" r="6"/><path d="m8.6 13.9-1.6 7.6 5-2.6 5 2.6-1.6-7.6"/><path d="m9.7 9 1.6 1.6 3-3"/>',
+  zoom: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/>',
   // WhatsApp glyph (filled), used on the floating button
   whatsapp: '<path fill="currentColor" stroke="none" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>',
 };
@@ -122,10 +142,10 @@ const ic = (n, label) => `<svg class="ico" ${label ? `role="img" aria-label="${e
 
 /* ---------------- assets ---------------- */
 const minCss = (c) => c.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s+/g, " ").replace(/\s*([{};,>])\s*/g, "$1").replace(/;}/g, "}").replace(/:\s+/g, ":").trim();
-const css = minCss(readFileSync(join(SRC, "styles.css"), "utf8"));
+const css = minCss(readFileSync(join(SRC, "styles.css"), "utf8")) + bannerCss;
 const js = readFileSync(join(SRC, "app.js"), "utf8");
 const jsName = `assets/app.${sha(js, "hex").slice(0, 10)}.js`;
-const siteData = JSON.stringify({ name: site.name, phone: site.phoneDisplay, whatsapp: site.whatsapp, hours: site.hours.week });
+const siteData = JSON.stringify({ name: site.name, area: AREA, phone: site.phoneDisplay, whatsapp: site.whatsapp, hours: site.hours.week });
 
 /* ---------------- structured data ---------------- */
 const BIZ_ID = site.url + "/#business";
@@ -141,10 +161,10 @@ const business = {
   image: site.url + "/og.png",
   logo: site.url + "/icon-512.png",
   priceRange: "₹",
-  foundingDate: String(site.since),
+  ...(site.since ? { foundingDate: String(site.since) } : {}),
   address: { "@type": "PostalAddress", streetAddress: `${site.address.line1}, ${site.address.line2}`, addressLocality: `${site.address.locality}, ${site.address.city}`, addressRegion: site.address.region, postalCode: site.address.postalCode, addressCountry: site.address.country },
   ...(site.geo ? { geo: { "@type": "GeoCoordinates", latitude: site.geo.lat, longitude: site.geo.lng } } : {}),
-  areaServed: ["Worli", "Lower Parel", "Parel", "Prabhadevi", "Dadar", "Mumbai"].map((n) => ({ "@type": "Place", name: n })),
+  areaServed: (site.areasServed || [AREA, site.address.city]).map((n) => ({ "@type": "Place", name: n })),
   knowsLanguage: ["mr", "hi", "en"],
   openingHoursSpecification: site.hours.week.filter((d) => d.open).map((d) => ({ "@type": "OpeningHoursSpecification", dayOfWeek: d.day, opens: d.open, closes: d.close })),
   hasOfferCatalog: { "@type": "OfferCatalog", name: "Services", itemListElement: services.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.name, url: abs(svcUrl(s)) } })) },
@@ -156,7 +176,7 @@ const ld = (o) => `<script type="application/ld+json">${JSON.stringify(o).replac
 const NAV = [["/services", "Services"], ["/#how", "How it works"], ["/about", "About"], ["/contact", "Contact"]];
 const header = (path) => `
 <a class="skip" href="#main">Skip to content</a>
-<div class="topbar"><div class="wrap"><div class="topbar-l"><a href="${tel}">${ic("phone")}${esc(site.phoneDisplay)}</a><a href="${waGeneral}" ${ext}>${ic("chat")}WhatsApp</a></div><div class="topbar-r">${esc(hoursSummary)} · Worli${branches.length ? " & " + branches.map((b) => esc(b.locality)).join(", ") : ""}</div></div></div>
+<div class="topbar"><div class="wrap"><div class="topbar-l"><a href="${tel}">${ic("phone")}${esc(site.phoneDisplay)}</a><a href="${waGeneral}" ${ext}>${ic("chat")}WhatsApp</a></div><div class="topbar-r">${esc(hoursSummary)} · ${esc(AREA)}${branches.length ? " & " + branches.map((b) => esc(b.locality)).join(", ") : ""}</div></div></div>
 <header class="hdr"><div class="wrap">
 <a class="brand" href="/" aria-label="${esc(site.name)}, home">${logoImg({ w: 86, sizes: "(min-width: 1080px) 86px, (min-width: 720px) 77px, 62px", alt: "" })}<span class="brand-txt"><b>${esc(site.name)}</b><small>${esc(site.descriptor)}</small></span></a>
 <nav class="nav" aria-label="Main">${NAV.map(([h, t]) => `<a href="${h}"${h === path ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav>
@@ -169,7 +189,7 @@ const header = (path) => `
 
 const disclaimer = `<div class="notice">${ic("info")}<p><strong>${esc(site.name)} is a private facilitation centre, not a government office.</strong> We help you prepare and file applications. Government fees are charged as per the official rate, plus our service charge${site.centreId ? `. Centre ID: ${esc(site.centreId)}` : ""}.</p></div>`;
 
-// Floating Call + WhatsApp buttons (the old site had these too). `waHref` lets a service page prefill its own message.
+// Floating Call + WhatsApp buttons. `waHref` lets a service page prefill its own message.
 const fab = (waHref) => `<nav class="fab" aria-label="Quick contact">
 <a class="fab-btn fab-call" href="${tel}" aria-label="Call ${esc(site.phoneDisplay)}"><span class="fab-lbl" aria-hidden="true">Call ${esc(site.phoneDisplay)}</span><span class="fab-ico">${ic("phone")}</span></a>
 <a class="fab-btn fab-wa" href="${waHref}" ${ext} aria-label="Chat on WhatsApp"><span class="fab-lbl" aria-hidden="true">Chat on WhatsApp</span><span class="fab-ico">${ic("whatsapp")}</span></a>
@@ -184,7 +204,7 @@ const footer = (waHref = waGeneral) => `
 <div><h2>Licences &amp; legal</h2><ul>${services.filter((s) => ["biz", "legal"].includes(s.category) && s.popular).concat(services.filter((s) => s.slug === "udyam-registration-msme")).slice(0, 6).map((s) => `<li><a href="${svcUrl(s)}">${esc(s.name)}</a></li>`).join("")}<li><a href="/services">All ${services.length} services</a></li></ul></div>
 <div><h2>About</h2><ul><li><a href="/about">About us</a></li><li><a href="/contact">Contact &amp; directions</a></li><li><a href="/feedback">Feedback &amp; reviews</a></li><li><a href="/privacy-policy">Privacy policy</a></li></ul></div>
 </div>
-<p class="note">© ${YEAR} ${esc(site.name)}. ${site.centreId ? `Aaple Sarkar Seva Kendra, Centre ID ${esc(site.centreId)}. A privately run centre in Worli, Mumbai, not a government office.` : "A private facilitation centre in Worli, Mumbai. Not a government office."} Government fees as per official rates; service charges apply.</p>
+<p class="note">© ${YEAR} ${esc(site.name)}. ${site.centreId ? `Aaple Sarkar Seva Kendra, Centre ID ${esc(site.centreId)}. A privately run centre in ${esc(AREA)}, ${esc(site.address.city)}, not a government office.` : `A private facilitation centre in ${esc(AREA)}, ${esc(site.address.city)}. Not a government office.`} Government fees as per official rates; service charges apply.</p>
 </div></footer>
 ${fab(waHref)}`;
 
@@ -293,7 +313,7 @@ const deckHead = () => `<link rel="stylesheet" href="${asset("deck", "css", minC
 const deck = () => {
   const order = [...services.filter((s) => s.popular), ...services.filter((s) => !s.popular)];
   const f1 = (n) => n.toFixed(1);
-  // seal: a serrated wax rosette; crest: "TE" monogram between two leaf sprigs
+  // seal: a serrated wax rosette with the short name; crest: the centre's monogram (site.json → monogram) between two leaf sprigs
   const star = Array.from({ length: 48 }, (_, k) => { const a = (Math.PI * k) / 24 - Math.PI / 2, r = k % 2 ? 28.6 : 31.5; return `${f1(40 + r * Math.cos(a))},${f1(40 + r * Math.sin(a))}`; }).join(" ");
   const leaves = [-1, 1].flatMap((side) => [0, 1, 2, 3, 4].map((k) => {
     const t = ((28 + k * 26) * Math.PI) / 180, x = 36 + side * 21 * Math.sin(t), y = 25 + 21 * Math.cos(t);
@@ -303,8 +323,8 @@ const deck = () => {
   const defs = `<svg class="sprite" width="0" height="0" aria-hidden="true"><defs>
 <radialGradient id="dk-wax" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#f7934a"/><stop offset=".5" stop-color="#d9541a"/><stop offset="1" stop-color="#9c3208"/></radialGradient>
 <path id="dk-top" d="M23 40a17 17 0 0 1 34 0"/><path id="dk-bot" d="M19.5 40a20.5 20.5 0 0 0 41 0"/>
-<symbol id="dk-seal" viewBox="0 0 80 100"><path d="M27 56 15 96l8.5-6 7 8.5L39 61z" fill="#9c3208"/><path d="M53 56l12 40-8.5-6-7 8.5L41 61z" fill="#c2410c"/><polygon points="${star}" fill="url(#dk-wax)"/><circle cx="40" cy="40" r="24.5" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width=".8"/><circle cx="40" cy="40" r="14.2" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width=".6" stroke-dasharray="1 1.5"/><g font-family="Georgia,serif" font-size="5.4" font-weight="700" letter-spacing="1" fill="#fff"><text><textPath href="#dk-top" startOffset="50%" text-anchor="middle">CHECKED</textPath></text><text><textPath href="#dk-bot" startOffset="50%" text-anchor="middle">TULJABHAVANI</textPath></text></g><path d="M33.5 40.5l4.6 4.6 9-9.6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="dk-crest" viewBox="0 0 72 50"><g fill="currentColor">${leaves}</g><circle cx="36" cy="25" r="16.5" fill="#12306b"/><circle cx="36" cy="25" r="13.8" fill="none" stroke="#ffc928" stroke-width=".9"/><circle cx="36" cy="25" r="18.6" fill="none" stroke="currentColor" stroke-width=".8" stroke-dasharray="1.2 1.6"/><text x="36" y="29.6" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="700" fill="#fff" letter-spacing=".6">TE</text></symbol>
+<symbol id="dk-seal" viewBox="0 0 80 100"><path d="M27 56 15 96l8.5-6 7 8.5L39 61z" fill="#9c3208"/><path d="M53 56l12 40-8.5-6-7 8.5L41 61z" fill="#c2410c"/><polygon points="${star}" fill="url(#dk-wax)"/><circle cx="40" cy="40" r="24.5" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width=".8"/><circle cx="40" cy="40" r="14.2" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width=".6" stroke-dasharray="1 1.5"/><g font-family="Georgia,serif" font-size="5.4" font-weight="700" letter-spacing="1" fill="#fff"><text><textPath href="#dk-top" startOffset="50%" text-anchor="middle">CHECKED</textPath></text><text><textPath href="#dk-bot" startOffset="50%" text-anchor="middle">${esc(BRAND.toUpperCase())}</textPath></text></g><path d="M33.5 40.5l4.6 4.6 9-9.6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="dk-crest" viewBox="0 0 72 50"><g fill="currentColor">${leaves}</g><circle cx="36" cy="25" r="16.5" fill="#12306b"/><circle cx="36" cy="25" r="13.8" fill="none" stroke="#ffc928" stroke-width=".9"/><circle cx="36" cy="25" r="18.6" fill="none" stroke="currentColor" stroke-width=".8" stroke-dasharray="1.2 1.6"/><text x="36" y="29.6" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="700" fill="#fff" letter-spacing=".6">${esc(site.monogram || BRAND.slice(0, 2).toUpperCase())}</text></symbol>
 </defs></svg>`;
   const card = (s, i) => {
     const cat = site.categories[s.category], no = String(i + 1).padStart(2, "0"), id = `dk-${s.slug}`;
@@ -327,7 +347,7 @@ const deck = () => {
 <div class="dc-rule" aria-hidden="true"></div>
 <div class="dc-facts"><p><b>${s.documents.length}</b>documents</p><p><b>${fee}</b>fee</p>${s.processingTime ? `<p><b>${esc(s.processingTime)}</b>time</p>` : ""}</div>
 <p class="dc-sum">${esc(s.summary)}</p>
-<div class="dc-foot"><p class="dc-sign"><span aria-hidden="true">Tuljabhavani</span>Tuljabhavani Enterprises · Worli</p><svg class="dc-seal" aria-hidden="true"><use href="#dk-seal"/></svg></div>
+<div class="dc-foot"><p class="dc-sign"><span aria-hidden="true">${esc(BRAND)}</span>${esc(site.name)} · ${esc(AREA)}</p><svg class="dc-seal" aria-hidden="true"><use href="#dk-seal"/></svg></div>
 </div></a>
 <div class="dcard-face dcard-back" id="${id}" hidden><div class="dc-frame">
 <div class="dc-top"><span lang="mr">आवश्यक कागदपत्रे</span><span class="dc-no">Nº ${no}</span></div>
@@ -360,7 +380,7 @@ const hoursTable = () => `<table class="hours"><caption class="sr">Opening hours
 const branchHtml = () => branches.map((b) => `<p class="branch"><strong>${esc(b.name)}</strong>${esc(b.line1)}, ${esc(b.locality)}, ${esc(b.city)} ${esc(b.postalCode)}</p>`).join("");
 const statusPill = () => `<p class="status" data-status><i aria-hidden="true"></i><span>${esc(hoursSummary)}</span></p>`;
 
-const mapBox = () => `<div class="map"><div class="map-bg" aria-hidden="true"></div><div class="map-pin">${ic("pin")}<p><strong>${esc(site.address.locality)}, ${esc(site.address.city)} ${esc(site.address.postalCode)}</strong><br><span class="note">Near Kasturba Gandhi Nagar</span></p><div class="btn-row"><a class="btn btn-primary btn-sm" href="${directions}" ${ext}>${ic("pin")}Get directions</a><button class="btn btn-ghost btn-sm" type="button" data-map="${esc(mapEmbed)}">Show map here</button></div></div></div>`;
+const mapBox = () => `<div class="map"><div class="map-bg" aria-hidden="true"></div><div class="map-pin">${ic("pin")}<p><strong>${esc(site.address.locality)}, ${esc(site.address.city)} ${esc(site.address.postalCode)}</strong>${site.landmark ? `<br><span class="note">${esc(site.landmark)}</span>` : ""}</p><div class="btn-row"><a class="btn btn-primary btn-sm" href="${directions}" ${ext}>${ic("pin")}Get directions</a><button class="btn btn-ghost btn-sm" type="button" data-map="${esc(mapEmbed)}">Show map here</button></div></div></div>`;
 
 const steps = [
   ["Tell us what you need", "Call, WhatsApp or walk in. We tell you which documents you need and what it will cost."],
@@ -383,7 +403,7 @@ const enquiryForm = (preset = "") => `
 </form>`;
 
 const faqs = [
-  ["Are you a government office?", `No. ${site.name} is a private facilitation centre in Worli. We help you prepare documents and file applications on the official government portals. The certificate itself is issued by the government department.`],
+  ["Are you a government office?", `No. ${site.name} is a private facilitation centre in ${AREA}. We help you prepare documents and file applications on the official government portals. The certificate itself is issued by the government department.`],
   ["How much does it cost?", "You pay the official government fee plus our service charge. The total depends on the service, so ask us on WhatsApp or at the counter and we will tell you before we start."],
   ["How long does a certificate take?", "It depends on the certificate and on the government office. Some services, like a notary or a digital life certificate, are done the same day. Certificates such as caste or income usually take a few weeks. We tell you the expected time for your case."],
   ["Do I need to visit the centre?", "For most services, yes, at least once, because original documents need to be checked and some services need a fingerprint or photo. You can share the documents on WhatsApp first so we can check that nothing is missing."],
@@ -395,11 +415,20 @@ const faqSchema = { "@context": "https://schema.org", "@type": "FAQPage", mainEn
 
 const carousel = (list) => list.length ? `
 <section class="banners" aria-roledescription="carousel" aria-label="Highlights from ${esc(site.name)}"><div class="wrap"><div class="car" data-carousel>
-<div class="car-track" role="group" aria-label="Banners" tabindex="0">${list.map((b, i) => `<figure class="car-slide" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${list.length}">${bannerImg(b, { eager: i === 0 })}</figure>`).join("")}</div>
+<div class="car-track" role="group" aria-label="Banners" tabindex="0">${list.map((b, i) => `<figure class="car-slide" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${list.length}">${zoomable(b, bannerImg(b, { eager: i === 0, sizes: posterSizes(b) }))}</figure>`).join("")}</div>
 ${list.length > 1 ? `<button class="car-btn car-prev" type="button" data-js hidden aria-label="Previous banner">${ic("arrow")}</button><button class="car-btn car-next" type="button" data-js hidden aria-label="Next banner">${ic("arrow")}</button>
 <div class="car-bar" data-js hidden>${list.map((b, i) => `<button class="car-dot" type="button" aria-label="Show banner ${i + 1}"${i === 0 ? ' aria-current="true"' : ""}></button>`).join("")}<button class="car-pause" type="button">Pause</button></div>` : ""}
 </div></div></section>` : "";
-const preloadBanner = (b) => bannerMeta[b.name] ? `<link rel="preload" as="image" type="image/webp" imagesrcset="${srcset(b.name)}" imagesizes="${BANNER_SIZES}" fetchpriority="high">` : "";
+// About page banner. A portrait or square poster sits beside the text on wide screens instead of filling the column.
+const aboutFigure = () => {
+  const b = site.banners?.about;
+  if (!b || !bannerMeta[b.name]) return "";
+  const poster = aspect(b) < 1.2;
+  const sizes = poster ? "(min-width: 720px) 300px, (min-width: 452px) 420px, calc(100vw - 32px)" : "(min-width: 960px) 700px, calc(100vw - 32px)";
+  return `<figure class="figure${poster ? " figure-poster" : ""}">${zoomable(b, bannerImg(b, { sizes }))}${b.caption ? `<figcaption>${esc(b.caption)}</figcaption>` : ""}</figure>`;
+};
+const andList = (xs) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`);
+const preloadBanner = (b) => bannerMeta[b.name] ? `<link rel="preload" as="image" type="image/webp" imagesrcset="${srcset(b.name)}" imagesizes="${posterSizes(b)}" fetchpriority="high">` : "";
 
 /* ---------------- pages ---------------- */
 rmSync(OUT, { recursive: true, force: true });
@@ -426,19 +455,19 @@ ${site.stats.asOf ? `<p class="stats-note">From our centre's records, ${esc(site
 // Home
 const QUICK = [["Caste", "caste"], ["Income", "income"], ["Domicile", "domicile"], ["PAN card", "pan"], ["Rent agreement", "leave license"], ["Name change", "gazette"]];
 emit("/", "index.html", {
-  title: `Aaple Sarkar Seva Kendra in Worli | ${site.name}`,
-  description: `Caste, income, domicile, PAN, passport, Gumasta and 20+ government services in Worli, Mumbai. Documents checked, filed and followed up. Call ${site.phoneDisplay}.`,
+  title: `Aaple Sarkar Seva Kendra in ${AREA} | ${site.name}`,
+  description: `Caste, income, domicile, PAN, passport, Gumasta and 20+ government services in ${AREA}, Mumbai. Documents checked, filed and followed up. Call ${site.phoneDisplay}.`,
   schema: [business, faqSchema],
-  head: (site.banners?.home?.length ? preloadBanner(site.banners.home[0]) : "") + deckHead(),
+  head: (homeBanners.length ? preloadBanner(homeBanners[0]) : "") + deckHead(),
   body: `
-${carousel(site.banners?.home || [])}
+${carousel(homeBanners)}
 <section class="hero"><div class="wrap hero-grid">
 <div>
 <p class="eyebrow">${ic("pin")}${esc(site.descriptor)}, Mumbai</p>
 <h1>Government certificates and documents, <span class="hl">handled properly.</span></h1>
 <p class="lede">Caste, income, domicile, PAN, passport, Gumasta, rent agreements and ${services.length - 7} more services. We check your documents before filing, submit the application, and follow it up until it is issued.</p>
 <div class="btn-row"><a class="btn btn-wa" href="${waGeneral}" ${ext}>${ic("chat")}WhatsApp us</a><a class="btn btn-ghost" href="${tel}">${ic("phone")}Call ${esc(site.phoneDisplay)}</a></div>
-<ul class="trust"><li>${ic("check")}Serving Worli since ${site.since}</li><li>${ic("check")}Documents checked before filing</li><li>${ic("check")}Help in Marathi, Hindi and English</li></ul>
+<ul class="trust"><li>${ic("check")}${site.since ? `Serving ${esc(AREA)} since ${site.since}` : `Walk-in centre in ${esc(AREA)}`}</li><li>${ic("check")}Documents checked before filing</li><li>${ic("check")}Help in Marathi, Hindi and English</li></ul>
 <div class="mt-s">${statusPill()}</div>
 </div>
 <div class="finder">
@@ -472,7 +501,7 @@ ${stepsHtml}
 </div></section>
 
 <section class="sec sec-alt" id="visit" aria-labelledby="visit-h"><div class="wrap">
-<div class="sec-head"><div><p class="kicker">Visit us</p><h2 id="visit-h">Walk in at Worli</h2></div>${statusPill()}</div>
+<div class="sec-head"><div><p class="kicker">Visit us</p><h2 id="visit-h">Walk in at ${esc(AREA)}</h2></div>${statusPill()}</div>
 <div class="visit">
 <div class="panel"><h3>${ic("pin")}Address</h3><address>${esc(site.address.line1)},<br>${esc(site.address.line2)},<br>${esc(site.address.locality)}, ${esc(site.address.city)} ${esc(site.address.postalCode)}</address>
 ${branchHtml()}
@@ -491,8 +520,8 @@ ${faqHtml}
 
 // Services directory
 emit("/services", "services.html", {
-  title: "All Services: Certificates, Licences & Legal | Tuljabhavani",
-  description: `All ${services.length} services at our Worli centre: caste, income, domicile and EWS certificates, Gumasta, Udyam, PAN, passport, notary and rent agreements.`,
+  title: `All Services: Certificates, Licences & Legal | ${BRAND}`,
+  description: `All ${services.length} services at our ${AREA} centre: caste, income, domicile and EWS certificates, Gumasta, Udyam, PAN, passport, notary and rent agreements.`,
   schema: [crumbs([["Home", "/"], ["Services", "/services"]]), { "@context": "https://schema.org", "@type": "ItemList", itemListElement: services.map((s, i) => ({ "@type": "ListItem", position: i + 1, url: abs(svcUrl(s)), name: s.name })) }],
   body: `
 <section class="phead"><div class="wrap">
@@ -508,11 +537,11 @@ for (const s of services) {
   const cat = site.categories[s.category];
   const related = services.filter((x) => x.category === s.category && x.slug !== s.slug).slice(0, 6);
   const waSvc = wa(`Hello ${site.name}, I need help with ${s.name}. Please tell me the documents and fee.`);
-  let title = `${s.name} in Worli, Mumbai – Documents & Help | Tuljabhavani`;
-  if (title.length > 65) title = `${s.name.replace(/\s*\(.*\)/, "")} in Mumbai – Documents & Help | Tuljabhavani`;
-  if (title.length > 65) title = `${s.name.replace(/\s*\(.*\)/, "")} in Mumbai | Tuljabhavani`;
-  let description = `${s.summary} Document checklist and help at our Worli centre. Call or WhatsApp ${site.phoneDisplay}.`;
-  if (description.length > 160) description = `${s.summary} Checklist and help in Worli. Call ${site.phoneDisplay}.`;
+  let title = `${s.name} in ${AREA}, Mumbai – Documents & Help | ${BRAND}`;
+  if (title.length > 65) title = `${s.name.replace(/\s*\(.*\)/, "")} in Mumbai – Documents & Help | ${BRAND}`;
+  if (title.length > 65) title = `${s.name.replace(/\s*\(.*\)/, "")} in Mumbai | ${BRAND}`;
+  let description = `${s.summary} Document checklist and help at our ${AREA} centre. Call or WhatsApp ${site.phoneDisplay}.`;
+  if (description.length > 160) description = `${s.summary} Checklist and help in ${AREA}. Call ${site.phoneDisplay}.`;
   const sections = s.sections.map((sec) => `<h2>${esc(sec.heading.replace(/^Eligibility Criteria$/, "Who can apply"))}</h2>${sec.items.length ? `<ul>${sec.items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>` : ""}${sec.paragraphs.filter((p) => !/^(visit us today|start your)/i.test(p)).map((p) => `<p>${esc(p)}</p>`).join("")}`).join("");
   emit(svcUrl(s), `services/${s.slug}.html`, {
     title, description, ogType: "article", waHref: waSvc,
@@ -552,7 +581,7 @@ ${disclaimer}
 <div class="fact"><span>Documents</span><b>${s.documents.length} items</b></div>
 <div class="fact"><span>Fee</span><b>${s.fee != null ? `₹${Number(s.fee).toLocaleString("en-IN")}+` : "Ask us"}</b></div>
 <div class="fact"><span>Time</span><b>${s.processingTime ? esc(s.processingTime) : "Varies"}</b></div>
-<div class="fact"><span>Where</span><b>Worli centre</b></div>
+<div class="fact"><span>Where</span><b>${esc(AREA)} centre</b></div>
 </div>
 <div class="panel"><h3>${ic("pin")}Visit us</h3><address>${esc(site.address.line1)}, ${esc(site.address.line2)}, ${esc(site.address.locality)} ${esc(site.address.postalCode)}</address>${statusPill()}<p><a href="${directions}" ${ext}>Get directions</a></p></div>
 ${related.length ? `<div class="panel"><h3>Related services</h3><ul class="related">${related.map((r) => `<li><a href="${svcUrl(r)}">${esc(r.name)}${ic("arrow")}</a></li>`).join("")}</ul></div>` : ""}
@@ -563,22 +592,22 @@ ${related.length ? `<div class="panel"><h3>Related services</h3><ul class="relat
 
 // About
 emit("/about", "about.html", {
-  title: `About Us: Seva Kendra in Worli since ${site.since} | Tuljabhavani`,
-  description: `${site.name} has helped people in Worli and nearby areas with government certificates, licences and legal documents since ${site.since}. Learn how we work.`,
+  title: `About Us: Seva Kendra in ${AREA}${site.since ? ` since ${site.since}` : ""} | ${BRAND}`,
+  description: `${site.name} helps people in ${AREA} and nearby areas with government certificates, licences and legal documents${site.since ? `, since ${site.since}` : ""}. Learn how we work.`,
   schema: [crumbs([["Home", "/"], ["About", "/about"]]), business],
   body: `
 <section class="phead"><div class="wrap">
 <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">About</li></ol></nav>
 <h1>About ${esc(site.name)}</h1>
-<p class="lede">A neighbourhood document and government-services centre in Worli, helping families, students, pensioners and small businesses since ${site.since}.</p>
+<p class="lede">A neighbourhood document and government-services centre in ${esc(AREA)}, helping families, students, pensioners and small businesses${site.since ? ` since ${site.since}` : ""}.</p>
 </div></section>
 ${statsBand()}
 <section class="sec pt-s"><div class="wrap detail">
 <article class="prose">
-${site.banners?.about && bannerMeta[site.banners.about.name] ? `<figure class="figure">${bannerImg(site.banners.about, { sizes: "(min-width: 960px) 700px, calc(100vw - 32px)" })}<figcaption>${esc(site.banners.about.caption || "")}</figcaption></figure>` : ""}
+${aboutFigure()}
 <h2>What we do</h2>
 <p>Government paperwork takes time, and small mistakes send applications back. We help you get it right the first time: we tell you exactly which documents you need, check them before filing, submit the application on the official portal, and follow it up until your certificate or licence is issued.</p>
-<p>For ${years} years we have helped people from Worli, Lower Parel, Prabhadevi, Parel and Dadar with:</p>
+<p>${years ? `For ${years} years we have helped` : "We help"} people from ${esc(andList([AREA, ...nearby]))} with:</p>
 <ul>${Object.entries(site.categories).map(([k, c]) => `<li><strong>${esc(c.name)}</strong>: ${services.filter((s) => s.category === k).slice(0, 4).map((s) => `<a href="${svcUrl(s)}">${esc(s.name)}</a>`).join(", ")}${services.filter((s) => s.category === k).length > 4 ? " and more" : ""}</li>`).join("")}</ul>
 <h2>How we work</h2>
 <ul><li><strong>Clear cost.</strong> You know the government fee and our service charge before we begin.</li><li><strong>Checked documents.</strong> Every paper is checked before filing.</li><li><strong>Your language.</strong> Marathi, Hindi or English.</li><li><strong>Your data stays private.</strong> Documents are used only for your application.</li></ul>
@@ -594,8 +623,8 @@ ${stepsHtml}
 
 // Contact
 emit("/contact", "contact.html", {
-  title: "Contact & Directions, Worli, Mumbai 400018 | Tuljabhavani",
-  description: `Call or WhatsApp ${site.phoneDisplay}, or visit us at Parel Shivneri CHS, Kasturba Gandhi Nagar, Worli, Mumbai 400018. Opening hours and directions.`,
+  title: `Contact & Directions, ${AREA}, ${site.address.city} ${site.address.postalCode} | ${BRAND}`,
+  description: `Call or WhatsApp ${site.phoneDisplay}, or visit us at ${site.address.line1}, ${AREA}, ${site.address.city} ${site.address.postalCode}. Opening hours and directions.`,
   schema: [crumbs([["Home", "/"], ["Contact", "/contact"]]), business],
   body: `
 <section class="phead"><div class="wrap">
@@ -622,8 +651,8 @@ ${branchHtml()}
 
 // Feedback
 emit("/feedback", "feedback.html", {
-  title: `Feedback & Reviews | ${site.name}, Worli`,
-  description: `Tell us how we did. Leave a Google review for ${site.name} in Worli or send your feedback and suggestions to us directly on WhatsApp.`,
+  title: `Feedback & Reviews | ${site.name}, ${AREA}`,
+  description: `Tell us how we did. Leave a Google review for ${site.name} in ${AREA} or send your feedback and suggestions to us directly on WhatsApp.`,
   schema: [crumbs([["Home", "/"], ["Feedback", "/feedback"]])],
   body: `
 <section class="phead"><div class="wrap">
@@ -666,13 +695,13 @@ emit("/privacy-policy", "privacy-policy.html", {
 // 404
 write("404.html", page({
   path: "/404", title: `Page not found | ${site.name}`,
-  description: `This page does not exist. Search all government services at ${site.name}, Worli, or call or WhatsApp us on ${site.phoneDisplay} for help.`,
+  description: `This page does not exist. Search all government services at ${site.name}, ${AREA}, or call or WhatsApp us on ${site.phoneDisplay} for help.`,
   body: `<section class="phead"><div class="wrap"><h1>We couldn't find that page</h1><p class="lede">It may have moved. Try the service list, or ask us directly.</p><div class="btn-row"><a class="btn btn-primary" href="/services">See all services</a><a class="btn btn-wa" href="${waGeneral}" ${ext}>${ic("chat")}WhatsApp us</a></div></div></section><div class="spacer"></div>`,
-}).replace('<link rel="canonical" href="https://tuljabhavanienterprises.in/404">', '<meta name="robots" content="noindex">'));
+}).replace(`<link rel="canonical" href="${abs("/404")}">`, '<meta name="robots" content="noindex">'));
 
 /* ---------------- assets & host config ---------------- */
 write(jsName, js);
-write("site.webmanifest", JSON.stringify({ name: site.name, short_name: "Tuljabhavani", start_url: `${BASE}/`, display: "browser", background_color: "#ffffff", theme_color: "#12306b", icons: [{ src: `${BASE}/icon-192.png`, sizes: "192x192", type: "image/png" }, { src: `${BASE}/icon-512.png`, sizes: "512x512", type: "image/png" }] }, null, 1));
+write("site.webmanifest", JSON.stringify({ name: site.name, short_name: BRAND, start_url: `${BASE}/`, display: "browser", background_color: "#ffffff", theme_color: "#12306b", icons: [{ src: `${BASE}/icon-192.png`, sizes: "192x192", type: "image/png" }, { src: `${BASE}/icon-512.png`, sizes: "512x512", type: "image/png" }] }, null, 1));
 // Pre-rendered images (og.png, icons, favicon.ico) come from tools/make-images.mjs → src/static (logo: tools/make-logo.mjs)
 const STATIC = join(SRC, "static");
 if (existsSync(STATIC)) {
@@ -710,8 +739,6 @@ write("_headers", `/*
   Cache-Control: public, max-age=2592000
 `);
 write("_redirects", [
-  ...services.filter((s) => s.oldSlug).map((s) => `/services/${s.oldSlug} /services/${s.slug} 301`),
-  "/gallery /about 301",
   "/index.php / 301",
   "/home / 301",
 ].join("\n") + "\n");
