@@ -41,7 +41,7 @@ npm run banners   # node tools/make-banners.mjs → src/banners-src/* → respon
 
 - [ ] **Domain.** `matoshreeenterprises.in` is a placeholder. Register the domain (or choose another), set `url` in `site.json` and set `urlConfirmed: true`.
 - [ ] **Opening hours.** Google shows "closes 9 PM". The opening time (10 am) and the closed day (Sunday) are guesses. Confirm them and set `hours.confirmed: true`, which also removes the "please call before visiting" note.
-- [ ] **Phone and WhatsApp.** The site uses 70451 32313 (the number on Google and on the FSSAI poster) for both. The posters also list 75064 64355, 91527 40070 and 99873 15956. Confirm which number answers calls and WhatsApp.
+- [x] **Phone and WhatsApp.** 75064 64355 for both calls and WhatsApp (confirmed 2026-12-05). The FSSAI poster still prints 70451 32313, and Google may list that number too: update the Google Business Profile to match.
 - [ ] **Opening year** (`since`). Unknown, so "since …" is hidden everywhere. Set it to show "Serving Parel since …" and the year in structured data.
 - [ ] **Centre ID and authorisation.** The header shows the Aaple Sarkar + Maha e-Seva Kendra logo and the posters say "Aple Sarkar Kendra (CSC Center)". Confirm the owner holds that authorisation and set `centreId` (the footer then shows it). If not, remove the logo: delete `src/data/logo.json` and rebuild.
 - [ ] **Aadhaar poster and the national emblem.** The sample Aadhaar card on that poster shows the State Emblem of India. The State Emblem of India (Prohibition of Improper Use) Act, 2005 does not allow a private business to use it. Ask the designer for a version without it, save it as `src/banners-src/aadhaar-services.webp` (or .png) and run `npm run banners && npm run build`.
