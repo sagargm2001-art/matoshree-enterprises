@@ -1,7 +1,7 @@
 // Service card deck (home page): built to assets/deck.<hash>.js and loaded on the home page only.
 // Progressive enhancement: the HTML is a row of card links. This turns it into a coverflow on every screen (the front
 // card in the middle, the next ones angled away on both sides; on phones they peek in at the edges), deals the cards in from a pile when the section comes into view, tilts the front card
-// towards the mouse, and turns a card over to show its document list. No innerHTML (Trusted Types); styles are set
+// towards the mouse, turns a card over to show its document list, and moves on by itself every few seconds. No innerHTML (Trusted Types); styles are set
 // through the CSSOM only; no animation frames while nothing moves.
 (() => {
   "use strict";
@@ -297,6 +297,53 @@
   $("[data-flipcur]").addEventListener("click", () => flip(list[cur]));
   $("[data-shuffle]").addEventListener("click", shuffle);
   chips.forEach((c) => c.addEventListener("click", () => filter(c.dataset.f)));
+
+  /* ---------- autoplay: the deck moves on by itself, one card every few seconds ---------- */
+  // It waits while the deck is off screen or the tab is hidden, while the mouse is on the front card, keyboard focus is
+  // in the deck, a finger is on it or a card is turned over; any move by hand gives a longer pause before it carries on.
+  // Pause / Play stops and starts it (remembered on the device). With reduced motion it does not run.
+  // Automatic moves are not announced: the counter's live region goes quiet for them and speaks again for moves by hand.
+  const AUTO = 3200, IDLE = 7000;
+  const autoBtn = $("[data-auto]"), live = $(".deck-count");
+  let autoT = 0, seen = false, hovered = false, paused = store.get("tje-deck-auto") === "off";
+  const autoOn = () => !paused && !reduce.matches;
+  const keyFocus = () => { const a = document.activeElement; return a !== autoBtn && root.contains(a) && a.matches(":focus-visible"); };
+  const held = () => !seen || document.hidden || hovered || drag || keyFocus() || list[cur].classList.contains("flip")
+    || root.classList.contains("dealing") || root.classList.contains("hinting");
+  const schedule = (ms = AUTO) => { clearTimeout(autoT); autoT = autoOn() && seen ? setTimeout(tick, ms) : 0; };
+  const tick = () => {
+    if (!autoOn()) return;
+    if (held()) { schedule(1000); return; }
+    if (live) live.setAttribute("aria-live", "off");
+    go(cur + 1);
+    schedule();
+  };
+  const byHand = (e) => {
+    if (e.target.closest && e.target.closest("[data-auto]")) return;
+    if (live) live.setAttribute("aria-live", "polite");
+    schedule(IDLE);
+  };
+  ["pointerdown", "keydown", "click"].forEach((t) => root.addEventListener(t, byHand, true));
+  track.addEventListener("pointermove", (e) => { hovered = e.pointerType === "mouse" && !!e.target.closest(".dcard.top"); });
+  track.addEventListener("pointerleave", () => { hovered = false; });
+  const showBtn = () => {
+    if (!autoBtn) return;
+    autoBtn.hidden = reduce.matches;
+    autoBtn.toggleAttribute("data-paused", paused);
+  };
+  if (autoBtn) autoBtn.addEventListener("click", () => {
+    paused = !paused;
+    store.set("tje-deck-auto", paused ? "off" : "on");
+    showBtn();
+    if (live) live.setAttribute("aria-live", "polite");
+    schedule(paused ? 0 : 900);
+  });
+  reduce.addEventListener("change", () => { showBtn(); schedule(); });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) schedule(); });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([en]) => { seen = en.isIntersecting; schedule(); }, { threshold: .35 }).observe(track);
+  }
+  showBtn();
 
   /* ---------- one-time swipe hint (touch screens) ---------- */
   let hintT = 0;

@@ -89,7 +89,12 @@ html.lg .deck{--ch:26.75rem} /* A+: names wrap onto one more line */
 .deck-count b{color:var(--text);font-weight:600}
 .deck-progress{width:8rem;height:4px;border-radius:var(--r-full);background:var(--line-2);overflow:hidden}
 .deck-progress i{display:block;height:100%;border-radius:inherit;background:var(--gold);transform-origin:0 50%;transform:scaleX(0);transition:transform var(--t-move) var(--ease)}
-.deck-tools{display:flex;justify-content:center;gap:var(--s-100);margin-top:var(--s-200)}
+.deck-tools{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s-100);margin-top:var(--s-200)}
+/* Pause / Play for the deck's own movement (deck.js → autoplay) */
+.deck-auto [data-i]{display:inline-flex;align-items:center;gap:inherit}
+.deck-auto .ico{width:1rem;height:1rem}
+.deck-auto [data-i=play],.deck-auto[data-paused] [data-i=pause]{display:none}
+.deck-auto[data-paused] [data-i=play]{display:inline-flex}
 .deck-tip{margin-top:var(--s-200);text-align:center;color:var(--muted)}
 .tip-touch{display:none}
 @media (pointer:coarse){.tip-touch{display:inline}.tip-mouse{display:none}}
