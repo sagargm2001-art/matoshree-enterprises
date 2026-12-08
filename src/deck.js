@@ -1,6 +1,6 @@
 // Service card deck (home page): built to assets/deck.<hash>.js and loaded on the home page only.
-// Progressive enhancement: the HTML is a row of card links. This turns it into a swipeable stack (phones) or a
-// coverflow (wide screens), deals the cards in from a pile when the section comes into view, tilts the front card
+// Progressive enhancement: the HTML is a row of card links. This turns it into a coverflow on every screen (the front
+// card in the middle, the next ones angled away on both sides; on phones they peek in at the edges), deals the cards in from a pile when the section comes into view, tilts the front card
 // towards the mouse, and turns a card over to show its document list. No innerHTML (Trusted Types); styles are set
 // through the CSSOM only; no animation frames while nothing moves.
 (() => {
@@ -46,24 +46,13 @@
   });
 
   /* ---------- where a card sits for its distance d from the front card ---------- */
-  const STACK = [ // phones: the front card and three peeking out behind it
-    { x: 0, y: 0, r: 0, s: 1, dim: 0 },
-    { x: 14, y: 14, r: 3.5, s: .955, dim: .2 },
-    { x: -12, y: 26, r: -3, s: .91, dim: .4 },
-    { x: 8, y: 36, r: 5, s: .865, dim: .55 },
-  ];
-  const cardW = () => cards[0].offsetWidth || 300;
   const spread = () => Math.min(1, Math.max(.6, (track.clientWidth / 2 - 40) / 580));
   const slot = (d) => {
-    if (wide.matches) { // coverflow
-      const a = Math.min(Math.abs(d), 3), sg = Math.sign(d), k = spread();
-      return { x: sg * [0, 262, 448, 580][a] * k, y: [0, 8, 18, 24][a], r: 0, ry: -sg * [0, 30, 40, 46][a], s: [1, .86, .72, .6][a], o: a < 3 ? 1 : 0, z: 50 - a * 5, dim: [0, .35, .6, .8][a] };
-    }
-    if (d < 0) return { x: -cardW() * 1.3, y: -12, r: -14, ry: 0, s: 1, o: d === -1 ? 1 : 0, z: 60 + d, dim: 0 };
-    const p = STACK[Math.min(d, 3)];
-    return { x: p.x, y: p.y, r: p.r, ry: 0, s: p.s, o: d <= 3 ? 1 : 0, z: 50 - d, dim: p.dim };
+    // coverflow: the same on every screen; spread() packs the side cards closer on narrow ones
+    const a = Math.min(Math.abs(d), 3), sg = Math.sign(d), k = spread();
+    return { x: sg * [0, 262, 448, 580][a] * k, y: [0, 8, 18, 24][a], r: 0, ry: -sg * [0, 30, 40, 46][a], s: [1, .86, .72, .6][a], o: a < 3 ? 1 : 0, z: 50 - a * 5, dim: [0, .35, .6, .8][a] };
   };
-  const unit = () => (wide.matches ? 262 * spread() : cardW() * 1.3); // px of drag that moves one card
+  const unit = () => 262 * spread(); // px of drag that moves one card
   const dist = (i) => { const n = list.length; let d = (((i - cur) % n) + n) % n; if (d > n / 2) d -= n; return d; };
   const mix = (A, B, t) => { const o = {}; for (const k in A) o[k] = A[k] + (B[k] - A[k]) * t; return o; };
   const put = (li, v, z) => {
@@ -171,7 +160,7 @@
   /* ---------- deal: cards fly in from a pile, the farthest first ---------- */
   const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
   const later = (fn, ms) => timers.push(setTimeout(fn, ms));
-  const shows = (d) => (wide.matches ? Math.abs(d) <= 2 : d >= 0 && d <= 3);
+  const shows = (d) => Math.abs(d) <= 2;
   const toPile = (animate) => {
     if (!animate) root.classList.add("drag");
     const y = track.clientHeight * .1; // low in the stage, clear of the arrows and counter below it
@@ -266,7 +255,8 @@
     dragged = true;
     setTimeout(() => { dragged = false; }, 0);
     const u = unit(), fling = Math.abs(d.v) > .45 ? -Math.sign(d.v) : 0;
-    let step = wide.matches ? -Math.round(d.dx / u) : d.dx < -u * .2 ? 1 : d.dx > u * .2 ? -1 : 0;
+    let step = -Math.round(d.dx / u);
+    if (!step && !wide.matches && Math.abs(d.dx) > u * .2) step = d.dx < 0 ? 1 : -1; // a short swipe on a phone still moves one card
     if (!step) step = fling;
     step ? go(cur + step) : place(0);
   };

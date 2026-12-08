@@ -1,7 +1,7 @@
 /* Service card deck (home page): built to assets/deck.<hash>.css and loaded on the home page only.
    The cards are the hero's certificates (styles.css → .cert-frame): paper, gold rules, the crest and the seal; the back
-   lists the documents on the same paper. Without JS: a row of card fronts you scroll sideways. With JS (.deck.on): a stack you swipe on
-   phones and a coverflow on wide screens. Only transform and opacity animate, on the site's one easing curve. */
+   lists the documents on the same paper. Without JS: a row of card fronts you scroll sideways. With JS (.deck.on): a coverflow on every
+   screen, swiped on phones and dragged or clicked with a mouse. Only transform and opacity animate, on the site's one easing curve. */
 
 .deck-sec{overflow-x:clip}
 .deck{--cw:min(82vw,19rem);--ch:26rem;position:relative}
