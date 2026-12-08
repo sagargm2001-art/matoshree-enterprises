@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const DIST = join(ROOT, "dist");
-const SITE_URL = JSON.parse(readFileSync(join(ROOT, "src/data/site.json"), "utf8")).url;
+const SITE_URL = JSON.parse(readFileSync(join(ROOT, "src/data/site.json"), "utf8")).url.replace(/\/$/, ""); // the canonical domain
 const files = [];
 (function walk(d) { for (const f of readdirSync(d)) { const p = join(d, f); statSync(p).isDirectory() ? walk(p) : p.endsWith(".html") && files.push(p); } })(DIST);
 
@@ -23,10 +23,20 @@ for (const f of files) {
   const desc = unesc((h.match(/<meta name="description" content="([^"]*)"/) || [])[1] || "");
   if (!title) err("missing <title>"); else if (title.length > 65) err(`title ${title.length} chars`);
   if (!desc) err("missing meta description"); else if (desc.length < 70 || desc.length > 165) err(`description ${desc.length} chars`);
-  if (rel !== "404.html" && !h.includes(`<link rel="canonical" href="${SITE_URL}`)) err("missing canonical");
+  if (rel !== "404.html" && !h.includes(`<link rel="canonical" href="${SITE_URL}`)) err(`missing canonical on ${SITE_URL}`);
+  if (rel === "404.html" && !h.includes('<meta name="robots" content="noindex">')) err("404 page is not noindex");
   const h1 = (h.match(/<h1[\s>]/g) || []).length; if (h1 !== 1) err(`${h1} <h1> elements`);
   if (/ style="/.test(h.replace(/<svg class="sprite"[^>]*>/, ""))) err("inline style attribute (blocked by CSP)");
-  if (!/<html lang="en-IN">/.test(h)) err("missing lang");
+  // Marathi pages live at mr.html and mr/…; each page except 404 names both language versions, and they exist
+  const mr = rel === "mr.html" || rel.startsWith("mr/");
+  if (!h.includes(`<html lang="${mr ? "mr-IN" : "en-IN"}">`)) err(`missing lang (${mr ? "mr-IN" : "en-IN"})`);
+  if (rel !== "404.html") for (const hl of ["en-IN", "mr-IN", "x-default"]) {
+    const href = (h.match(new RegExp(`<link rel="alternate" hreflang="${hl}" href="([^"]+)">`)) || [])[1];
+    if (!href) { err(`missing hreflang ${hl}`); continue; }
+    const p = href.replace(SITE_URL, "").replace(/^\/$/, "/index").replace(/^\//, "");
+    if (!files.some((f) => relative(DIST, f).replace(/\\/g, "/") === p + ".html")) err(`hreflang ${hl} points to a missing page: ${href}`);
+  }
+  if (!h.includes('class="lang"')) err("no English / मराठी switch");
   if (!/<main id="main">/.test(h)) err("missing <main>");
   if (/maximum-scale|user-scalable=no/.test(h)) err("zoom disabled");
   for (const m of h.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)) if (!strip(m[2]) && !/aria-label="/.test(m[1])) err(`link without text: ${m[1].slice(0, 60)}`);
@@ -48,14 +58,15 @@ for (const f of files) {
 const lum = (hex) => { const c = hex.match(/\w\w/g).map((x) => parseInt(x, 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
 const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
 const pairs = {
-  page: [["text on bg", "#0f1f3d", "#f4f6fa"], ["muted on bg", "#4a5873", "#f4f6fa"], ["muted on white", "#4a5873", "#ffffff"], ["muted on surface-2", "#4a5873", "#eef2f8"], ["muted on checked doc", "#4a5873", "#e7f5ea"], ["navy heading on bg", "#12306b", "#f4f6fa"], ["navy on navy-soft chip", "#12306b", "#e8eef9"], ["saffron text on white", "#b34100", "#ffffff"], ["saffron text on saffron-soft", "#b34100", "#fff1e6"], ["green text on green-soft", "#13703a", "#e7f5ea"], ["purple icon on tint", "#5b2a86", "#f1e9fb"], ["teal icon on tint", "#0c5f68", "#e2f3f5"], ["error text", "#b42318", "#ffffff"]],
-  buttons: [["white on navy", "#ffffff", "#12306b"], ["white on WhatsApp green", "#ffffff", "#13703a"], ["white on dark saffron", "#ffffff", "#c2410c"], ["navy on yellow", "#0b1f4a", "#ffc928"], ["CTA card text", "#dbe3f2", "#12306b"]],
-  topbar: [["white on saffron end", "#ffffff", "#c2410c"], ["white on saffron mid", "#ffffff", "#a1430f"], ["white on green mid", "#ffffff", "#1f6b37"], ["white on green end", "#ffffff", "#15803d"]],
-  footer: [["footer text", "#d6deeb", "#0b1f4a"], ["footer headings", "#ffb27a", "#0b1f4a"], ["footer note", "#b8c4da", "#0b1f4a"], ["footer links", "#ffffff", "#0b1f4a"]],
-  // service card deck (home): text on the cream card paper, worst case = the darker paper edge #f5e8cf
-  deck: [["card name navy on paper", "#12306b", "#f5e8cf"], ["card muted on paper", "#4a5873", "#f5e8cf"], ["certificates text on paper", "#b34100", "#f5e8cf"], ["business text on paper", "#13703a", "#f5e8cf"], ["property text on paper", "#12306b", "#f5e8cf"], ["ID text on paper", "#5b2a86", "#f5e8cf"], ["insurance text on paper", "#0c5f68", "#f5e8cf"], ["card body text on paper", "#0f1f3d", "#f5e8cf"], ["swipe hint", "#ffffff", "#0b1f4a"], ["chip count on pressed chip", "#ffffff", "#c2410c"]],
-  // stat cards: navy-deep + 9% white (hover state, the lightest case) = #213359
-  stats: [["stats Marathi line", "#ffb27a", "#0b1f4a"], ["stat label", "#e9eef7", "#213359"], ["stat Marathi label", "#b8c4da", "#213359"], ["stats note", "#b8c4da", "#0b1f4a"]],
+  // white, ink and gold (src/styles.css): white page, light-grey sections #f6f7f9, light tiles #eef1f6
+  page: [["text on white", "#111522", "#ffffff"], ["text on grey section", "#111522", "#f6f7f9"], ["muted on white", "#5b6170", "#ffffff"], ["muted on grey section", "#5b6170", "#f6f7f9"], ["muted on light tile", "#5b6170", "#eef1f6"], ["muted on checked doc", "#5b6170", "#ecf3ee"], ["text on notice", "#111522", "#f4f5f8"], ["heading ink on white", "#141d30", "#ffffff"], ["heading ink on grey section", "#141d30", "#f6f7f9"], ["hero heading gradient end", "#5d6578", "#ffffff"], ["link on white", "#1d2a47", "#ffffff"], ["link on grey section", "#1d2a47", "#f6f7f9"], ["ink icon on light tile", "#1d2a47", "#eef1f6"], ["gold eyebrow on white", "#7a5715", "#ffffff"], ["gold eyebrow on grey section", "#7a5715", "#f6f7f9"], ["gold on gold tint", "#7a5715", "#f4f5f8"], ["link hover gold", "#7a5715", "#ffffff"], ["green on green tint", "#1f5c40", "#ecf3ee"], ["error text", "#b42318", "#ffffff"], ["review stars", "#7a5715", "#ffffff"]],
+  buttons: [["white on WhatsApp green", "#ffffff", "#1f5c40"], ["white on green hover", "#ffffff", "#17482f"], ["white on ink button", "#ffffff", "#141d30"], ["white on ink hover", "#ffffff", "#2b3956"], ["white on ink Call", "#ffffff", "#141d30"], ["chip selected", "#ffffff", "#141d30"]],
+  // moving services bar fixed at the top: white glass (90% white, also over the ink call to action card), ink tag
+  ticker: [["service name on bar", "#111522", "#ffffff"], ["second line on bar", "#5b6170", "#ffffff"], ["second line on bar over ink card", "#5b6170", "#e8e8ea"], ["tag text on ink pill", "#ffffff", "#141d30"], ["tag hover", "#ffffff", "#2b3956"]],
+  // certificate cards: white paper, ink for the label, frame and signature; the cards behind show at 90%
+  certs: [["text on paper", "#111522", "#ffffff"], ["muted on paper", "#5b6170", "#ffffff"], ["ink label on paper", "#1d2a47", "#ffffff"], ["ink label on light tile pill", "#1d2a47", "#eef1f6"], ["muted, card behind", "#6b717e", "#ffffff"], ["ink, card behind", "#343f59", "#ffffff"]],
+  // ink cards: final call to action and the side card on About (#141d30), its promise rows (#1e2a42)
+  dark: [["heading on ink", "#ffffff", "#141d30"], ["muted on ink", "#b9bfcb", "#141d30"], ["muted on ink row", "#b9bfcb", "#1e2a42"], ["gold tick on ink row", "#d8b765", "#1e2a42"]],
 };
 for (const [mode, list] of Object.entries(pairs)) for (const [name, fg, bg] of list) {
   const r = ratio(fg, bg);

@@ -1,6 +1,8 @@
-// Service card deck (home page). Progressive enhancement: the HTML is a scroll-snap row of card links.
-// This turns it into a swipeable stack (phones) or a coverflow (wide screens), deals the cards in once,
-// and flips a card to show its document list. No innerHTML (Trusted Types); no animation frames while idle.
+// Service card deck (home page): built to assets/deck.<hash>.js and loaded on the home page only.
+// Progressive enhancement: the HTML is a row of card links. This turns it into a swipeable stack (phones) or a
+// coverflow (wide screens), deals the cards in from a pile when the section comes into view, tilts the front card
+// towards the mouse, and turns a card over to show its document list. No innerHTML (Trusted Types); styles are set
+// through the CSSOM only; no animation frames while nothing moves.
 (() => {
   "use strict";
   const root = document.querySelector("[data-deck]");
@@ -12,14 +14,16 @@
   if (cards.length < 2) return;
   const mq = (q) => window.matchMedia(q);
   const reduce = mq("(prefers-reduced-motion: reduce)");
-  const wide = mq("(min-width: 880px)");
+  const wide = mq("(min-width: 1024px)");
   const coarse = mq("(pointer: coarse)");
+  const fine = mq("(hover: hover) and (pointer: fine)");
   const store = {
     get(k) { try { return localStorage.getItem(k); } catch { return null; } },
     set(k, v) { try { localStorage.setItem(k, v); } catch { /* private mode */ } },
   };
   const front = (li) => $(".dcard-front", li);
   const back = (li) => $(".dcard-back", li);
+  const tiltOf = (li) => $(".dcard-tilt", li);
 
   let order = cards.slice(); // base order: popular first (Shuffle changes it)
   let list = order.slice();  // the cards in the current filter
@@ -36,30 +40,30 @@
     f.setAttribute("role", "button");
     f.setAttribute("aria-expanded", "false");
     f.setAttribute("aria-controls", b.id);
-    f.setAttribute("aria-label", `${li.dataset.name}, ${li.dataset.docs} documents. Show the document list`);
+    f.setAttribute("aria-label", li.dataset.label);
     f.tabIndex = -1;
     li.setAttribute("aria-hidden", "true");
   });
 
-  /* ---------- geometry: where a card sits for its distance d from the top card ---------- */
-  const STACK = [ // the top card and the three peeking out behind it
+  /* ---------- where a card sits for its distance d from the front card ---------- */
+  const STACK = [ // phones: the front card and three peeking out behind it
     { x: 0, y: 0, r: 0, s: 1, dim: 0 },
-    { x: 13, y: 15, r: 3.6, s: .955, dim: .06 },
-    { x: -11, y: 27, r: -3.2, s: .91, dim: .12 },
-    { x: 7, y: 37, r: 5.4, s: .865, dim: .18 },
+    { x: 14, y: 14, r: 3.5, s: .955, dim: .2 },
+    { x: -12, y: 26, r: -3, s: .91, dim: .4 },
+    { x: 8, y: 36, r: 5, s: .865, dim: .55 },
   ];
   const cardW = () => cards[0].offsetWidth || 300;
   const spread = () => Math.min(1, Math.max(.6, (track.clientWidth / 2 - 40) / 580));
   const slot = (d) => {
     if (wide.matches) { // coverflow
       const a = Math.min(Math.abs(d), 3), sg = Math.sign(d), k = spread();
-      return { x: sg * [0, 262, 448, 580][a] * k, y: [0, 6, 14, 20][a], r: 0, ry: -sg * [0, 34, 42, 48][a], s: [1, .84, .7, .6][a], o: a < 3 ? 1 : 0, z: 50 - a * 5, dim: [0, .22, .4, .55][a] };
+      return { x: sg * [0, 262, 448, 580][a] * k, y: [0, 8, 18, 24][a], r: 0, ry: -sg * [0, 30, 40, 46][a], s: [1, .86, .72, .6][a], o: a < 3 ? 1 : 0, z: 50 - a * 5, dim: [0, .35, .6, .8][a] };
     }
-    if (d < 0) return { x: -cardW() * 1.25, y: -18, r: -16, ry: 0, s: 1, o: d === -1 ? 1 : 0, z: 60 + d, dim: 0 };
+    if (d < 0) return { x: -cardW() * 1.3, y: -12, r: -14, ry: 0, s: 1, o: d === -1 ? 1 : 0, z: 60 + d, dim: 0 };
     const p = STACK[Math.min(d, 3)];
     return { x: p.x, y: p.y, r: p.r, ry: 0, s: p.s, o: d <= 3 ? 1 : 0, z: 50 - d, dim: p.dim };
   };
-  const unit = () => (wide.matches ? 262 * spread() : cardW() * 1.25); // px of drag that moves one card
+  const unit = () => (wide.matches ? 262 * spread() : cardW() * 1.3); // px of drag that moves one card
   const dist = (i) => { const n = list.length; let d = (((i - cur) % n) + n) % n; if (d > n / 2) d -= n; return d; };
   const mix = (A, B, t) => { const o = {}; for (const k in A) o[k] = A[k] + (B[k] - A[k]) * t; return o; };
   const put = (li, v, z) => {
@@ -87,7 +91,21 @@
     const fl = on && li.classList.contains("flip");
     front(li).tabIndex = on && !fl ? 0 : -1;
     back(li).inert = !fl;
+    if (!on) untilt(li);
   };
+
+  /* ---------- fit: a back shows as many documents as fit, and counts the rest ---------- */
+  // The build guesses from the text length; this measures, so long Marathi lines and the A+ larger text never spill.
+  const fitBacks = () => cards.forEach((li) => {
+    const b = back(li), ul = $(".dc-docs", b), more = $(".dc-more", b);
+    if (!ul || !more) return;
+    const rows = $$("li", ul), total = Number(ul.dataset.total) || rows.length;
+    const setMore = (k) => { const n = total - k; more.hidden = n <= 0; more.textContent = more.dataset.tpl.replace("{n}", String(n)); };
+    let k = rows.length;
+    rows.forEach((r) => { r.hidden = false; });
+    setMore(k);
+    while (k > 1 && b.scrollHeight > b.clientHeight + 1) { rows[--k].hidden = true; setMore(k); }
+  });
 
   /* ---------- counter ---------- */
   const nEl = $("[data-n]"), tEl = $("[data-t]"), nameEl = $("[data-now]"), bar = $(".deck-progress i");
@@ -98,6 +116,19 @@
     bar.style.transform = `scaleX(${((cur + 1) / list.length).toFixed(4)})`;
   };
 
+  /* ---------- hover tilt: the front card leans towards the mouse ---------- */
+  const untilt = (li) => { const t = tiltOf(li); t.style.removeProperty("--tx"); t.style.removeProperty("--ty"); };
+  const tiltAt = (e) => {
+    if (!fine.matches || reduce.matches) return;
+    const li = list[cur], r = li.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    if (Math.abs(x) > .55 || Math.abs(y) > .55) { untilt(li); return; }
+    const t = tiltOf(li);
+    t.style.setProperty("--ty", `${(x * 10).toFixed(2)}deg`);
+    t.style.setProperty("--tx", `${(-y * 8).toFixed(2)}deg`);
+  };
+  track.addEventListener("pointerleave", () => untilt(list[cur]));
+
   /* ---------- flip ---------- */
   // focus: "key" moves focus onto the face that is now showing; otherwise focus is only rescued if it would be lost.
   const flip = (li, on, focus) => {
@@ -105,6 +136,11 @@
     on = on === undefined ? !li.classList.contains("flip") : on;
     if (on === li.classList.contains("flip")) return;
     const f = front(li), b = back(li), had = li.contains(document.activeElement);
+    li.classList.remove("lift");
+    void li.offsetWidth; // restart the lift for a quick second flip
+    li.classList.add("lift");
+    clearTimeout(li.liftT);
+    li.liftT = setTimeout(() => li.classList.remove("lift"), 750);
     li.classList.toggle("flip", on);
     f.setAttribute("aria-expanded", String(on));
     if (on) {
@@ -132,35 +168,36 @@
     if (had) front(list[cur]).focus({ preventScroll: true });
   };
 
-  /* ---------- deal: cards fly in from a pile ---------- */
+  /* ---------- deal: cards fly in from a pile, the farthest first ---------- */
   const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
   const later = (fn, ms) => timers.push(setTimeout(fn, ms));
   const shows = (d) => (wide.matches ? Math.abs(d) <= 2 : d >= 0 && d <= 3);
   const toPile = (animate) => {
     if (!animate) root.classList.add("drag");
-    const y = track.clientHeight * .3;
+    const y = track.clientHeight * .1; // low in the stage, clear of the arrows and counter below it
     list.forEach((li, i) => {
       const d = dist(i);
-      // cards that will be dealt wait in the pile; the rest wait, invisible, where they will end up
-      if (shows(d)) put(li, { x: (Math.random() - .5) * 24, y: y + Math.random() * 10, r: (Math.random() - .5) * 34, ry: 0, s: .56, o: 1, dim: 0 }, 40 - Math.abs(d));
+      // cards that will be dealt wait in the pile; the rest wait, unseen, where they will end up
+      if (shows(d)) put(li, { x: (Math.random() - .5) * 28, y: y + Math.random() * 12, r: (Math.random() - .5) * 30, ry: 0, s: .58, o: 1, dim: 0 }, 40 - Math.abs(d));
       else put(li, { ...slot(d), o: 0 }, slot(d).z);
       setTop(li, d === 0);
     });
     if (!animate) { void track.offsetWidth; root.classList.remove("drag"); }
   };
+  const STEP = 110;
   const dealOut = () => {
     root.classList.add("dealing");
     const steps = list.map((li, i) => ({ li, d: dist(i) })).filter((x) => shows(x.d))
-      .sort((a, b) => Math.abs(b.d) - Math.abs(a.d) || b.d - a.d); // farthest first, the top card lands last
-    steps.forEach((x, k) => { x.li.style.transitionDelay = `${k * 110}ms`; });
+      .sort((a, b) => Math.abs(b.d) - Math.abs(a.d) || b.d - a.d); // the front card lands last
+    steps.forEach((x, k) => { x.li.style.transitionDelay = `${k * STEP}ms`; });
     place(0);
-    later(() => { list.forEach((li) => { li.style.transitionDelay = ""; }); root.classList.remove("dealing"); }, steps.length * 110 + 900);
-    return steps.length * 110 + 700; // ms until the last card has landed
+    later(() => { list.forEach((li) => { li.style.transitionDelay = ""; }); root.classList.remove("dealing"); }, steps.length * STEP + 750);
+    return steps.length * STEP + 700; // ms until the last card has landed
   };
   const deal = (gather) => {
     clearTimers();
     if (reduce.matches) { place(0); return; }
-    if (gather) { toPile(true); later(dealOut, 380); } else { toPile(false); dealOut(); }
+    if (gather) { toPile(true); later(dealOut, 420); } else { toPile(false); dealOut(); }
   };
 
   /* ---------- filter + shuffle ---------- */
@@ -172,7 +209,7 @@
     cards.forEach((li) => {
       const inList = next.includes(li);
       li.inert = !inList;
-      if (!inList && list.includes(li)) put(li, { x: 0, y: track.clientHeight * .3, r: 0, ry: 0, s: .5, o: 0, dim: 0 }, 1);
+      if (!inList && list.includes(li)) put(li, { x: 0, y: track.clientHeight * .1, r: 0, ry: 0, s: .5, o: 0, dim: 0 }, 1);
       if (!inList) setTop(li, false);
     });
     list = next;
@@ -191,7 +228,7 @@
     deal(true);
   };
 
-  /* ---------- pointer: drag / swipe ---------- */
+  /* ---------- pointer: drag / swipe (vertical swipes still scroll the page) ---------- */
   track.addEventListener("dragstart", (e) => e.preventDefault());
   track.addEventListener("pointerdown", (e) => {
     if (!e.isPrimary || e.button !== 0 || e.target.closest(".dcard-back a, .dcard-back button")) return;
@@ -199,7 +236,8 @@
     drag = { id: e.pointerId, x: e.clientX, y: e.clientY, dx: 0, v: 0, pt: e.timeStamp, on: false, raf: 0 };
   });
   track.addEventListener("pointermove", (e) => {
-    if (!drag || e.pointerId !== drag.id) return;
+    if (!drag) { if (e.pointerType === "mouse") tiltAt(e); return; }
+    if (e.pointerId !== drag.id) return;
     const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
     if (!drag.on) {
       if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)) { drag = null; return; } // a vertical scroll
@@ -209,6 +247,7 @@
       clearTimers();
       root.classList.remove("dealing");
       list.forEach((li) => { li.style.transitionDelay = ""; });
+      untilt(list[cur]);
       root.classList.add("drag");
     }
     const dt = Math.max(1, e.timeStamp - drag.pt);
@@ -234,12 +273,12 @@
   track.addEventListener("pointerup", end);
   track.addEventListener("pointercancel", end);
 
-  /* ---------- click: flip the top card, bring a side card forward ---------- */
+  /* ---------- click: turn the front card over, bring a side card forward ---------- */
   track.addEventListener("click", (e) => {
     const li = e.target.closest(".dcard");
     if (!li || !list.includes(li)) return;
     if (e.target.closest("[data-flip]")) { flip(li, false, e.detail === 0 ? "key" : ""); return; }
-    if (e.target.closest(".dcard-back")) return; // WhatsApp and checklist links work as normal links
+    if (e.target.closest(".dcard-back")) return; // the WhatsApp and checklist links work as normal links
     if (e.ctrlKey || e.metaKey || e.shiftKey) return; // open the service page in a new tab
     e.preventDefault();
     if (dragged) return;
@@ -288,10 +327,13 @@
 
   /* ---------- go ---------- */
   let rz = 0;
-  window.addEventListener("resize", () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => { if (!drag) place(0); }); }, { passive: true });
+  window.addEventListener("resize", () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => { fitBacks(); if (!drag) place(0); }); }, { passive: true });
+  fitBacks();
+  if (document.fonts) document.fonts.ready.then(fitBacks); // Poppins arriving changes line breaks
+  new MutationObserver(fitBacks).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] }); // A+ larger text
   wide.addEventListener("change", () => place(0));
   update();
-  if ("IntersectionObserver" in window) { // phones: move the floating buttons off the cards (CSS does the rest)
+  if ("IntersectionObserver" in window) { // phones: move the floating buttons off the cards (deck.css does the rest)
     new IntersectionObserver(([en]) => document.body.classList.toggle("deck-focus", en.intersectionRatio >= .55), { threshold: [0, .55] }).observe(track);
   }
   if (!reduce.matches && "IntersectionObserver" in window) {

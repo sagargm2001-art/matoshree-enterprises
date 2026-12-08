@@ -13,27 +13,30 @@ npm run banners   # node tools/make-banners.mjs → src/banners-src/* → respon
 
 **One source of truth:** every business detail (name, address, landmark, phone, WhatsApp, hours, areas served, banners) lives in `src/data/site.json`. Titles, copy, structured data, the card deck's crest and seal, the WhatsApp preview image and the manifest are all built from it. To change the business, edit that file and rebuild.
 
-**Look:** a government-portal theme (saffron, navy and green, a tricolour strip and a navy footer). Light theme only.
+**Look:** the same landing-page design as the Tuljabhavani Enterprises site (github.com/sagargm2001-art/aaplesarkarsevamumbai, branch `feature/landing-pages`), with Matoshree's own details: "white, ink and gold" (white and cool light-grey surfaces, deep ink, antique gold as the one accent, green only for WhatsApp), Poppins on a fixed type scale, a floating glass navigation bar, a moving services bar and certificate cards with the centre's own "ME" crest. Light theme only.
 
 **Logo:** the Aaple Sarkar + Maha e-Seva Kendra logo in the header, footer, app icons and the WhatsApp/Facebook preview image. The favicon uses only the tricolour "e" symbol, because the full logo can't be read at 16–48 px. If the owner has a file of the Matoshree "M" logo, put it in `src/brand/logo-original.png` and run `npm run logo && npm run images && npm run build`.
 
 ## 1. What's in it
 
-- **36 pages**, all plain HTML: home, `/services`, 29 service pages, about, contact, feedback, privacy policy, and 404.
-- **Banners:** the owner's three posters (Matoshree student certificates, Aadhaar services, FSSAI food licence) from `src/banners-src/`, as WebP at 480 px up to their full size (43–174 KB). The home carousel is chosen in `site.json → banners.home`, and the About page poster in `banners.about`. A banner with a `review` note adds a pre-launch warning to the build.
+- **73 pages**, all plain HTML: home, `/services`, 29 service pages, about, contact, feedback, privacy policy and terms of service in English, the same 36 pages in Marathi under `/mr`, and one 404 page in both languages. The navigation bar links to the same page in the other language.
+  - The templates in `build.mjs` keep both texts side by side, `T("English", "मराठी")`. Every place name, brand name and number comes from `site.json`: `address.locality` / `addressMr.locality` (Parel / परळ), `shortName` / `shortNameMr` (end of page titles, the card signature and seal), `monogram` (the "ME" crest), `areasServed` / `areasServedMr`, `landmark` / `addressMr.landmark`.
+  - Service text in Marathi is in `src/data/services.mr.json`, keyed by slug, with its arrays lined up entry for entry with `services.json`.
+- **Landing pages.** The home page and the 29 service pages are built to one goal: a **WhatsApp message** asking for a free document check. They make only two promises: a **free document check** and **pay only when we start your application**.
+  - **Home, top to bottom:** hero (headline, the two promises, the WhatsApp button, "Walk-in centre in Parel, Mumbai", open now status and three certificate cards) → why a check first → the service card deck → what you get → how it works → visit us → FAQ → final call to action.
+  - **Service pages:** hero with three certificate cards (its own in front) → facts strip → full document checklist → benefits → a "Prefer a call back?" request form → related services.
+- **Certificate cards.** One card design for the hero and the home deck, drawn in HTML and SVG: white paper, a double rule (ink outside, gold inside), gold corners, the "ME" crest in a gold wreath, the service name in both languages, the number of documents and the fee, a "Matoshree" signature and a gold "Checked · Matoshree" seal. The crest and seal are the centre's own marks, not government ones. The deck shows all 29 services; tap a card to flip it to its document list.
 - **Interactive parts.** Every page works without JavaScript; the script only adds these features.
-  - **Banner posters.** The posters are square or portrait, so on wide screens (960 px and up) they sit in one row at the same height, with no carousel controls. On phones and tablets they form a carousel: one poster per view in a fixed-height stage, so swiping never changes the page height. Swiping works without JavaScript. The script adds arrows (tablets), dots, auto-advance every 6 seconds and a Pause button. It pauses on hover, on keyboard focus, when the banner is off screen, and when the visitor has asked for reduced motion. Tap or click a poster to see it full size in a dialog (Esc, the Close button or a tap closes it); without JavaScript the link opens the image itself.
-  - The home page has a "What do you need?" finder with instant search. It matches English, Marathi and transliterated keywords such as *jaat*, *utpanna* and *bhade*.
-  - **Service card deck** (home, "Everything we help with"). Every service is a certificate-style card: cream paper, a guilloche border in its category colour, the centre's own "ME" crest and a "Checked" wax seal. These are not government emblems. On phones the cards form a stack you swipe left or right (vertical swipes still scroll the page). On wide screens they form a coverflow you can drag, click or move with ← →. Tap or press Enter/Space to flip the top card. The back lists the first documents, with a pre-filled **WhatsApp** button and a link to the full checklist. Category chips filter the deck, Shuffle re-deals it, and a counter shows "7 / 29". Without JavaScript, the cards are a sideways-scrolling row of links. With reduced motion, nothing animates. Code: `src/deck.js` and `src/deck.css`, loaded only on the home page as hashed files under `assets/`.
-  - The service directory has category filters and search.
-  - Each service page has a **document checklist**. Visitors tick what they have and see a progress bar. They can share the list on WhatsApp or print it. Ticks are saved on the device only.
+  - A moving services bar fixed at the top of every page, with a pause button.
+  - The services desk (on `/services`) has category tabs and instant search in English, Marathi and transliterated keywords such as *jaat*, *utpanna* and *bhade*.
+  - Each service page has a **document checklist**. Visitors tick what they have, see a progress bar and can share the list on WhatsApp or print it. Ticks are saved on the device only.
   - An "Open now / closes 9 pm" status, worked out in India time, with today highlighted in the hours table.
-  - An enquiry form that opens WhatsApp with the message already written.
-  - Floating Call and WhatsApp buttons, bottom right. On service pages the WhatsApp message names the service. On phones they slide away while someone is typing in a form.
-  - A larger-text toggle. Cards slide in gently on scroll; they only move and never fade, so text contrast always stays full.
-  - **Trust numbers band (off).** `site.json → stats` can show figures such as certificates issued, counting up on scroll (home and About). It is empty until the owner gives figures from the centre's own records; overstated figures are a consumer-protection risk.
-- **Security and speed:** `_headers` sets a strict CSP (hash-pinned styles, `script-src 'self'`, Trusted Types), HSTS, XFO, COOP, nosniff and Permissions-Policy. System fonts and inline SVG icons, one small deferred script, CSS inlined, images cached for a year under hashed names. The Google map loads only when someone taps "Show map here".
-- **SEO:** a unique title and description on each page, ProfessionalService, Service, BreadcrumbList, ItemList and FAQ JSON-LD, an OG image for WhatsApp previews, sitemap, robots.txt and llms.txt. A "private facilitation centre, not a government office" notice and a DPDP-style privacy policy.
+  - Request and enquiry forms. Without a backend (`site.json → requestEndpoint` is null) they open WhatsApp with the request written out; with one (see `tools/request-backend/SETUP.md`) the request arrives by itself.
+  - Floating Call (ink) and WhatsApp (green) buttons, a larger-text toggle (A+), and short motion that turns into fades with reduced motion.
+- **Trust numbers and reviews (off).** `site.json → stats` can show figures such as certificates issued, and `testimonials` real reviews. Both are empty, so those sections stay hidden. Add figures only from the centre's own records, and only real reviews given with permission.
+- **Posters.** The owner's three posters are kept in `src/banners-src/` and `src/static/banners/`. The new design shows one of them, on the About page (`site.json → banners.about`); the home page has no poster row.
+- **Security and speed:** `_headers` sets a strict CSP (hash-pinned styles, `script-src 'self'`, Trusted Types), HSTS, XFO, COOP, nosniff and Permissions-Policy. Poppins is self-hosted (`src/fonts/`, SIL Open Font License), icons are inline SVG (Phosphor, MIT), CSS is inlined, and the Google map loads only when someone taps "Show map here".
+- **SEO:** a unique title and description on each page in both languages, hreflang links, ProfessionalService, Service, BreadcrumbList, ItemList and FAQ JSON-LD, an OG image for WhatsApp previews, sitemap, robots.txt and llms.txt. A "private facilitation centre, not a government office" notice, a privacy policy and terms of service.
 
 ## 2. Before launch: confirm with the owner
 
@@ -44,7 +47,10 @@ npm run banners   # node tools/make-banners.mjs → src/banners-src/* → respon
 - [x] **Phone and WhatsApp.** 75064 64355 for both calls and WhatsApp (confirmed 2026-12-05). The FSSAI poster still prints 70451 32313, and Google may list that number too: update the Google Business Profile to match.
 - [ ] **Opening year** (`since`). Unknown, so "since …" is hidden everywhere. Set it to show "Serving Parel since …" and the year in structured data.
 - [ ] **Centre ID and authorisation.** The header shows the Aaple Sarkar + Maha e-Seva Kendra logo and the posters say "Aple Sarkar Kendra (CSC Center)". Confirm the owner holds that authorisation and set `centreId` (the footer then shows it). If not, remove the logo: delete `src/data/logo.json` and rebuild.
-- [ ] **Aadhaar poster and the national emblem.** The sample Aadhaar card on that poster shows the State Emblem of India. The State Emblem of India (Prohibition of Improper Use) Act, 2005 does not allow a private business to use it. Ask the designer for a version without it, save it as `src/banners-src/aadhaar-services.webp` (or .png) and run `npm run banners && npm run build`.
+- [ ] **Aadhaar poster and the national emblem** (only if the poster is shown again; the new design does not show it). The sample Aadhaar card on that poster shows the State Emblem of India. The State Emblem of India (Prohibition of Improper Use) Act, 2005 does not allow a private business to use it. Ask the designer for a version without it, save it as `src/banners-src/aadhaar-services.webp` (or .png) and run `npm run banners && npm run build`.
+- [ ] **Marathi text.** Have a native speaker or the owner read the `/mr` pages once (`services.mr.json`, the Marathi strings in `build.mjs`, `nameMr`, `addressMr`, `areasServedMr`).
+- [ ] **Request backend** (optional): `tools/request-backend/SETUP.md`, then set `requestEndpoint`.
+- [ ] **Terms of service** (`/terms`): the owner should read it.
 - [ ] **Map coordinates** (`geo`) and the **Google review link** (`googleReviewUrl`) from the Google Business Profile.
 - [ ] **Services.** The 29 services are the same set as before. The posters also advertise Aadhaar enrolment and updates, FSSAI food licences, the gap certificate and MahaDBT scholarship help, which have no service pages yet. Add them to `src/data/services.json` if the owner wants them listed.
 - [ ] **Fees and processing times** per service (`fee`, `processingTime` in `services.json`). They show "Ask us" and "Varies" until they are filled in.
@@ -71,13 +77,17 @@ npm run banners   # node tools/make-banners.mjs → src/banners-src/* → respon
 ```
 src/data/site.json       business details, hours, areas, banners (edit this)
 src/data/services.json   29 services: names, Marathi names, documents, sections (edit this)
-src/styles.css           all styles (inlined into each page; build.mjs adds each home banner's aspect ratio)
+src/data/services.mr.json Marathi service text, keyed by slug
+src/styles.css           all styles and design tokens (inlined into each page)
+src/icons.mjs            Phosphor icons used by the inline sprite
+src/fonts/               Poppins 400/500/600, Latin and Devanagari
 src/app.js               progressive enhancement (no innerHTML, so it is Trusted-Types safe)
-src/deck.js, deck.css    home-page service card deck (separate hashed files, home page only)
+src/deck.js, deck.css    home-page certificate card deck (separate hashed files, home page only)
 src/static/              og.png, icons, favicon.ico (from tools/make-images.mjs)
 src/brand/               logo-original.png; logo.png + logo-mark.png and src/static/logo/ + src/data/logo.json are generated by tools/make-logo.mjs
 src/banners-src/         banner originals (PNG, JPEG or WebP); src/static/banners/ + src/data/banners.json are generated from them
 build.mjs                generator → dist/
 serve.mjs                local preview with the real headers, redirects and compression
-tools/check.mjs          pre-launch checks
+tools/check.mjs          pre-launch checks (SEO, links, CSP, colour contrast)
+tools/request-backend/   optional Google Apps Script backend for the request forms
 ```
