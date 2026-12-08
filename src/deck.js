@@ -153,6 +153,7 @@
     if (top) flip(top, false);
     cur = ((to % list.length) + list.length) % list.length;
     place(0);
+    if (reduce.matches) { root.classList.remove("swap"); void root.offsetWidth; root.classList.add("swap"); } // fade, no slide
     update();
     if (had) front(list[cur]).focus({ preventScroll: true });
   };
@@ -301,12 +302,13 @@
   /* ---------- autoplay: the deck moves on by itself, one card every few seconds ---------- */
   // It waits while the deck is off screen or the tab is hidden, while the mouse is on the front card, keyboard focus is
   // in the deck, a finger is on it or a card is turned over; any move by hand gives a longer pause before it carries on.
-  // Pause / Play stops and starts it (remembered on the device). With reduced motion it does not run.
+  // Pause / Play stops and starts it (remembered on the device). With reduced motion it still runs, but the cards fade
+  // from one to the next instead of sliding (go() → .swap, deck.css).
   // Automatic moves are not announced: the counter's live region goes quiet for them and speaks again for moves by hand.
   const AUTO = 3200, IDLE = 7000;
   const autoBtn = $("[data-auto]"), live = $(".deck-count");
   let autoT = 0, seen = false, hovered = false, paused = store.get("tje-deck-auto") === "off";
-  const autoOn = () => !paused && !reduce.matches;
+  const autoOn = () => !paused;
   const keyFocus = () => { const a = document.activeElement; return a !== autoBtn && root.contains(a) && a.matches(":focus-visible"); };
   const held = () => !seen || document.hidden || hovered || drag || keyFocus() || list[cur].classList.contains("flip")
     || root.classList.contains("dealing") || root.classList.contains("hinting");
@@ -328,7 +330,7 @@
   track.addEventListener("pointerleave", () => { hovered = false; });
   const showBtn = () => {
     if (!autoBtn) return;
-    autoBtn.hidden = reduce.matches;
+    autoBtn.hidden = false;
     autoBtn.toggleAttribute("data-paused", paused);
   };
   if (autoBtn) autoBtn.addEventListener("click", () => {
@@ -338,7 +340,6 @@
     if (live) live.setAttribute("aria-live", "polite");
     schedule(paused ? 0 : 900);
   });
-  reduce.addEventListener("change", () => { showBtn(); schedule(); });
   document.addEventListener("visibilitychange", () => { if (!document.hidden) schedule(); });
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(([en]) => { seen = en.isIntersecting; schedule(); }, { threshold: .35 }).observe(track);

@@ -128,5 +128,6 @@ html.lg .deck{--ch:26.75rem} /* A+: names wrap onto one more line */
   .dcard.flip .dcard-front{opacity:0}
   .deck.on .dc-docs li,.deck.on .dc-more,.deck.on .dc-acts{transform:none}
   .deck-progress i,.deck-nav,.deck-nav .ico,.cert-go .ico{transition:none}
+  .deck.swap .deck-track{animation:art-fade var(--t-move) var(--ease)} /* a move fades in instead of sliding (art-fade: styles.css) */
 }
 @media print{.deck-chips,.deck-bar,.deck-tools,.deck-tip,.deck-hint{display:none!important}}
