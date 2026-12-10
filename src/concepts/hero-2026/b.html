@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Matoshree Enterprises · Form 1 · Tell us what you need</title>
+<meta name="description" content="Three questions, then the documents to bring. Free document check on WhatsApp. Private facilitation centre in Parel, Mumbai.">
+<meta name="theme-color" content="#FBFAF6">
+<link rel="preload" href="fonts/tiro-mr-Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="b/b.css">
+</head>
+<body>
+<a class="skip" href="#form1">Skip to the form</a>
+
+<header class="top">
+  <div class="top__row">
+    <p class="brand"><span class="brand__name">Matoshree Enterprises</span> <span class="brand__sub" lang="mr">महा ई-सेवा केंद्र</span></p>
+    <div class="lang" role="group" aria-label="Language / भाषा">
+      <button type="button" class="lang__btn" data-set-lang="en" aria-pressed="true">EN</button>
+      <button type="button" class="lang__btn" data-set-lang="mr" lang="mr" aria-pressed="false">मराठी</button>
+    </div>
+  </div>
+  <p class="top__phones" id="phones"></p>
+  <p class="notice"><span class="en">Private facilitation centre, not a government office.</span><span class="mr" lang="mr">खासगी सुविधा केंद्र, सरकारी कार्यालय नाही.</span></p>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="h1">
+  <div class="hero__grid">
+    <div class="sheet" id="sheet">
+      <p class="sheet__kicker"><span class="en">Form 1</span><span class="mr" lang="mr">अर्ज १</span></p>
+      <h1 id="h1"><span class="en">Tell us what you need</span><span class="mr" lang="mr">तुम्हाला काय हवे?</span></h1>
+      <p class="sheet__meta"><span class="en">3 questions · about 30 seconds · free</span><span class="mr" lang="mr">३ प्रश्न · सुमारे ३० सेकंद · मोफत</span></p>
+      <p class="sr" id="live" role="status" aria-live="polite"></p>
+      <p class="progress" id="progress" aria-hidden="true"><span class="progress__n" data-n="1">1</span><span class="progress__n" data-n="2">2</span><span class="progress__n" data-n="3">3</span></p>
+
+      <form id="form1" method="get" action="">
+        <input type="hidden" name="lang" id="langField" value="en">
+
+        <fieldset class="q" data-step="1">
+          <legend tabindex="-1"><span class="qn">1.</span> <span class="en">What is it for?</span><span class="mr" lang="mr">कशासाठी?</span></legend>
+          <div class="opts" id="opts1"></div>
+        </fieldset>
+
+        <fieldset class="q" data-step="2" hidden>
+          <legend tabindex="-1"><span class="qn">2.</span> <span class="en">Which one did they ask for?</span><span class="mr" lang="mr">त्यांनी कोणते मागितले?</span></legend>
+          <div class="opts" id="opts2"></div>
+        </fieldset>
+
+        <fieldset class="q" data-step="3" hidden>
+          <legend tabindex="-1"><span class="qn">3.</span> <span class="en">When do you need it?</span><span class="mr" lang="mr">ते कधी हवे आहे?</span></legend>
+          <div class="opts" id="opts3"></div>
+        </fieldset>
+
+        <div class="nav" id="nav" hidden>
+          <button type="button" class="btn btn--ghost" id="back"><span class="en">Back</span><span class="mr" lang="mr">मागे</span></button>
+          <button type="submit" class="btn btn--primary" id="next" disabled><span class="en">Next</span><span class="mr" lang="mr">पुढे</span></button>
+        </div>
+      </form>
+
+      <div class="result" id="result" hidden></div>
+
+      <noscript>
+        <p class="nojs"><span class="en">This form needs JavaScript. Without it, browse the <a href="../../services/">full list of services</a> or open the <a href="../../contact">contact page</a> for our WhatsApp and phone numbers.</span><span class="mr" lang="mr">या अर्जासाठी JavaScript हवे. ते नसल्यास <a href="../../mr/services/">सर्व सेवांची यादी</a> पहा किंवा WhatsApp व फोन क्रमांकांसाठी <a href="../../mr/contact">संपर्क पान</a> उघडा.</span></p>
+      </noscript>
+    </div>
+
+    <aside class="stub" aria-labelledby="stubh">
+      <h2 id="stubh" class="stub__h"><span class="en">Your answers</span><span class="mr" lang="mr">तुमची उत्तरे</span></h2>
+      <dl class="stub__list" id="stub"></dl>
+      <div class="office" id="office"></div>
+    </aside>
+  </div>
+</section>
+
+<section class="follow" aria-labelledby="poph">
+  <h2 id="poph" class="follow__h"><span class="en">Already know what you need?</span><span class="mr" lang="mr">काय हवे ते माहीत आहे?</span></h2>
+  <p class="follow__sub"><span class="en">Popular papers, by who is asking. Tap one to see what to bring.</span><span class="mr" lang="mr">कोण मागत आहे त्यानुसार लोकप्रिय कागदपत्रे. काय आणायचे ते पाहण्यासाठी निवडा.</span></p>
+  <div class="aud" id="aud"></div>
+</section>
+
+<section class="visit" aria-labelledby="visith">
+  <h2 id="visith" class="follow__h"><span class="en">Visit the counter</span><span class="mr" lang="mr">प्रत्यक्ष भेट</span></h2>
+  <div class="visit__grid" id="visit"></div>
+</section>
+</main>
+
+<footer class="foot">
+  <p><span class="en">Private facilitation centre, not a government office. Official fee plus our service charge applies.</span><span class="mr" lang="mr">खासगी सुविधा केंद्र, सरकारी कार्यालय नाही. शासकीय शुल्क अधिक आमचे सेवा शुल्क लागू.</span></p>
+  <p class="foot__small">Concept draft · noindex</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="b/b.js"></script>
+</body>
+</html>

@@ -28,6 +28,7 @@ const data = {
     base: BASE, // prefix for links into the real site, e.g. `${base}/services/pan-card`
   },
   categories: site.categories,
+  audiences: existsSync(join(ROOT, "src/data/audiences.json")) ? JSON.parse(readFileSync(join(ROOT, "src/data/audiences.json"), "utf8")).audiences : [],
   services: services.map((s) => ({
     slug: s.slug, name: s.name, nameMr: s.nameMr, category: s.category, summary: s.summary,
     keywords: s.keywords, popular: !!s.popular, docCount: (s.documents || []).length,

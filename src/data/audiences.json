@@ -1,0 +1,107 @@
+{
+ "_readme": "Audience map for hero concepts (who a service is for). A grouping for navigation, not a business fact. Every slug must exist in services.json.",
+ "audiences": [
+  {
+   "key": "student",
+   "en": "Student or parent",
+   "mr": "विद्यार्थी / पालक",
+   "services": [
+    "caste-certificate-document",
+    "caste-validity-certificate",
+    "non-creamy-layer-certificate",
+    "ews-certificate-document",
+    "income-certificate-document-education",
+    "domicile-certificate-document",
+    "residence-certificate"
+   ]
+  },
+  {
+   "key": "senior",
+   "en": "Senior citizen or family",
+   "mr": "ज्येष्ठ नागरिक / कुटुंब",
+   "services": [
+    "senior-citizen-certificate",
+    "digital-life-certificate",
+    "ayushman-card",
+    "abha-card",
+    "ration-card",
+    "income-certificate-document-medical",
+    "heirship-certificate",
+    "government-scheme-services"
+   ]
+  },
+  {
+   "key": "business",
+   "en": "Shop or business",
+   "mr": "दुकान / व्यवसाय",
+   "services": [
+    "gumasta-license",
+    "udyam-registration-msme",
+    "gst-registration",
+    "fssai-food-licence",
+    "mcgm-license-renewal",
+    "trade-licence",
+    "bmc-health-licence",
+    "bmc-stall-board-licence",
+    "mcgm-vendor-number",
+    "trademark-registration",
+    "patent-registration",
+    "digital-signature-certificate",
+    "partnership-deed"
+   ]
+  },
+  {
+   "key": "property",
+   "en": "Property or legal papers",
+   "mr": "मालमत्ता / कायदेशीर",
+   "services": [
+    "leave-and-license-agreement",
+    "agreement-registration",
+    "agreement-drafting",
+    "sale-deed-gift-deed",
+    "registration-of-deeds",
+    "stamp-duty-calculation",
+    "inspector-general-of-registration-igr",
+    "affidavit-indemnity-bond",
+    "notary",
+    "undertaking-declaration",
+    "property-card",
+    "deemed-conveyance",
+    "succession-documentation",
+    "mortgage-deed",
+    "property-document-verification",
+    "collector-land-noc-service",
+    "gazette-name-change",
+    "marriage-registration"
+   ]
+  },
+  {
+   "key": "loan",
+   "en": "Loan paperwork",
+   "mr": "कर्ज कागदपत्रे",
+   "services": [
+    "home-loan-assistance",
+    "personal-loan-assistance",
+    "mortgage-loan-assistance",
+    "business-loan-assistance"
+   ]
+  },
+  {
+   "key": "id",
+   "en": "Aadhaar, PAN, ID & bills",
+   "mr": "आधार, पॅन, ओळखपत्र व बिले",
+   "services": [
+    "aadhaar-update-correction",
+    "pan-card",
+    "passport-application",
+    "rto-services",
+    "e-shram-card",
+    "police-noc",
+    "electricity-bill-name-change",
+    "gas-bill-name-change",
+    "mcgm-property-tax-name-change",
+    "insurance-service"
+   ]
+  }
+ ]
+}
