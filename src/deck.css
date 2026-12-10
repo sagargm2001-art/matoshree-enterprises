@@ -147,3 +147,6 @@ html.lg .deck{--ch:26.75rem} /* A+: names wrap onto one more line */
 .deck-nav:hover{background:var(--blue-50)}
 .deck-nav{width:3rem;height:3rem}
 .dcard-front:focus-visible{outline-color:var(--blue-600)}
+
+/* a card back without a document list yet: a short note and the WhatsApp button */
+.dc-nodocs{margin:var(--s-100) 0;text-align:left}

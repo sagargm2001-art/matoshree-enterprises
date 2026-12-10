@@ -994,3 +994,15 @@ html{scroll-padding-top:calc(var(--navh) + var(--tkr) + var(--s-200))}
   .fab-btn{gap:var(--s-75)}
 }
 @media (max-width:719px){.fab-btn,.fab-lbl{min-width:0}.fab-btn{padding-inline:var(--s-75)}}
+
+/* ---------- new categories, checklist-on-WhatsApp block, footer tagline (2026-12-10) ---------- */
+:root{--rose:#a3203f;--rose-soft:#fdeaee;--olive:#5b6a10;--olive-soft:#f1f5dc}
+[data-c=citizen]{--cc:var(--rose);--cb:var(--rose-soft)}
+[data-c=loan]{--cc:var(--olive);--cb:var(--olive-soft)}
+.checklist-wa{display:grid;gap:var(--s-100)}
+.checklist-wa .btn-row{margin-top:var(--s-100)}
+.ftr-tag{max-width:680px;color:#fff}
+.ftr-tag .caption-2{color:#c6d6f0}
+.tagline-sub{max-width:680px;margin:var(--s-300) auto 0;text-align:center;color:var(--ink)}
+.tagline-sub .caption-2{color:var(--muted)}
+.dc-nodocs{text-align:left;color:var(--text)}

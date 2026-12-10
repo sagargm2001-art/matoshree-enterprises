@@ -12,6 +12,9 @@ const files = [];
 (function walk(d) { for (const f of readdirSync(d)) { const p = join(d, f); statSync(p).isDirectory() ? walk(p) : p.endsWith(".html") && files.push(p); } })(DIST);
 
 const errors = [], notes = [];
+const SITE = JSON.parse(readFileSync(join(ROOT, "src/data/site.json"), "utf8"));
+const SERVICES = JSON.parse(readFileSync(join(ROOT, "src/data/services.json"), "utf8"));
+const noDocs = new Set(SERVICES.filter((s) => !(s.documents || []).length).map((s) => s.slug));
 const strip = (s) => s.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
 let maxGz = 0;
 for (const f of files) {
@@ -51,6 +54,13 @@ for (const f of files) {
   const dup = ids.filter((x, i) => ids.indexOf(x) !== i); if (dup.length) err(`duplicate ids: ${[...new Set(dup)].join(", ")}`);
   for (const m of h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) { try { JSON.parse(m[1]); } catch { err("invalid JSON-LD"); } }
   for (const m of h.matchAll(/<img\b([^>]*)>/g)) if (!/alt="/.test(m[1])) err("img without alt");
+  // empty document lists: no "0 documents" text; the service page offers the checklist on WhatsApp instead
+  if (/(?<!आणखी )(?<!\+ )\b0 (documents|कागदपत्रे)/.test(strip(h))) err('says "0 documents"');
+  const sv = rel.match(/^(?:mr\/)?services\/(.+)\.html$/);
+  if (sv && noDocs.has(sv[1]) && !h.includes("data-checklist-wa")) err("no checklist-on-WhatsApp block (document list is empty)");
+  if (sv && noDocs.has(sv[1]) && h.includes("data-checklist ")) err("empty document list still renders a checklist form");
+  if (/^(mr\/)?contact\.html$/.test(rel) && SITE.phone2E164 && !(h.includes(`tel:${SITE.phone2E164}`) && h.includes(`wa.me/${SITE.whatsapp2}`))) err("second number missing from the contact page");
+  if (/\b(29|24)\b (more )?(services|सेवा)/.test(strip(h))) err("hard-coded service count");
   maxGz = Math.max(maxGz, gzipSync(h).length);
 }
 
@@ -62,6 +72,8 @@ const pairs = {
   page: [["text on white", "#111522", "#ffffff"], ["text on grey section", "#111522", "#f6f7f9"], ["muted on white", "#5b6170", "#ffffff"], ["muted on grey section", "#5b6170", "#f6f7f9"], ["muted on light tile", "#5b6170", "#eef1f6"], ["muted on checked doc", "#5b6170", "#ecf3ee"], ["text on notice", "#111522", "#f4f5f8"], ["heading ink on white", "#141d30", "#ffffff"], ["heading ink on grey section", "#141d30", "#f6f7f9"], ["hero heading gradient end", "#5d6578", "#ffffff"], ["link on white", "#1d2a47", "#ffffff"], ["link on grey section", "#1d2a47", "#f6f7f9"], ["ink icon on light tile", "#1d2a47", "#eef1f6"], ["gold eyebrow on white", "#7a5715", "#ffffff"], ["gold eyebrow on grey section", "#7a5715", "#f6f7f9"], ["gold on gold tint", "#7a5715", "#f4f5f8"], ["link hover gold", "#7a5715", "#ffffff"], ["green on green tint", "#1f5c40", "#ecf3ee"], ["error text", "#b42318", "#ffffff"], ["review stars", "#7a5715", "#ffffff"]],
   // civic portal theme (branch polish): blue-50 bands #eef4fc, saffron-50 #fff3e2, green-50 #e6f4ea, deep blue #0a2a5e
   civic: [["text on blue-50", "#0f1b33", "#eef4fc"], ["muted on blue-50", "#475672", "#eef4fc"], ["muted on white", "#475672", "#ffffff"], ["muted on saffron band", "#475672", "#fff3e2"], ["muted on green band", "#475672", "#e6f4ea"], ["ink heading on blue-50", "#0a2a5e", "#eef4fc"], ["ink heading on saffron-50", "#0a2a5e", "#fff3e2"], ["ink heading on green-50", "#0a2a5e", "#e6f4ea"], ["link blue on white", "#0f4590", "#ffffff"], ["link blue on blue-50", "#0f4590", "#eef4fc"], ["eyebrow on blue-100 pill", "#0a2a5e", "#d8e5f7"], ["saffron text on white", "#8f4300", "#ffffff"], ["saffron text on saffron-50", "#8f4300", "#fff3e2"], ["green on white", "#0f6b2f", "#ffffff"], ["green on green-50", "#0f6b2f", "#e6f4ea"], ["purple on purple-50", "#5a3a9e", "#efe9fb"], ["purple on white", "#5a3a9e", "#ffffff"], ["teal on teal-50", "#0a6577", "#e2f3f6"], ["blue on navy-soft tile", "#0f4590", "#e3edfa"], ["white on civic blue button", "#ffffff", "#0f4590"], ["white on deep blue", "#ffffff", "#0a2a5e"], ["white on deep blue hover", "#ffffff", "#1b4b94"], ["ink on saffron search button", "#0a2a5e", "#f28a1a"], ["ink on saffron hover", "#0a2a5e", "#ffa13a"], ["ink on utility-bar pill", "#0a2a5e", "#ffb45c"], ["white on India green CTA", "#ffffff", "#138808"], ["white on India green hover", "#ffffff", "#0f6e06"], ["muted on deep blue", "#c6d6f0", "#0a2a5e"], ["muted on step card (over blue)", "#c6d6f0", "#14397a"], ["ink on accent step pill", "#0a2a5e", "#ffb45c"], ["accent on deep blue", "#ffb45c", "#0a2a5e"], ["white on gradient end", "#ffffff", "#0f4590"], ["muted on gradient end", "#c6d6f0", "#0f4590"], ["footer link on deep blue", "#c6d6f0", "#0a2a5e"], ["hero heading gradient end", "#0f4590", "#e2edfb"], ["white on selected tab/chip", "#ffffff", "#0a2a5e"], ["ink on white chip", "#0a2a5e", "#ffffff"]],
+  // new categories (citizen = rose, loan = olive) on their soft tiles and on white
+  categories: [["rose on white", "#a3203f", "#ffffff"], ["rose on rose tint", "#a3203f", "#fdeaee"], ["olive on white", "#5b6a10", "#ffffff"], ["olive on olive tint", "#5b6a10", "#f1f5dc"], ["muted on olive tint", "#475672", "#f1f5dc"], ["muted on rose tint", "#475672", "#fdeaee"]],
   buttons: [["white on WhatsApp green", "#ffffff", "#1f5c40"], ["white on green hover", "#ffffff", "#17482f"], ["white on ink button", "#ffffff", "#141d30"], ["white on ink hover", "#ffffff", "#2b3956"], ["white on ink Call", "#ffffff", "#141d30"], ["chip selected", "#ffffff", "#141d30"]],
   // moving services bar fixed at the top: white glass (90% white, also over the ink call to action card), ink tag
   ticker: [["service name on bar", "#111522", "#ffffff"], ["second line on bar", "#5b6170", "#ffffff"], ["second line on bar over ink card", "#5b6170", "#e8e8ea"], ["tag text on ink pill", "#ffffff", "#141d30"], ["tag hover", "#ffffff", "#2b3956"]],
