@@ -11,7 +11,7 @@ Aaple Sarkar Seva Kendra / CSC facilitation centre in Parel, Mumbai: 29 governme
 ## Required reading before any change
 1. `docs/decisions.md`: client-approved decisions. These win over everything, including the factory profile.
 2. `README.md` §1: what the site does today (features must not regress).
-3. `docs/concept-sunrise/`: the approved Sunrise Token concept (reference only; its data is stale, never copy facts from it).
+3. Branch `polish` refines the original design; branch `sunrise` is the Sunrise redesign. Read the decisions for the branch you are on.
 4. Skills in `.claude/skills/`. Use them.
 
 ## Stack (keep it)
@@ -22,8 +22,8 @@ No framework, no dependencies. `node build.mjs` → `dist/` (36 pages); `node to
 - Every page works without JavaScript. Respect `prefers-reduced-motion`. AA contrast, 44px tap targets, works at 360px.
 
 ## Preview
-Branch `sunrise` → `.github/workflows/preview-branch.yml` publishes to
-`https://sagargm2001-art.github.io/matoshree-enterprises/sunrise/`. `main` is the client-facing preview; change it only on `/approve matoshree-enterprises ship`.
+Branches `sunrise` and `polish` → `.github/workflows/preview-branch.yml` publish to
+`https://sagargm2001-art.github.io/matoshree-enterprises/<branch>/`. `main` is the client-facing preview; change it only on `/approve matoshree-enterprises ship`.
 
 ## Screenshots (local)
 `node build.mjs && node serve.mjs 4321 &` then use Python Playwright with `/usr/bin/google-chrome` to capture 360×800, 768×1024 and 1440×900.
