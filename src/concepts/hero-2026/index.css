@@ -23,4 +23,6 @@ h2 span { display: block; font-size: 17px; font-weight: 500; color: var(--muted)
 .foot a { color: var(--ink); }
 .round { max-width: 1120px; margin: 8px auto 14px; padding: 0 20px; font-size: 19px; color: var(--muted); font-weight: 600; }
 @media (min-width: 860px) { .grid-2 { grid-template-columns: repeat(2, 1fr); } }
-.card-d { --k: #1d1d1b; } .card-e { --k: #0f6b66; }
+.card-d { --k: #1d1d1b; } .card-e { --k: #0f6b66; } .card-f { --k: #27498f; }
+
+@media (min-width: 860px) { .grid-1 { grid-template-columns: minmax(0, 560px); } }
