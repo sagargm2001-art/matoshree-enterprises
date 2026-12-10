@@ -15,7 +15,7 @@ npm run banners   # node tools/make-banners.mjs → src/banners-src/* → respon
 
 **Look:** a government-portal theme (saffron, navy and green, a tricolour strip and a navy footer). Light theme only.
 
-**Logo:** the Aaple Sarkar + Maha e-Seva Kendra logo in the header, footer, app icons and the WhatsApp/Facebook preview image. The favicon uses only the tricolour "e" symbol, because the full logo can't be read at 16–48 px. If the owner has a file of the Matoshree "M" logo, put it in `src/brand/logo-original.png` and run `npm run logo && npm run images && npm run build`.
+**Logo:** the Maha e-Seva Kendra logo (the Aaple Sarkar part was removed on request, 2026-12-10) in the header, footer, app icons and the WhatsApp/Facebook preview image. The favicon uses only the tricolour "e" symbol, because the full logo can't be read at 16–48 px. If the owner has a file of the Matoshree "M" logo, put it in `src/brand/logo-original.png` and run `npm run logo && npm run images && npm run build`.
 
 ## 1. What's in it
 
@@ -43,7 +43,7 @@ npm run banners   # node tools/make-banners.mjs → src/banners-src/* → respon
 - [ ] **Opening hours.** Google shows "closes 9 PM". The opening time (10 am) and the closed day (Sunday) are guesses. Confirm them and set `hours.confirmed: true`, which also removes the "please call before visiting" note.
 - [x] **Phone and WhatsApp.** 75064 64355 for both calls and WhatsApp (confirmed 2026-12-05). The FSSAI poster still prints 70451 32313, and Google may list that number too: update the Google Business Profile to match.
 - [ ] **Opening year** (`since`). Unknown, so "since …" is hidden everywhere. Set it to show "Serving Parel since …" and the year in structured data.
-- [ ] **Centre ID and authorisation.** The header shows the Aaple Sarkar + Maha e-Seva Kendra logo and the posters say "Aple Sarkar Kendra (CSC Center)". Confirm the owner holds that authorisation and set `centreId` (the footer then shows it). If not, remove the logo: delete `src/data/logo.json` and rebuild.
+- [ ] **Centre ID and authorisation.** The header shows the Maha e-Seva Kendra logo (the Aaple Sarkar part was removed on request, 2026-12-10) and the posters say "Aple Sarkar Kendra (CSC Center)". Confirm the owner holds that authorisation and set `centreId` (the footer then shows it). If not, remove the logo: delete `src/data/logo.json` and rebuild.
 - [ ] **Aadhaar poster and the national emblem.** The sample Aadhaar card on that poster shows the State Emblem of India. The State Emblem of India (Prohibition of Improper Use) Act, 2005 does not allow a private business to use it. Ask the designer for a version without it, save it as `src/banners-src/aadhaar-services.webp` (or .png) and run `npm run banners && npm run build`.
 - [ ] **Map coordinates** (`geo`) and the **Google review link** (`googleReviewUrl`) from the Google Business Profile.
 - [ ] **Services.** The 29 services are the same set as before. The posters also advertise Aadhaar enrolment and updates, FSSAI food licences, the gap certificate and MahaDBT scholarship help, which have no service pages yet. Add them to `src/data/services.json` if the owner wants them listed.

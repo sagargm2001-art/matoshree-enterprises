@@ -58,7 +58,7 @@ const hashedImg = (dir, key) => {
 const bannerSrc = (name, w) => hashedImg("banners", `${name}-${w}`);
 // Aaple Sarkar / Maha e-Seva Kendra logo (tools/make-logo.mjs). `w` = CSS width in px.
 const logoMeta = existsSync(join(SRC, "data/logo.json")) ? JSON.parse(readFileSync(join(SRC, "data/logo.json"), "utf8")) : null;
-const LOGO_ALT = "Aaple Sarkar and Maha e-Seva Kendra logo";
+const LOGO_ALT = "Maha e-Seva Kendra logo";
 const logoImg = ({ w, sizes = `${w}px`, cls = "logo", alt = LOGO_ALT }) => {
   if (!logoMeta) { warnings.push("Logo missing: run node tools/make-logo.mjs"); return ""; }
   const h = Math.round((w * logoMeta.height) / logoMeta.width);
@@ -102,7 +102,7 @@ if (!site.googleReviewUrl) warnings.push("No Google review link (site.json → g
 if (!site.urlConfirmed) warnings.push(`Domain ${site.url} is a placeholder (site.json → url): register it or change it, then set urlConfirmed = true.`);
 if (!site.since) warnings.push("No opening year (site.json → since), so 'since …' and the years count are hidden.");
 branches.length && warnings.push("Branch offices are listed (site.json → branches): confirm each address before launch.");
-logoMeta && !site.centreId && warnings.push("Header/footer show the Aaple Sarkar + Maha e-Seva Kendra logo: confirm the centre is authorised and add its Centre ID (site.json → centreId).");
+logoMeta && !site.centreId && warnings.push("Header/footer show the Maha e-Seva Kendra logo: confirm the centre is authorised and add its Centre ID (site.json → centreId).");
 [...(site.banners?.home || []), site.banners?.about].filter((b) => b?.review).forEach((b) => warnings.push(`Banner ${b.name}: ${b.review}`));
 site.stats?.items?.length && warnings.push(`Trust numbers (${site.stats.items.filter((i) => i.value !== "years").map((i) => i.value).join(", ")}): confirm they come from the centre's records and keep site.json → stats.asOf current.`);
 services.filter((s) => s.documentsNeedReview).forEach((s) => warnings.push(`Document list needs owner review: ${s.name}`));
