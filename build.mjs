@@ -178,7 +178,7 @@ const header = (path) => `
 <a class="skip" href="#main">Skip to content</a>
 <div class="topbar"><div class="wrap"><div class="topbar-l"><a href="${tel}">${ic("phone")}${esc(site.phoneDisplay)}</a><a href="${waGeneral}" ${ext}>${ic("chat")}WhatsApp</a></div><div class="topbar-r">${esc(hoursSummary)} · ${esc(AREA)}${branches.length ? " & " + branches.map((b) => esc(b.locality)).join(", ") : ""}</div></div></div>
 <header class="hdr"><div class="wrap">
-<a class="brand" href="/" aria-label="${esc(site.name)}, home">${logoImg({ w: 86, sizes: "(min-width: 1080px) 86px, (min-width: 720px) 77px, 62px", alt: "" })}<span class="brand-txt"><b>${esc(site.name)}</b><small>${esc(site.descriptor)}</small></span></a>
+<a class="brand" href="/" aria-label="${esc(site.name)}, home"><span class="logo-chip">${logoImg({ w: 86, sizes: "(min-width: 720px) 70px, 62px", alt: "" })}</span><span class="mono" aria-hidden="true">${esc((site.monogram || BRAND).slice(0, 1).toUpperCase())}</span><span class="brand-txt"><b>${esc(site.name)}</b><small>${esc(site.descriptor)}</small></span></a>
 <nav class="nav" aria-label="Main">${NAV.map(([h, t]) => `<a href="${h}"${h === path ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav>
 <div class="tools">
 <button class="iconbtn" id="textsize" type="button" aria-pressed="false" title="Larger text"><span aria-hidden="true">A+</span><span class="sr">Larger text</span></button>
@@ -198,7 +198,7 @@ const fab = (waHref) => `<nav class="fab" aria-label="Quick contact">
 const footer = (waHref = waGeneral) => `
 <footer class="ftr"><div class="wrap">
 <div class="ftr-grid">
-<div><div class="ftr-logo">${logoImg({ w: 124 })}</div><h2>${esc(site.name)}</h2><address>${esc(site.address.line1)},<br>${esc(site.address.line2)},<br>${esc(site.address.locality)}, ${esc(site.address.city)} ${esc(site.address.postalCode)}</address>
+<div><div class="ftr-brand"><div class="ftr-logo">${logoImg({ w: 124 })}</div><span class="mono" aria-hidden="true">${esc((site.monogram || BRAND).slice(0, 1).toUpperCase())}</span></div><h2>${esc(site.name)}</h2><address>${esc(site.address.line1)},<br>${esc(site.address.line2)},<br>${esc(site.address.locality)}, ${esc(site.address.city)} ${esc(site.address.postalCode)}</address>
 <ul><li><a href="${tel}">Call ${esc(site.phoneDisplay)}</a></li><li><a href="${waGeneral}" ${ext}>WhatsApp ${esc(site.phoneDisplay)}</a></li>${site.email ? `<li><a href="mailto:${esc(site.email)}">${esc(site.email)}</a></li>` : ""}<li>${esc(hoursSummary)}</li></ul>${branches.map((b) => `<p class="mt-s"><strong>${esc(b.name)}</strong><br>${esc(b.line1)}, ${esc(b.locality)}, ${esc(b.city)} ${esc(b.postalCode)}</p>`).join("")}</div>
 <div><h2>Certificates</h2><ul>${services.filter((s) => s.category === "cert").slice(0, 6).map((s) => `<li><a href="${svcUrl(s)}">${esc(s.name)}</a></li>`).join("")}</ul></div>
 <div><h2>Licences &amp; legal</h2><ul>${services.filter((s) => ["biz", "legal"].includes(s.category) && s.popular).concat(services.filter((s) => s.slug === "udyam-registration-msme")).slice(0, 6).map((s) => `<li><a href="${svcUrl(s)}">${esc(s.name)}</a></li>`).join("")}<li><a href="/services">All ${services.length} services</a></li></ul></div>
@@ -236,7 +236,7 @@ function page({ path, title, description, body, schema = [], ogType = "website",
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${url}">
-<meta name="theme-color" content="#12306b">${PAGES_URL ? '\n<meta name="robots" content="noindex">' : ""}
+<meta name="theme-color" content="#fff4e4">${PAGES_URL ? '\n<meta name="robots" content="noindex">' : ""}
 <meta property="og:type" content="${ogType}">
 <meta property="og:site_name" content="${esc(site.name)}">
 <meta property="og:title" content="${esc(title)}">
@@ -324,7 +324,7 @@ const deck = () => {
 <radialGradient id="dk-wax" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#f7934a"/><stop offset=".5" stop-color="#d9541a"/><stop offset="1" stop-color="#9c3208"/></radialGradient>
 <path id="dk-top" d="M23 40a17 17 0 0 1 34 0"/><path id="dk-bot" d="M19.5 40a20.5 20.5 0 0 0 41 0"/>
 <symbol id="dk-seal" viewBox="0 0 80 100"><path d="M27 56 15 96l8.5-6 7 8.5L39 61z" fill="#9c3208"/><path d="M53 56l12 40-8.5-6-7 8.5L41 61z" fill="#c2410c"/><polygon points="${star}" fill="url(#dk-wax)"/><circle cx="40" cy="40" r="24.5" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width=".8"/><circle cx="40" cy="40" r="14.2" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width=".6" stroke-dasharray="1 1.5"/><g font-family="Georgia,serif" font-size="5.4" font-weight="700" letter-spacing="1" fill="#fff"><text><textPath href="#dk-top" startOffset="50%" text-anchor="middle">CHECKED</textPath></text><text><textPath href="#dk-bot" startOffset="50%" text-anchor="middle">${esc(BRAND.toUpperCase())}</textPath></text></g><path d="M33.5 40.5l4.6 4.6 9-9.6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-<symbol id="dk-crest" viewBox="0 0 72 50"><g fill="currentColor">${leaves}</g><circle cx="36" cy="25" r="16.5" fill="#12306b"/><circle cx="36" cy="25" r="13.8" fill="none" stroke="#ffc928" stroke-width=".9"/><circle cx="36" cy="25" r="18.6" fill="none" stroke="currentColor" stroke-width=".8" stroke-dasharray="1.2 1.6"/><text x="36" y="29.6" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="700" fill="#fff" letter-spacing=".6">${esc(site.monogram || BRAND.slice(0, 2).toUpperCase())}</text></symbol>
+<symbol id="dk-crest" viewBox="0 0 72 50"><g fill="currentColor">${leaves}</g><circle cx="36" cy="25" r="16.5" fill="#1d130c"/><circle cx="36" cy="25" r="13.8" fill="none" stroke="#ffb627" stroke-width=".9"/><circle cx="36" cy="25" r="18.6" fill="none" stroke="currentColor" stroke-width=".8" stroke-dasharray="1.2 1.6"/><text x="36" y="29.6" text-anchor="middle" font-family="Georgia,serif" font-size="13" font-weight="700" fill="#fff" letter-spacing=".6">${esc(site.monogram || BRAND.slice(0, 2).toUpperCase())}</text></symbol>
 </defs></svg>`;
   const card = (s, i) => {
     const cat = site.categories[s.category], no = String(i + 1).padStart(2, "0"), id = `dk-${s.slug}`;
@@ -701,7 +701,7 @@ write("404.html", page({
 
 /* ---------------- assets & host config ---------------- */
 write(jsName, js);
-write("site.webmanifest", JSON.stringify({ name: site.name, short_name: BRAND, start_url: `${BASE}/`, display: "browser", background_color: "#ffffff", theme_color: "#12306b", icons: [{ src: `${BASE}/icon-192.png`, sizes: "192x192", type: "image/png" }, { src: `${BASE}/icon-512.png`, sizes: "512x512", type: "image/png" }] }, null, 1));
+write("site.webmanifest", JSON.stringify({ name: site.name, short_name: BRAND, start_url: `${BASE}/`, display: "browser", background_color: "#fff4e4", theme_color: "#fff4e4", icons: [{ src: `${BASE}/icon-192.png`, sizes: "192x192", type: "image/png" }, { src: `${BASE}/icon-512.png`, sizes: "512x512", type: "image/png" }] }, null, 1));
 // Pre-rendered images (og.png, icons, favicon.ico) come from tools/make-images.mjs → src/static (logo: tools/make-logo.mjs)
 const STATIC = join(SRC, "static");
 if (existsSync(STATIC)) {
