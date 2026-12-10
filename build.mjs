@@ -1079,3 +1079,6 @@ write("_redirects", [
 
 console.log(`Built ${pages.length * Object.keys(LANGS).length + 1} pages (English + Marathi) → dist/  (css ${(css.length / 1024).toFixed(1)} KB inline, js ${(js.length / 1024).toFixed(1)} KB)`);
 if (warnings.length) console.log("\nTo confirm before launch:\n" + warnings.map((w) => "  • " + w).join("\n"));
+
+// Design concepts (review drafts) → dist/concepts/
+await import("./tools/build-concepts.mjs");

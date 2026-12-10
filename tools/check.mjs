@@ -9,7 +9,7 @@ const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const DIST = join(ROOT, "dist");
 const SITE_URL = JSON.parse(readFileSync(join(ROOT, "src/data/site.json"), "utf8")).url.replace(/\/$/, ""); // the canonical domain
 const files = [];
-(function walk(d) { for (const f of readdirSync(d)) { const p = join(d, f); statSync(p).isDirectory() ? walk(p) : p.endsWith(".html") && files.push(p); } })(DIST);
+(function walk(d) { for (const f of readdirSync(d)) { const p = join(d, f); if (p === join(DIST, "concepts")) continue; statSync(p).isDirectory() ? walk(p) : p.endsWith(".html") && files.push(p); } })(DIST);
 
 const errors = [], notes = [];
 const SITE = JSON.parse(readFileSync(join(ROOT, "src/data/site.json"), "utf8"));
