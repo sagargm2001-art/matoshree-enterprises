@@ -1,0 +1,48 @@
+# Publishes a work-in-progress branch to a sub-folder of the gh-pages branch:
+#   https://<owner>.github.io/<repo>/<branch>/   (noindex preview)
+# The root of gh-pages (main's preview) is left alone. Note: pages.yml on main force-pushes gh-pages,
+# which removes branch folders; re-run this workflow afterwards.
+name: Publish branch preview
+
+on:
+  push:
+    branches: [sunrise]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      BRANCH: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build for the real domain and run the checks
+        run: node build.mjs && node tools/check.mjs
+      - name: Build the preview under /<repo>/<branch>/
+        run: node build.mjs
+        env:
+          PAGES_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/${{ github.ref_name }}
+      - name: Publish dist/ into gh-pages/<branch>/
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          url="https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git clone -q --depth 1 --branch gh-pages "$url" site
+          rm -rf "site/$BRANCH" && cp -r dist "site/$BRANCH"
+          cd site
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -q -m "Preview $BRANCH ${GITHUB_SHA::7}"
+          git push -q origin gh-pages

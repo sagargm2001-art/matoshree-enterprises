@@ -1,0 +1,75 @@
+/* Shared by the four home-page concepts: reset, the wheel's mechanics and the concept switcher.
+   Each concept's own stylesheet does the look and the layout, and sets the wheel geometry:
+   --arc-mode  left | bottom     which edge the wheel hugs
+   --arc-r     radius, as a share of the wheel box's height (left) or width (bottom)
+   --arc-x     left: where the apex sits, as a share of the box width
+   --arc-y     bottom: where the apex sits, as a share of the box height
+   --arc-off   px added to the radius for the names (negative = inside the ring)
+   --arc-tilt  1 = names follow the wheel's angle, 0 = names stay level
+   --arc-anchor  -1 = names end at the ring, 0 = start at it, -.5 = centred on it
+   --arc-span  degrees either side of the apex that stay visible
+   --arc-fade / --arc-shrink / --arc-min   how fast names fade and shrink away from the apex
+   arc.js sets --cx, --cy, --R (px), --rot, --step, --from and --seg on the box, for decorations. */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; min-height: 100svh; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+img, svg { display: block; max-width: 100%; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+.ico { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+i[data-icon], .ico-slot { display: inline-flex; font-style: normal; }
+.sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 100; padding: 10px 16px; border-radius: 10px; background: #fff; color: #111; font-weight: 600; text-decoration: none; }
+.skip:focus { top: 12px; }
+
+/* ---------- the wheel ---------- */
+[data-arc] { position: relative; user-select: none; -webkit-user-select: none; touch-action: none; -webkit-tap-highlight-color: transparent; }
+[data-mode="bottom"] [data-arc] { touch-action: pan-y; }
+.arc-list { position: absolute; inset: 0; }
+.arc-item {
+  position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform, opacity;
+  display: inline-flex; align-items: center; gap: .55em; white-space: nowrap;
+  margin: 0; padding: 0; border: 0; background: none; cursor: pointer; text-align: left;
+  opacity: 0; /* until arc.js places it */
+}
+.arc-item.is-out { visibility: hidden; pointer-events: none; }
+.arc-mr { display: none; }
+[data-mode="left"] .arc-short, [data-mode="bottom"] .arc-name { display: none; }
+.is-dragging .arc-item, .is-dragging [data-arc] { cursor: grabbing; }
+
+/* Decoration rings centred on the wheel. --k scales the ring relative to the wheel radius. */
+.ring {
+  position: absolute; pointer-events: none; border-radius: 50%;
+  width: calc(var(--R, 400px) * 2 * var(--k, 1)); aspect-ratio: 1;
+  left: calc(var(--cx, 0px) - var(--R, 400px) * var(--k, 1)); top: calc(var(--cy, 0px) - var(--R, 400px) * var(--k, 1));
+}
+.ring.spin { transform: rotate(calc(var(--rot, 0) * 1deg)); }
+/* the point on the ring where the active service sits */
+.apex { position: absolute; pointer-events: none; }
+[data-mode="left"] .apex { left: calc(var(--cx, 0px) + var(--R, 0px)); top: var(--cy, 50%); }
+[data-mode="bottom"] .apex { left: var(--cx, 50%); top: calc(var(--cy, 0px) - var(--R, 0px)); }
+
+/* ---------- the card slot: cards stack in one grid cell while they swap ---------- */
+[data-card-slot] { display: grid; grid-template-columns: minmax(0, 1fr); position: relative; touch-action: pan-y; outline: none; }
+[data-card-slot] > * { grid-area: 1 / 1; min-width: 0; }
+.card-gone { pointer-events: none; }
+
+/* ---------- concept switcher (review aid; hidden with ?clean) ---------- */
+.review {
+  position: fixed; right: 12px; bottom: 12px; z-index: 90; display: flex; align-items: center; gap: 2px;
+  padding: 4px; border-radius: 999px; background: rgba(17, 17, 20, .82); color: #fff;
+  font: 600 12px/1 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; backdrop-filter: blur(8px);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, .25);
+}
+.review a { display: grid; place-items: center; min-width: 30px; height: 30px; padding: 0 10px; border-radius: 999px; text-decoration: none; color: rgba(255, 255, 255, .78); }
+.review a:hover { color: #fff; background: rgba(255, 255, 255, .12); }
+.review a[aria-current="page"] { background: #fff; color: #111; }
+.is-clean .review { display: none; }
+@media (max-width: 859px) { .review { top: auto; bottom: 8px; right: 8px; transform: scale(.86); transform-origin: 100% 100%; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
