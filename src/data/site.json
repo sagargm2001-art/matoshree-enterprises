@@ -1,6 +1,8 @@
 {
   "_readme": "Business details used on every page. Anything listed in _toConfirm must be checked with the owner before launch.",
   "_toConfirm": [
+    "phone2: 99873 15856 confirmed by the client on 2026-12-10 as a second WhatsApp/call number. The Aadhaar poster alt text still says 99873 15956: check the poster",
+    "new services (2026-12-10): 31 services have no document list yet (documentsNeedReview = true); pages send visitors to WhatsApp for the checklist. Ask the client for the real lists, fees and times",
     "url: matoshreeenterprises.in is a placeholder. Register the domain (or pick another) and set it here; it is used for canonical links, the sitemap and link previews",
     "hours: Google shows 'closes 9 PM'. The opening time (10 am) and the closed day (Sunday) are guesses; confirm them, then set hours.confirmed = true",
     "since: the year the centre opened (not known yet). Leave it null to hide 'since …' everywhere",
@@ -19,6 +21,13 @@
   "phoneDisplay": "75064 64355",
   "phoneE164": "+917506464355",
   "whatsapp": "917506464355",
+  "phone2Display": "99873 15856",
+  "phone2E164": "+919987315856",
+  "whatsapp2": "919987315856",
+  "tagline": "आपली सेवा, आपल्या जवळ!",
+  "taglineSub": "विश्वासार्ह सेवा | तत्पर सेवा | एकाच ठिकाणी अनेक सुविधा",
+  "areaLine": "Serving the Parel–Bhoiwada area",
+  "areaLineMr": "परळ–भोईवाडा परिसरातील सर्व शासकीय व ऑनलाइन सेवा एकाच ठिकाणी",
   "email": null,
   "centreId": null,
   "since": null,
@@ -32,7 +41,15 @@
     "country": "IN"
   },
   "landmark": "Opposite Indian Cancer Society",
-  "areasServed": ["Parel", "Bhoiwada", "Lalbaug", "Naigaon", "Sewri", "Dadar", "Mumbai"],
+  "areasServed": [
+    "Parel",
+    "Bhoiwada",
+    "Lalbaug",
+    "Naigaon",
+    "Sewri",
+    "Dadar",
+    "Mumbai"
+  ],
   "geo": null,
   "mapsQuery": "Matoshree Enterprises, Parijat CHS, Jerbai Wadia Road, Bhoiwada, Parel, Mumbai 400012",
   "googleReviewUrl": null,
@@ -87,9 +104,17 @@
       "name": "Certificates",
       "nameMr": "प्रमाणपत्रे"
     },
+    "citizen": {
+      "name": "Citizen cards & utilities",
+      "nameMr": "नागरिक सेवा"
+    },
     "biz": {
       "name": "Business & licences",
       "nameMr": "व्यवसाय व परवाने"
+    },
+    "loan": {
+      "name": "Loans",
+      "nameMr": "कर्ज सहाय्य"
     },
     "legal": {
       "name": "Property & legal",

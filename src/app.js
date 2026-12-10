@@ -157,7 +157,7 @@
 
   /* ---------- document checklist ---------- */
   const list = $("[data-checklist]");
-  if (list) {
+  if (list && $(".progress i", list)) {
     const key = "tje-docs-" + list.dataset.slug;
     const boxes = $$("input[type=checkbox]", list);
     const bar = $(".progress i", list);

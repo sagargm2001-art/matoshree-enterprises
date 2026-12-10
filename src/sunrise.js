@@ -125,8 +125,9 @@
     fill(node, "mr", s.mr);
     fill(node, "summary", s.sum);
     fill(node, "cat", s.catname);
-    fill(node, "docCount", `${s.docs} documents`);
-    fill(node, "docsInline", s.first);
+    const none = !+s.docs;
+    fill(node, "docCount", none ? "Checklist on WhatsApp" : `${s.docs} documents`);
+    fill(node, "docsInline", none ? "Tell us your case and we send the list." : s.first);
     fill(node, "sr", ` for ${s.name}`);
     node.querySelectorAll('[data-f="icon"]').forEach((n) => n.replaceChildren(icon(s.icon)));
     node.querySelectorAll('[data-f="wa"]').forEach((a) => { a.href = s.wa; });

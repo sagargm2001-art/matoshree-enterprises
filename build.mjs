@@ -33,6 +33,12 @@ const rebase = (html) => !PAGES_URL ? html : html
 const svcUrl = (s) => `/services/${s.slug}`;
 const wa = (text) => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
 const tel = `tel:${site.phoneE164}`;
+// A second number (site.json phone2*) also takes calls and WhatsApp; the primary one stays on the main buttons.
+const tel2 = site.phone2E164 ? `tel:${site.phone2E164}` : null;
+const PHONES = [site.phoneDisplay, site.phone2Display].filter(Boolean).join(" / ");
+const waNum = (num) => `https://wa.me/${num}`;
+// Services without a document list yet (documents = []): the page offers the checklist on WhatsApp instead.
+const hasDocs = (s) => s.documents.length > 0;
 const directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(site.mapsQuery)}`;
 const mapEmbed = `https://www.google.com/maps?q=${encodeURIComponent(site.mapsQuery)}&output=embed`;
 const reviewUrl = site.googleReviewUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.mapsQuery)}`;
@@ -42,6 +48,7 @@ const AREA = site.address.locality; // the neighbourhood named in titles and cop
 const BRAND = site.shortName || site.name; // short name at the end of page titles
 const nearby = (site.areasServed || []).filter((a) => a !== AREA && a !== site.address.city);
 const waGeneral = wa(`Hello ${site.name}, I need help with a service.`);
+const waChecklist = (s) => wa(`Hello ${site.name}, please send me the document checklist for ${s.name}.`);
 const ext = 'target="_blank" rel="noopener"';
 const warnings = [];
 const branches = site.branches || [];
@@ -105,7 +112,7 @@ branches.length && warnings.push("Branch offices are listed (site.json → branc
 logoMeta && !site.centreId && warnings.push("Header/footer show the Maha e-Seva Kendra logo: confirm the centre is authorised and add its Centre ID (site.json → centreId).");
 [...(site.banners?.home || []), site.banners?.about].filter((b) => b?.review).forEach((b) => warnings.push(`Banner ${b.name}: ${b.review}`));
 site.stats?.items?.length && warnings.push(`Trust numbers (${site.stats.items.filter((i) => i.value !== "years").map((i) => i.value).join(", ")}): confirm they come from the centre's records and keep site.json → stats.asOf current.`);
-services.filter((s) => s.documentsNeedReview).forEach((s) => warnings.push(`Document list needs owner review: ${s.name}`));
+services.filter((s) => s.documentsNeedReview && hasDocs(s)).forEach((s) => warnings.push(`Document list needs owner review: ${s.name}`));
 services.filter((s) => s.fee == null).length && warnings.push(`${services.filter((s) => s.fee == null).length} services have no fee set (shown as "Ask us").`);
 
 /* ---------------- icons (inline SVG sprite) ---------------- */
@@ -138,7 +145,7 @@ const ICONS = {
   // WhatsApp glyph (filled), used on the floating button
   whatsapp: '<path fill="currentColor" stroke="none" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>',
 };
-const CAT_ICON = { cert: "doc", biz: "store", legal: "scale", id: "idcard", other: "shield" };
+const CAT_ICON = { cert: "doc", citizen: "user", biz: "store", loan: "hand-coins", legal: "scale", id: "idcard", other: "shield" };
 const sprite = `<svg class="sprite" width="0" height="0" aria-hidden="true"><defs>${Object.entries(ICONS).map(([k, v]) => `<symbol id="i-${k}" viewBox="0 0 24 24">${v}</symbol>`).join("")}</defs></svg>`;
 const ic = (n, label) => `<svg class="ico" ${label ? `role="img" aria-label="${esc(label)}"` : 'aria-hidden="true"'}><use href="#i-${n}"/></svg>`;
 
@@ -147,7 +154,7 @@ const minCss = (c) => c.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s+/g, " ").re
 const css = minCss(readFileSync(join(SRC, "styles.css"), "utf8")) + bannerCss;
 const js = readFileSync(join(SRC, "app.js"), "utf8");
 const jsName = `assets/app.${sha(js, "hex").slice(0, 10)}.js`;
-const siteData = JSON.stringify({ name: site.name, area: AREA, phone: site.phoneDisplay, whatsapp: site.whatsapp, hours: site.hours.week });
+const siteData = JSON.stringify({ name: site.name, area: AREA, phone: PHONES, whatsapp: site.whatsapp, hours: site.hours.week });
 
 /* ---------------- structured data ---------------- */
 const BIZ_ID = site.url + "/#business";
@@ -158,7 +165,7 @@ const business = {
   name: site.name,
   alternateName: site.descriptor,
   url: site.url + "/",
-  telephone: site.phoneE164,
+  telephone: [site.phoneE164, site.phone2E164].filter(Boolean),
   ...(site.email ? { email: site.email } : {}),
   image: site.url + "/og.png",
   logo: site.url + "/icon-512.png",
@@ -185,14 +192,14 @@ const homeHeader = () => `
 </header>`;
 const header = (path) => path === "/" ? homeHeader() : `
 <a class="skip" href="#main">Skip to content</a>
-<div class="topbar"><div class="wrap"><div class="topbar-l"><a href="${tel}">${ic("phone")}${esc(site.phoneDisplay)}</a><a href="${waGeneral}" ${ext}>${ic("chat")}WhatsApp</a></div><div class="topbar-r">${esc(hoursSummary)} · ${esc(AREA)}${branches.length ? " & " + branches.map((b) => esc(b.locality)).join(", ") : ""}</div></div></div>
+<div class="topbar"><div class="wrap"><div class="topbar-l"><a href="${tel}">${ic("phone")}${esc(site.phoneDisplay)}</a>${tel2 ? `<a class="tb-2" href="${tel2}">${ic("phone")}${esc(site.phone2Display)}</a>` : ""}<a href="${waGeneral}" ${ext}>${ic("chat")}WhatsApp</a></div><div class="topbar-r">${esc(hoursSummary)} · ${esc(AREA)}${branches.length ? " & " + branches.map((b) => esc(b.locality)).join(", ") : ""}</div></div></div>
 <header class="hdr"><div class="wrap">
 <a class="brand" href="/" aria-label="${esc(site.name)}, home"><span class="logo-chip">${logoImg({ w: 86, sizes: "(min-width: 720px) 70px, 62px", alt: "" })}</span><span class="mono" aria-hidden="true">${esc((site.monogram || BRAND).slice(0, 1).toUpperCase())}</span><span class="brand-txt"><b>${esc(site.name)}</b><small>${esc(site.descriptor)}</small></span></a>
 <nav class="nav" aria-label="Main">${NAV.map(([h, t]) => `<a href="${h}"${h === path ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav>
 <div class="tools">
 <button class="iconbtn" id="textsize" type="button" aria-pressed="false" title="Larger text"><span aria-hidden="true">A+</span><span class="sr">Larger text</span></button>
 <a class="btn btn-primary btn-sm hdr-call" href="${tel}">${ic("phone")}${esc(site.phoneDisplay)}</a>
-<details class="menu"><summary class="iconbtn" aria-label="Menu">${ic("menu")}</summary><div class="menu-pop">${NAV.map(([h, t]) => `<a href="${h}">${t}</a>`).join("")}<a href="${tel}">Call ${esc(site.phoneDisplay)}</a></div></details>
+<details class="menu"><summary class="iconbtn" aria-label="Menu">${ic("menu")}</summary><div class="menu-pop">${NAV.map(([h, t]) => `<a href="${h}">${t}</a>`).join("")}<a href="${tel}">Call ${esc(site.phoneDisplay)}</a>${tel2 ? `<a href="${tel2}">Call ${esc(site.phone2Display)}</a>` : ""}</div></details>
 </div>
 </div></header>`;
 
@@ -208,11 +215,12 @@ const footer = (waHref = waGeneral) => `
 <footer class="ftr"><div class="wrap">
 <div class="ftr-grid">
 <div><div class="ftr-brand"><div class="ftr-logo">${logoImg({ w: 124 })}</div><span class="mono" aria-hidden="true">${esc((site.monogram || BRAND).slice(0, 1).toUpperCase())}</span></div><h2>${esc(site.name)}</h2><address>${esc(site.address.line1)},<br>${esc(site.address.line2)},<br>${esc(site.address.locality)}, ${esc(site.address.city)} ${esc(site.address.postalCode)}</address>
-<ul><li><a href="${tel}">Call ${esc(site.phoneDisplay)}</a></li><li><a href="${waGeneral}" ${ext}>WhatsApp ${esc(site.phoneDisplay)}</a></li>${site.email ? `<li><a href="mailto:${esc(site.email)}">${esc(site.email)}</a></li>` : ""}<li>${esc(hoursSummary)}</li></ul>${branches.map((b) => `<p class="mt-s"><strong>${esc(b.name)}</strong><br>${esc(b.line1)}, ${esc(b.locality)}, ${esc(b.city)} ${esc(b.postalCode)}</p>`).join("")}</div>
+<ul><li><a href="${tel}">Call ${esc(site.phoneDisplay)}</a></li>${tel2 ? `<li><a href="${tel2}">Call ${esc(site.phone2Display)}</a></li>` : ""}<li><a href="${waGeneral}" ${ext}>WhatsApp ${esc(site.phoneDisplay)}</a></li>${site.whatsapp2 ? `<li><a href="${waNum(site.whatsapp2)}" ${ext}>WhatsApp ${esc(site.phone2Display)}</a></li>` : ""}${site.email ? `<li><a href="mailto:${esc(site.email)}">${esc(site.email)}</a></li>` : ""}<li>${esc(hoursSummary)}</li></ul>${branches.map((b) => `<p class="mt-s"><strong>${esc(b.name)}</strong><br>${esc(b.line1)}, ${esc(b.locality)}, ${esc(b.city)} ${esc(b.postalCode)}</p>`).join("")}</div>
 <div><h2>Certificates</h2><ul>${services.filter((s) => s.category === "cert").slice(0, 6).map((s) => `<li><a href="${svcUrl(s)}">${esc(s.name)}</a></li>`).join("")}</ul></div>
 <div><h2>Licences &amp; legal</h2><ul>${services.filter((s) => ["biz", "legal"].includes(s.category) && s.popular).concat(services.filter((s) => s.slug === "udyam-registration-msme")).slice(0, 6).map((s) => `<li><a href="${svcUrl(s)}">${esc(s.name)}</a></li>`).join("")}<li><a href="/services">All ${services.length} services</a></li></ul></div>
 <div><h2>About</h2><ul><li><a href="/about">About us</a></li><li><a href="/contact">Contact &amp; directions</a></li><li><a href="/feedback">Feedback &amp; reviews</a></li><li><a href="/privacy-policy">Privacy policy</a></li></ul></div>
 </div>
+${site.tagline ? `<p class="ftr-tag" lang="mr"><strong>${esc(site.tagline)}</strong><br>${esc(site.taglineSub)}</p>` : ""}
 <p class="note">© ${YEAR} ${esc(site.name)}. ${site.centreId ? `Aaple Sarkar Seva Kendra, Centre ID ${esc(site.centreId)}. A privately run centre in ${esc(AREA)}, ${esc(site.address.city)}, not a government office.` : `A private facilitation centre in ${esc(AREA)}, ${esc(site.address.city)}. Not a government office.`} Government fees as per official rates; service charges apply.</p>
 </div></footer>
 ${fab(waHref)}`;
@@ -254,7 +262,7 @@ function page({ path, title, description, body, schema = [], ogType = "website",
 <meta property="og:image" content="${PAGES_URL || site.url}/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="${esc(site.name)}, ${esc(site.descriptor)}. Call or WhatsApp ${esc(site.phoneDisplay)}">
+<meta property="og:image:alt" content="${esc(site.name)}, ${esc(site.descriptor)}. Call or WhatsApp ${esc(PHONES)}">
 <meta property="og:locale" content="en_IN">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
@@ -284,7 +292,7 @@ const kw = (s) => [s.name, s.nameMr, s.keywords, site.categories[s.category].nam
 const row = (s) => `<li data-svc data-k="${esc(kw(s))}"><a class="svc-row" href="${svcUrl(s)}" data-c="${s.category}">
 <span class="svc-ico">${ic(CAT_ICON[s.category])}</span>
 <span class="svc-txt"><b>${esc(s.name)}</b><small lang="mr">${esc(s.nameMr)}</small></span>
-<span class="svc-docs">${s.documents.length} docs</span>${ic("arrow")}</a></li>`;
+<span class="svc-docs">${hasDocs(s) ? `${s.documents.length} docs` : "Checklist on WhatsApp"}</span>${ic("arrow")}</a></li>`;
 
 // "Service desk": category tabs + a short list for the chosen tab. Without JS every list shows, stacked.
 const desk = ({ search = false, level = 3 } = {}) => {
@@ -354,16 +362,16 @@ const deck = () => {
 <svg class="dc-crest" aria-hidden="true"><use href="#dk-crest"/></svg>
 <h3 class="dc-name${size}">${esc(s.name)}</h3><p class="dc-mr" lang="mr">${esc(s.nameMr)}</p>
 <div class="dc-rule" aria-hidden="true"></div>
-<div class="dc-facts"><p><b>${s.documents.length}</b>documents</p><p><b>${fee}</b>fee</p>${s.processingTime ? `<p><b>${esc(s.processingTime)}</b>time</p>` : ""}</div>
+<div class="dc-facts">${hasDocs(s) ? `<p><b>${s.documents.length}</b>documents</p>` : `<p><b>WhatsApp</b>checklist</p>`}<p><b>${fee}</b>fee</p>${s.processingTime ? `<p><b>${esc(s.processingTime)}</b>time</p>` : ""}</div>
 <p class="dc-sum">${esc(s.summary)}</p>
 <div class="dc-foot"><p class="dc-sign"><span aria-hidden="true">${esc(BRAND)}</span>${esc(site.name)} · ${esc(AREA)}</p><svg class="dc-seal" aria-hidden="true"><use href="#dk-seal"/></svg></div>
 </div></a>
 <div class="dcard-face dcard-back" id="${id}" hidden><div class="dc-frame">
 <div class="dc-top"><span lang="mr">आवश्यक कागदपत्रे</span><span class="dc-no">Nº ${no}</span></div>
-<h4 class="dc-bh">Documents you need</h4><p class="dc-bfor">for ${esc(s.name)}</p>
-<ul class="dc-docs">${shown.map((d) => `<li>${esc(d)}</li>`).join("")}</ul>
-${more > 0 ? `<p class="dc-more">+ ${more} more on the full checklist</p>` : ""}
-<div class="dc-acts"><a class="btn btn-wa btn-sm" href="${msg}" ${ext}>${ic("whatsapp")}WhatsApp us<span class="sr"> about ${esc(s.name)}</span></a><div><a class="btn btn-ghost btn-sm" href="${svcUrl(s)}">Full checklist<span class="sr"> for ${esc(s.name)}</span></a><button class="btn btn-ghost btn-sm" type="button" data-flip>Flip back</button></div></div>
+<h4 class="dc-bh">${hasDocs(s) ? "Documents you need" : "Document checklist"}</h4><p class="dc-bfor">for ${esc(s.name)}</p>
+${hasDocs(s) ? `<ul class="dc-docs">${shown.map((d) => `<li>${esc(d)}</li>`).join("")}</ul>
+${more > 0 ? `<p class="dc-more">+ ${more} more on the full checklist</p>` : ""}` : `<p class="dc-nodocs">The checklist for your case is sent on WhatsApp. Message us and we reply with the list.</p>`}
+<div class="dc-acts"><a class="btn btn-wa btn-sm" href="${hasDocs(s) ? msg : waChecklist(s)}" ${ext}>${ic("whatsapp")}${hasDocs(s) ? "WhatsApp us" : "Get the checklist"}<span class="sr"> about ${esc(s.name)}</span></a><div><a class="btn btn-ghost btn-sm" href="${svcUrl(s)}">${hasDocs(s) ? "Full checklist" : "Service details"}<span class="sr"> for ${esc(s.name)}</span></a><button class="btn btn-ghost btn-sm" type="button" data-flip>Flip back</button></div></div>
 </div></div>
 </div></li>`;
   };
@@ -469,8 +477,8 @@ const sunrise = () => {
   const n = services.length;
   const link = (s, i) => {
     const cat = site.categories[s.category];
-    const first = s.documents.slice(0, 3).join(" · ");
-    const waSvc = wa(`Hello ${site.name}, I need help with ${s.name}. Please tell me the documents and fee.`);
+    const first = hasDocs(s) ? s.documents.slice(0, 3).join(" · ") : "";
+    const waSvc = hasDocs(s) ? wa(`Hello ${site.name}, I need help with ${s.name}. Please tell me the documents and fee.`) : waChecklist(s);
     return `<li class="arc-item"><a class="arc-link" href="${svcUrl(s)}" draggable="false" data-slug="${s.slug}" data-name="${esc(s.name)}" data-cat="${s.category}" data-catname="${esc(cat.name)}" data-icon="${CAT_ICON[s.category]}" data-mr="${esc(s.nameMr)}" data-sum="${esc(s.summary)}" data-docs="${s.documents.length}" data-first="${esc(first)}" data-wa="${esc(waSvc)}"><span class="arc-no">${String(i + 1).padStart(2, "0")}</span><span class="arc-name">${esc(s.label || s.name)}</span><span class="arc-short">${esc(s.short || s.label || s.name)}</span></a></li>`;
   };
   const tpl = `<template data-card><div class="tk-wrap"><article class="tk">
@@ -510,7 +518,7 @@ ${tpl}
 const QUICK = [["Caste", "caste"], ["Income", "income"], ["Domicile", "domicile"], ["PAN card", "pan"], ["Rent agreement", "leave license"], ["Name change", "gazette"]];
 emit("/", "index.html", {
   title: `Aaple Sarkar Seva Kendra in ${AREA} | ${site.name}`,
-  description: `Caste, income, domicile, PAN, passport, Gumasta and 20+ government services in ${AREA}, Mumbai. Documents checked, filed and followed up. Call ${site.phoneDisplay}.`,
+  description: `${services.length} government and legal services in ${AREA}, Mumbai: certificates, GST, loans, deeds. Documents checked and filed. Call ${PHONES}.`,
   schema: [business, faqSchema],
   head: sunHead() + deckHead(),
   body: `
@@ -526,7 +534,7 @@ ${sunrise()}
 <p class="finder-h">What do you need?</p>
 <div class="search"><label class="sr" for="finder-q">Search all services</label>${ic("search")}<input id="finder-q" type="search" placeholder="Type a service, e.g. caste" autocomplete="off" enterkeyhint="go" aria-controls="finder-results"></div>
 <div class="quick" aria-label="Popular searches">${QUICK.map(([t, q]) => `<a href="/services?q=${encodeURIComponent(q)}" data-fill="${esc(q)}">${t}</a>`).join("")}</div>
-<ul class="results" id="finder-results" aria-label="Matching services">${services.map((s) => `<li data-k="${esc(kw(s))}" data-pop="${s.popular ? 1 : 0}"${s.popular ? "" : " hidden"}><a href="${svcUrl(s)}"><span>${esc(s.name)}</span><small>${s.documents.length} documents</small></a></li>`).join("")}</ul>
+<ul class="results" id="finder-results" aria-label="Matching services">${services.map((s) => `<li data-k="${esc(kw(s))}" data-pop="${s.popular ? 1 : 0}"${s.popular ? "" : " hidden"}><a href="${svcUrl(s)}"><span>${esc(s.name)}</span><small>${hasDocs(s) ? `${s.documents.length} documents` : "Checklist on WhatsApp"}</small></a></li>`).join("")}</ul>
 <p class="finder-foot" id="finder-none" hidden>No match. <a href="${waGeneral}" ${ext}>Ask us on WhatsApp</a>, we handle many more services.</p>
 <p class="finder-foot"><a href="/services">See all ${services.length} services</a></p>
 </div>
@@ -588,7 +596,7 @@ emit("/services", "services.html", {
 for (const s of services) {
   const cat = site.categories[s.category];
   const related = services.filter((x) => x.category === s.category && x.slug !== s.slug).slice(0, 6);
-  const waSvc = wa(`Hello ${site.name}, I need help with ${s.name}. Please tell me the documents and fee.`);
+  const waSvc = hasDocs(s) ? wa(`Hello ${site.name}, I need help with ${s.name}. Please tell me the documents and fee.`) : waChecklist(s);
   let title = `${s.name} in ${AREA}, Mumbai – Documents & Help | ${BRAND}`;
   if (title.length > 65) title = `${s.name.replace(/\s*\(.*\)/, "")} in Mumbai – Documents & Help | ${BRAND}`;
   if (title.length > 65) title = `${s.name.replace(/\s*\(.*\)/, "")} in Mumbai | ${BRAND}`;
@@ -612,12 +620,13 @@ for (const s of services) {
 <div class="wrap detail">
 <article class="prose">
 <form class="checklist" data-checklist data-slug="${s.slug}" data-name="${esc(s.name)}" aria-labelledby="docs-h">
-<div class="checklist-head"><h2 id="docs-h">Documents you need</h2><span class="note">${s.documents.length} items</span></div>
-<div class="progress" data-js hidden aria-hidden="true"><i></i></div>
+${hasDocs(s) ? `<div class="checklist-head"><h2 id="docs-h">Documents you need</h2><span class="note">${s.documents.length} items</span></div>` : `<div class="checklist-head"><h2 id="docs-h">Document checklist</h2></div>
+<div class="checklist-wa"><p><strong>Get the document checklist on WhatsApp.</strong> The papers you need depend on your case. Message us and we reply with the exact list, so you collect everything once.</p><div class="btn-row"><a class="btn btn-wa" href="${waSvc}" ${ext}>${ic("chat")}Get the document checklist on WhatsApp</a></div></div>`}
+${hasDocs(s) ? `<div class="progress" data-js hidden aria-hidden="true"><i></i></div>
 <p class="progress-label" data-js hidden aria-live="polite"></p>
 <ul class="docs">${s.documents.map((d, i) => `<li><label><input type="checkbox" name="d${i}"><span>${esc(d)}</span></label></li>`).join("")}</ul>
-<div class="btn-row no-print" data-js hidden><button class="btn btn-wa btn-sm" type="button" data-share>${ic("share")}Share list on WhatsApp</button><button class="btn btn-ghost btn-sm" type="button" data-print>${ic("print")}Print</button><button class="btn btn-ghost btn-sm" type="button" data-reset>Clear ticks</button></div>
-<p class="note mt-s mb-0">${s.documentsNeedReview ? "Requirements differ by category and purpose. " : ""}Rules change from time to time. We confirm the final list for your case before you start collecting papers. Your ticks are saved only on this device.</p>
+<div class="btn-row no-print" data-js hidden><button class="btn btn-wa btn-sm" type="button" data-share>${ic("share")}Share list on WhatsApp</button><button class="btn btn-ghost btn-sm" type="button" data-print>${ic("print")}Print</button><button class="btn btn-ghost btn-sm" type="button" data-reset>Clear ticks</button></div>` : ""}
+<p class="note mt-s mb-0">${s.documentsNeedReview && hasDocs(s) ? "Requirements differ by category and purpose. " : ""}Rules change from time to time. We confirm the final list for your case before you start collecting papers.${hasDocs(s) ? " Your ticks are saved only on this device." : ""}</p>
 </form>
 <h2>About this service</h2>
 ${s.intro.map((p) => `<p>${esc(p)}</p>`).join("")}
@@ -630,7 +639,7 @@ ${disclaimer}
 <div class="cta-card"><h2>Need help with ${esc(s.name.replace(/\s*\(.*\)/, ""))}?</h2><p>Send us a message with what you have. We will tell you what is missing and what it costs.</p>
 <div class="btn-row"><a class="btn btn-wa" href="${waSvc}" ${ext}>${ic("chat")}WhatsApp us</a><a class="btn btn-ghost" href="${tel}">${ic("phone")}Call ${esc(site.phoneDisplay)}</a></div></div>
 <div class="facts">
-<div class="fact"><span>Documents</span><b>${s.documents.length} items</b></div>
+<div class="fact"><span>Documents</span><b>${hasDocs(s) ? `${s.documents.length} items` : "Checklist on WhatsApp"}</b></div>
 <div class="fact"><span>Fee</span><b>${s.fee != null ? `₹${Number(s.fee).toLocaleString("en-IN")}+` : "Ask us"}</b></div>
 <div class="fact"><span>Time</span><b>${s.processingTime ? esc(s.processingTime) : "Varies"}</b></div>
 <div class="fact"><span>Where</span><b>${esc(AREA)} centre</b></div>
@@ -676,7 +685,7 @@ ${stepsHtml}
 // Contact
 emit("/contact", "contact.html", {
   title: `Contact & Directions, ${AREA}, ${site.address.city} ${site.address.postalCode} | ${BRAND}`,
-  description: `Call or WhatsApp ${site.phoneDisplay}, or visit us at ${site.address.line1}, ${AREA}, ${site.address.city} ${site.address.postalCode}. Opening hours and directions.`,
+  description: `Call or WhatsApp ${PHONES}, or visit us at ${site.address.line1}, ${AREA}, ${site.address.city} ${site.address.postalCode}. Opening hours and directions.`,
   schema: [crumbs([["Home", "/"], ["Contact", "/contact"]]), business],
   body: `
 <section class="phead"><div class="wrap">
@@ -690,7 +699,7 @@ ${statusPill()}
 <div class="panel"><h2 class="h-sm">Send an enquiry</h2><p class="note">Fill this in and it opens WhatsApp with your message ready to send.</p>${enquiryForm()}</div>
 <div>
 <div class="panel"><h2 class="h-sm">Reach us directly</h2>
-<div class="btn-row mb"><a class="btn btn-primary" href="${tel}">${ic("phone")}Call ${esc(site.phoneDisplay)}</a><a class="btn btn-wa" href="${waGeneral}" ${ext}>${ic("chat")}WhatsApp</a></div>
+<div class="btn-row mb"><a class="btn btn-primary" href="${tel}">${ic("phone")}Call ${esc(site.phoneDisplay)}</a>${tel2 ? `<a class="btn btn-primary" href="${tel2}">${ic("phone")}Call ${esc(site.phone2Display)}</a>` : ""}<a class="btn btn-wa" href="${waGeneral}" ${ext}>${ic("chat")}WhatsApp ${esc(site.phoneDisplay)}</a>${site.whatsapp2 ? `<a class="btn btn-wa" href="${waNum(site.whatsapp2)}" ${ext}>${ic("chat")}WhatsApp ${esc(site.phone2Display)}</a>` : ""}</div>
 ${site.email ? `<p>Email: <a href="mailto:${esc(site.email)}">${esc(site.email)}</a></p>` : ""}
 <h3>${ic("pin")}Address</h3><address>${esc(site.name)}<br>${esc(site.address.line1)},<br>${esc(site.address.line2)},<br>${esc(site.address.locality)}, ${esc(site.address.city)} ${esc(site.address.postalCode)}</address>
 ${branchHtml()}
@@ -738,16 +747,16 @@ emit("/privacy-policy", "privacy-policy.html", {
 <h2>Storage and retention</h2>
 <p>We keep copies of your documents only for as long as your application needs them, and delete them afterwards unless the law requires us to keep them.</p>
 <h2>Your rights</h2>
-<p>Under the Digital Personal Data Protection Act, 2023, you can ask us what personal data we hold about you, ask us to correct it, or ask us to delete it once your application is complete. Contact us on ${esc(site.phoneDisplay)} or visit the centre.</p>
+<p>Under the Digital Personal Data Protection Act, 2023, you can ask us what personal data we hold about you, ask us to correct it, or ask us to delete it once your application is complete. Contact us on ${esc(PHONES)} or visit the centre.</p>
 <h2>Contact</h2>
-<p>${esc(site.name)}, ${esc(addrLine)}. Phone and WhatsApp: <a href="${tel}">${esc(site.phoneDisplay)}</a>${site.email ? `, email: <a href="mailto:${esc(site.email)}">${esc(site.email)}</a>` : ""}.</p>
+<p>${esc(site.name)}, ${esc(addrLine)}. Phone and WhatsApp: <a href="${tel}">${esc(site.phoneDisplay)}</a>${tel2 ? ` / <a href="${tel2}">${esc(site.phone2Display)}</a>` : ""}${site.email ? `, email: <a href="mailto:${esc(site.email)}">${esc(site.email)}</a>` : ""}.</p>
 </article></div></section>`,
 });
 
 // 404
 write("404.html", page({
   path: "/404", title: `Page not found | ${site.name}`,
-  description: `This page does not exist. Search all government services at ${site.name}, ${AREA}, or call or WhatsApp us on ${site.phoneDisplay} for help.`,
+  description: `This page does not exist. Search all government services at ${site.name}, ${AREA}, or call or WhatsApp us on ${PHONES} for help.`,
   body: `<section class="phead"><div class="wrap"><h1>We couldn't find that page</h1><p class="lede">It may have moved. Try the service list, or ask us directly.</p><div class="btn-row"><a class="btn btn-primary" href="/services">See all services</a><a class="btn btn-wa" href="${waGeneral}" ${ext}>${ic("chat")}WhatsApp us</a></div></div></section><div class="spacer"></div>`,
 }).replace(`<link rel="canonical" href="${abs("/404")}">`, '<meta name="robots" content="noindex">'));
 
@@ -770,7 +779,7 @@ if (PAGES_URL) {
 
 write("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${site.url}/sitemap.xml\n`);
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((p) => `<url><loc>${abs(p)}</loc><lastmod>${BUILD_DATE}</lastmod></url>`).join("\n")}\n</urlset>\n`);
-write("llms.txt", `# ${site.name}\n\n> Private government-services facilitation centre (${site.descriptor}), ${addrLine}. Phone/WhatsApp ${site.phoneDisplay}. Not a government office.\n\n## Services\n\n${services.map((s) => `- [${s.name}](${abs(svcUrl(s))}): ${s.summary}`).join("\n")}\n\n## Pages\n\n- [About](${abs("/about")})\n- [Contact and opening hours](${abs("/contact")})\n- [Privacy policy](${abs("/privacy-policy")})\n`);
+write("llms.txt", `# ${site.name}\n\n> Private government-services facilitation centre (${site.descriptor}), ${addrLine}. Phone/WhatsApp ${PHONES}. Not a government office.\n\n## Services\n\n${services.map((s) => `- [${s.name}](${abs(svcUrl(s))}): ${s.summary}`).join("\n")}\n\n## Pages\n\n- [About](${abs("/about")})\n- [Contact and opening hours](${abs("/contact")})\n- [Privacy policy](${abs("/privacy-policy")})\n`);
 // Cloudflare Pages / Netlify config
 write("_headers", `/*
   Content-Security-Policy: ${CSP}

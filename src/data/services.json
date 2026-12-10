@@ -1140,5 +1140,873 @@
     "fee": null,
     "processingTime": null,
     "popular": false
+  },
+  {
+    "slug": "aadhaar-update-correction",
+    "name": "Aadhaar Card Update & Correction",
+    "label": "Aadhaar Update & Correction",
+    "short": "Aadhaar Update",
+    "nameMr": "आधार कार्ड अपडेट व दुरुस्ती",
+    "category": "citizen",
+    "keywords": "aadhaar adhar update correction mobile number change name change date of birth dob correction aadhar card uidai adhar card dusti",
+    "summary": "Update or correct your Aadhaar: mobile number, name or date of birth.",
+    "intro": [
+      "Aadhaar update and correction covers changing the mobile number, correcting the name and correcting the date of birth on an Aadhaar card.",
+      "At Matoshree Enterprises we help you prepare and file the application. The documents needed depend on your case, so message us on WhatsApp and we will send you the document checklist."
+    ],
+    "documents": [],
+    "documentsNeedReview": true,
+    "sections": [
+      {
+        "heading": "How we help",
+        "items": [],
+        "paragraphs": [
+          "Send us a WhatsApp message naming this service. We reply with the document checklist for your case, check the photos of your papers for free, then help you fill in and file the application and follow it up."
+        ]
+      }
+    ],
+    "fee": null,
+    "processingTime": null,
+    "popular": false
+  },
+  {
+    "slug": "ayushman-card",
+    "name": "Ayushman Card",
+    "label": "Ayushman Card",
+    "short": "Ayushman Card",
+    "nameMr": "आयुष्मान कार्ड",
+    "category": "citizen",
+    "keywords": "ayushman card ayushman bharat health card pmjay arogya aayushman ayushman golden card",
+    "summary": "Help applying for an Ayushman card for government health cover.",
+    "intro": [
+      "The Ayushman card is the card used to access government health-cover benefits for eligible families.",
+      "At Matoshree Enterprises we help you prepare and file the application. The documents needed depend on your case, so message us on WhatsApp and we will send you the document checklist."
+    ],
+    "documents": [],
+    "documentsNeedReview": true,
+    "sections": [
+      {
+        "heading": "How we help",
+        "items": [],
+        "paragraphs": [
+          "Send us a WhatsApp message naming this service. We reply with the document checklist for your case, check the photos of your papers for free, then help you fill in and file the application and follow it up."
+        ]
+      }
+    ],
+    "fee": null,
+    "processingTime": null,
+    "popular": false
+  },
+  {
+    "slug": "abha-card",
+    "name": "ABHA Card",
+    "label": "ABHA Card",
+    "short": "ABHA Card",
+    "nameMr": "आभा कार्ड",
+    "category": "citizen",
+    "keywords": "abha card abha number ayushman bharat health account health id digital health id aabha",
+    "summary": "Help creating your ABHA (digital health ID) card.",
+    "intro": [
+      "The ABHA card carries your Ayushman Bharat Health Account number, a digital health ID.",
+      "At Matoshree Enterprises we help you prepare and file the application. The documents needed depend on your case, so message us on WhatsApp and we will send you the document checklist."
+    ],
+    "documents": [],
+    "documentsNeedReview": true,
+    "sections": [
+      {
+        "heading": "How we help",
+        "items": [],
+        "paragraphs": [
+          "Send us a WhatsApp message naming this service. We reply with the document checklist for your case, check the photos of your papers for free, then help you fill in and file the application and follow it up."
+        ]
+      }
+    ],
+    "fee": null,
+    "processingTime": null,
+    "popular": false
+  },
+  {
+    "slug": "e-shram-card",
+    "name": "E-Shram Card",
+    "label": "E-Shram Card",
+    "short": "e-Shram Card",
+    "nameMr": "ई-श्रम कार्ड",
+    "category": "citizen",
+    "keywords": "e shram eshram card shramik labour worker unorganised workers registration e-shram portal",
+    "summary": "Help registering for an e-Shram card for unorganised-sector workers.",
+    "intro": [
+      "The e-Shram card is the registration card for workers in the unorganised sector on the government's e-Shram portal.",
+      "At Matoshree Enterprises we help you prepare and file the application. The documents needed depend on your case, so message us on WhatsApp and we will send you the document checklist."
+    ],
+    "documents": [],
+    "documentsNeedReview": true,
+    "sections": [
+      {
+        "heading": "How we help",
+        "items": [],
+        "paragraphs": [
+          "Send us a WhatsApp message naming this service. We reply with the document checklist for your case, check the photos of your papers for free, then help you fill in and file the application and follow it up."
+        ]
+      }
+    ],
+    "fee": null,
+    "processingTime": null,
+    "popular": false
+  },
+  {
+    "slug": "ration-card",
+    "name": "Ration Card",
+    "label": "Ration Card",
+    "short": "Ration Card",
+    "nameMr": "रेशन कार्ड",
+    "category": "citizen",
+    "keywords": "ration card new ration card name add remove correction shidha patrika ration dukan family card",
+    "summary": "Help with a new ration card or changes to an existing one.",
+    "intro": [
+      "A ration card is the household card used to receive subsidised food grain and also serves as an address and family proof.",
+      "At Matoshree Enterprises we help you prepare and file the application. The documents needed depend on your case, so message us on WhatsApp and we will send you the document checklist."
+    ],
+    "documents": [],
+    "documentsNeedReview": true,
+    "sections": [
+      {
+        "heading": "How we help",
+        "items": [],
+        "paragraphs": [
+          "Send us a WhatsApp message naming this service. We reply with the document checklist for your case, check the photos of your papers for free, then help you fill in and file the application and follow it up."
+        ]
+      }
+    ],
+    "fee": null,
+    "processingTime": null,
+    "popular": false
+  },
+  {
+    "slug": "police-noc",
+    "name": "Police NOC",
+    "label": "Police NOC",
+    "short": "Police NOC",
+    "nameMr": "पोलीस NOC",
+    "category": "citizen",
+    "keywords": "police noc no objection certificate police verification police clearance character certificate pcc police dakhla",
+    "summary": "Help preparing and filing a Police NOC application.",
+    "intro": [
+      "A Police NOC is a no-objection certificate issued by the police for a stated purpose.",
+      "At Matoshree Enterprises we help you prepare and file the application. The documents needed depend on your case, so message us on WhatsApp and we will send you the document checklist."
+    ],
+    "documents": [],
+    "documentsNeedReview": true,
+    "sections": [
+      {
+        "heading": "How we help",
+        "items": [],
+        "paragraphs": [
+          "Send us a WhatsApp message naming this service. We reply with the document checklist for your case, check the photos of your papers for free, then help you fill in and file the application and follow it up."
+        ]
+      }
+    ],
+    "fee": null,
+    "processingTime": null,
+    "popular": false
+  },
+  {
+    "slug": "electricity-bill-name-change",
+    "name": "Electricity Bill Name Change",
+    "label": "Electricity Bill Name Change",
+    "short": "Light Bill Name",
+    "nameMr": "लाईट बिलावरील नावात बदल",
+    "category": "citizen",
+    "keywords": "electricity bill name change light bill name transfer meter name change mseb mahavitaran adani electricity best bijli bill vij bill",
+    "summary": "Help changing the name on an electricity connection and bill.",
+    "intro": [
+      "An electricity bill name change puts a new name on the electricity connection and bill, for example after a purchase, a death or a change of tenant.",
+      "At Matoshree Enterprises we help you prepare and file the application. The documents needed depend on your case, so message us on WhatsApp and we will send you the document checklist."
+    ],
+    "documents": [],
+    "documentsNeedReview": true,
+    "sections": [
+      {
+        "heading": "How we help",
+        "items": [],
+        "paragraphs": [
+          "Send us a WhatsApp message naming this service. We reply with the document checklist for your case, check the photos of your papers for free, then help you fill in and file the application and follow it up."
+        ]
+      }
+    ],
+    "fee": null,
+    "processingTime": null,
+    "popular": false
+  },
+  {
+    "slug": "gas-bill-name-change",
+    "name": "Gas Bill Name Change",
+    "label": "Gas Bill Name Change",
+    "short": "Gas Bill Name",
+    "nameMr": "गॅस बिलावरील नावात बदल",
+    "category": "citizen",
+    "keywords": "gas bill name change gas connection name transfer lpg connection name change mahanagar gas mgl indane bharat gas hp gas cylinder",
+    "summary": "Help changing the name on a gas connection and bill.",
+    "intro": [
+      "A gas bill name change puts a new name on the gas connection and bill.",
+      "At Matoshree Enterprises we help you prepare and file the application. The documents needed depend on your case, so message us on WhatsApp and we will send you the document checklist."
+    ],
+    "documents": [],
+    "documentsNeedReview": true,
+    "sections": [
+      {
+        "heading": "How we help",
+        "items": [],
+        "paragraphs": [
+          "Send us a WhatsApp message naming this service. We reply with the document checklist for your case, check the photos of your papers for free, then help you fill in and file the application and follow it up."
+        ]
+      }
+    ],
+    "fee": null,
+    "processingTime": null,
+    "popular": false
+  },
+  {
+    "slug": "mcgm-property-tax-name-change",
+    "name": "MCGM Property Tax Bill Name Change",
+    "label": "Property Tax Name Change",
+    "short": "Property Tax",
+    "nameMr": "MCGM मालमत्ता कर बिलावरील नावात बदल",
+    "category": "citizen",
+    "keywords": "mcgm property tax bill name change bmc property tax name transfer mutation malmatta kar bill nav badal municipal tax",
+    "summary": "Help changing the name on an MCGM property tax bill.",
+    "intro": [
+      "A property tax bill name change updates the owner's name on the MCGM (BMC) property tax bill.",
+      "At Matoshree Enterprises we help you prepare and file the application. The documents needed depend on your case, so message us on WhatsApp and we will send you the document checklist."
+    ],
+    "documents": [],
+    "documentsNeedReview": true,
+    "sections": [
+      {
+        "heading": "How we help",
+        "items": [],
+        "paragraphs": [
+          "Send us a WhatsApp message naming this service. We reply with the document checklist for your case, check the photos of your papers for free, then help you fill in and file the application and follow it up."
+        ]
+      }
+    ],
+    "fee": null,
+    "processingTime": null,
+    "popular": false
+  },
+  {
+    "slug": "gst-registration",
+    "name": "GST Registration",
+    "label": "GST Registration",
+    "short": "GST",
+    "nameMr": "जीएसटी नोंदणी",
+    "category": "biz",
+    "keywords": "gst registration gstin goods and services tax gst number gst certificate new gst jeeshti nondani",
+    "summary": "Help registering a business for GST.",
+    "intro": [
+      "GST registration gets a business its GSTIN, the number used for Goods and Services Tax.",
+      "At Matoshree Enterprises we help you prepare and file the application. The documents needed depend on your case, so message us on WhatsApp and we will send you the document checklist."
+    ],
+    "documents": [],
+    "documentsNeedReview": true,
+    "sections": [
+      {
+        "heading": "How we help",
+        "items": [],
+        "paragraphs": [
+          "Send us a WhatsApp message naming this service. We reply with the document checklist for your case, check the photos of your papers for free, then help you fill in and file the application and follow it up."
+        ]
+      }
+    ],
+    "fee": null,
+    "processingTime": null,
+    "popular": false
+  },
+  {
+    "slug": "trademark-registration",
+    "name": "Trademark Registration",
+    "label": "Trademark Registration",
+    "short": "Trademark",
+    "nameMr": "ट्रेडमार्क नोंदणी",
+    "category": "biz",
+    "keywords": "trademark registration brand name logo registration tm trade mark brand protection ip",
+    "summary": "Help preparing and filing a trademark application.",
+    "intro": [
+      "Trademark registration protects a brand name or logo by registering it with the trademark registry.",
+      "At Matoshree Enterprises we help you prepare and file the application. The documents needed depend on your case, so message us on WhatsApp and we will send you the document checklist."
+    ],
+    "documents": [],
+    "documentsNeedReview": true,
+    "sections": [
+      {
+        "heading": "How we help",
+        "items": [],
+        "paragraphs": [
+          "Send us a WhatsApp message naming this service. We reply with the document checklist for your case, check the photos of your papers for free, then help you fill in and file the application and follow it up."
+        ]
+      }
+    ],
+    "fee": null,
+    "processingTime": null,
+    "popular": false
+  },
+  {
+    "slug": "patent-registration",
+    "name": "Patent Registration",
+    "label": "Patent Registration",
+    "short": "Patent",
+    "nameMr": "पेटंट नोंदणी",
+    "category": "biz",
+    "keywords": "patent registration patent filing invention patent application ip intellectual property",
+    "summary": "Help with the paperwork for a patent application.",
+    "intro": [
+      "A patent application seeks legal protection for an invention.",
+      "At Matoshree Enterprises we help you prepare and file the application. The documents needed depend on your case, so message us on WhatsApp and we will send you the document checklist."
+    ],
+    "documents": [],
+    "documentsNeedReview": true,
+    "sections": [
+      {
+        "heading": "How we help",
+        "items": [],
+        "paragraphs": [
+          "Send us a WhatsApp message naming this service. We reply with the document checklist for your case, check the photos of your papers for free, then help you fill in and file the application and follow it up."
+        ]
+      }
+    ],
+    "fee": null,
+    "processingTime": null,
+    "popular": false
+  },
+  {
+    "slug": "fssai-food-licence",
+    "name": "FSSAI Food Licence",
+    "label": "FSSAI Food Licence",
+    "short": "FSSAI",
+    "nameMr": "फूड लायसन्स (FSSAI)",
+    "category": "biz",
+    "keywords": "fssai food licence food license food safety registration food business restaurant hotel bakery manufacturing food licence anna parwana",
+    "summary": "Help applying for an FSSAI food licence or registration.",
+    "intro": [
+      "An FSSAI licence or registration is needed to run a food business in India, as set by the Food Safety and Standards Authority of India.",
+      "At Matoshree Enterprises we help you prepare and file the application. The documents needed depend on your case, so message us on WhatsApp and we will send you the document checklist."
+    ],
+    "documents": [],
+    "documentsNeedReview": true,
+    "sections": [
+      {
+        "heading": "How we help",
+        "items": [],
+        "paragraphs": [
+          "Send us a WhatsApp message naming this service. We reply with the document checklist for your case, check the photos of your papers for free, then help you fill in and file the application and follow it up."
+        ]
+      }
+    ],
+    "fee": null,
+    "processingTime": null,
+    "popular": false
+  },
+  {
+    "slug": "trade-licence",
+    "name": "Trade Licence",
+    "label": "Trade Licence",
+    "short": "Trade Licence",
+    "nameMr": "ट्रेड लायसन्स",
+    "category": "biz",
+    "keywords": "trade licence trade license municipal trade licence mcgm trade license vyapar parwana business licence",
+    "summary": "Help applying for a trade licence.",
+    "intro": [
+      "A trade licence is a municipal permission to carry on a particular trade or business at a premises.",
+      "At Matoshree Enterprises we help you prepare and file the application. The documents needed depend on your case, so message us on WhatsApp and we will send you the document checklist."
+    ],
+    "documents": [],
+    "documentsNeedReview": true,
+    "sections": [
+      {
+        "heading": "How we help",
+        "items": [],
+        "paragraphs": [
+          "Send us a WhatsApp message naming this service. We reply with the document checklist for your case, check the photos of your papers for free, then help you fill in and file the application and follow it up."
+        ]
+      }
+    ],
+    "fee": null,
+    "processingTime": null,
+    "popular": false
+  },
+  {
+    "slug": "bmc-health-licence",
+    "name": "BMC Health Licence",
+    "label": "BMC Health Licence",
+    "short": "BMC Health Lic.",
+    "nameMr": "BMC हेल्थ लायसन्स",
+    "category": "biz",
+    "keywords": "bmc health licence health license mcgm health licence arogya parwana health trade licence eating house",
+    "summary": "Help applying for a BMC health licence.",
+    "intro": [
+      "A BMC (MCGM) health licence is a municipal licence from the health department for certain businesses.",
+      "At Matoshree Enterprises we help you prepare and file the application. The documents needed depend on your case, so message us on WhatsApp and we will send you the document checklist."
+    ],
+    "documents": [],
+    "documentsNeedReview": true,
+    "sections": [
+      {
+        "heading": "How we help",
+        "items": [],
+        "paragraphs": [
+          "Send us a WhatsApp message naming this service. We reply with the document checklist for your case, check the photos of your papers for free, then help you fill in and file the application and follow it up."
+        ]
+      }
+    ],
+    "fee": null,
+    "processingTime": null,
+    "popular": false
+  },
+  {
+    "slug": "bmc-stall-board-licence",
+    "name": "BMC Stall Board Licence",
+    "label": "BMC Stall Board Licence",
+    "short": "Stall Board",
+    "nameMr": "BMC स्टॉल बोर्ड लायसन्स",
+    "category": "biz",
+    "keywords": "bmc stall board licence stall board license mcgm stall licence hawker stall board pheriwala stall",
+    "summary": "Help applying for a BMC stall board licence.",
+    "intro": [
+      "A BMC (MCGM) stall board licence relates to the board or stall permission for a stall.",
+      "At Matoshree Enterprises we help you prepare and file the application. The documents needed depend on your case, so message us on WhatsApp and we will send you the document checklist."
+    ],
+    "documents": [],
+    "documentsNeedReview": true,
+    "sections": [
+      {
+        "heading": "How we help",
+        "items": [],
+        "paragraphs": [
+          "Send us a WhatsApp message naming this service. We reply with the document checklist for your case, check the photos of your papers for free, then help you fill in and file the application and follow it up."
+        ]
+      }
+    ],
+    "fee": null,
+    "processingTime": null,
+    "popular": false
+  },
+  {
+    "slug": "mcgm-vendor-number",
+    "name": "MCGM Vendor Number",
+    "label": "MCGM Vendor Number",
+    "short": "Vendor Number",
+    "nameMr": "MCGM व्हेंडर क्रमांक",
+    "category": "biz",
+    "keywords": "mcgm vendor number bmc vendor number street vendor hawker registration pheriwala vikreta number",
+    "summary": "Help with MCGM vendor number paperwork.",
+    "intro": [
+      "An MCGM vendor number is the vendor registration number issued by the Municipal Corporation of Greater Mumbai.",
+      "At Matoshree Enterprises we help you prepare and file the application. The documents needed depend on your case, so message us on WhatsApp and we will send you the document checklist."
+    ],
+    "documents": [],
+    "documentsNeedReview": true,
+    "sections": [
+      {
+        "heading": "How we help",
+        "items": [],
+        "paragraphs": [
+          "Send us a WhatsApp message naming this service. We reply with the document checklist for your case, check the photos of your papers for free, then help you fill in and file the application and follow it up."
+        ]
+      }
+    ],
+    "fee": null,
+    "processingTime": null,
+    "popular": false
+  },
+  {
+    "slug": "home-loan-assistance",
+    "name": "Home Loan Assistance",
+    "label": "Home Loan Assistance",
+    "short": "Home Loan",
+    "nameMr": "होम लोन सहाय्य",
+    "category": "loan",
+    "keywords": "home loan housing loan griha karj gruh karj loan assistance property loan paperwork loan application help",
+    "summary": "Paperwork and application help for a home loan.",
+    "intro": [
+      "A home loan is a loan taken to buy, build or repair a house. We help with the loan paperwork and application only.",
+      "At Matoshree Enterprises we help with the paperwork and the application only. We do not offer loans, set interest rates or promise approval; the lender decides that. Message us on WhatsApp and we will send you the document checklist."
+    ],
+    "documents": [],
+    "documentsNeedReview": true,
+    "sections": [
+      {
+        "heading": "How we help",
+        "items": [],
+        "paragraphs": [
+          "Send us a WhatsApp message naming this service. We reply with the document checklist for your case, check the photos of your papers for free and help you fill in the application forms. Whether a loan is given, and on what terms, is decided by the lender."
+        ]
+      }
+    ],
+    "fee": null,
+    "processingTime": null,
+    "popular": false
+  },
+  {
+    "slug": "personal-loan-assistance",
+    "name": "Personal Loan Assistance",
+    "label": "Personal Loan Assistance",
+    "short": "Personal Loan",
+    "nameMr": "पर्सनल लोन सहाय्य",
+    "category": "loan",
+    "keywords": "personal loan vaiyaktik karj loan assistance loan application help loan paperwork",
+    "summary": "Paperwork and application help for a personal loan.",
+    "intro": [
+      "A personal loan is a loan taken for personal needs. We help with the loan paperwork and application only.",
+      "At Matoshree Enterprises we help with the paperwork and the application only. We do not offer loans, set interest rates or promise approval; the lender decides that. Message us on WhatsApp and we will send you the document checklist."
+    ],
+    "documents": [],
+    "documentsNeedReview": true,
+    "sections": [
+      {
+        "heading": "How we help",
+        "items": [],
+        "paragraphs": [
+          "Send us a WhatsApp message naming this service. We reply with the document checklist for your case, check the photos of your papers for free and help you fill in the application forms. Whether a loan is given, and on what terms, is decided by the lender."
+        ]
+      }
+    ],
+    "fee": null,
+    "processingTime": null,
+    "popular": false
+  },
+  {
+    "slug": "mortgage-loan-assistance",
+    "name": "Mortgage Loan (Loan Against Property) Assistance",
+    "label": "Mortgage Loan Assistance",
+    "short": "Mortgage Loan",
+    "nameMr": "मॉर्टगेज लोन (मालमत्तेवरील कर्ज) सहाय्य",
+    "category": "loan",
+    "keywords": "mortgage loan loan against property lap malmatte var karj property loan loan assistance loan paperwork",
+    "summary": "Paperwork and application help for a loan against property.",
+    "intro": [
+      "A mortgage loan, or loan against property, is a loan taken by placing a property as security. We help with the loan paperwork and application only.",
+      "At Matoshree Enterprises we help with the paperwork and the application only. We do not offer loans, set interest rates or promise approval; the lender decides that. Message us on WhatsApp and we will send you the document checklist."
+    ],
+    "documents": [],
+    "documentsNeedReview": true,
+    "sections": [
+      {
+        "heading": "How we help",
+        "items": [],
+        "paragraphs": [
+          "Send us a WhatsApp message naming this service. We reply with the document checklist for your case, check the photos of your papers for free and help you fill in the application forms. Whether a loan is given, and on what terms, is decided by the lender."
+        ]
+      }
+    ],
+    "fee": null,
+    "processingTime": null,
+    "popular": false
+  },
+  {
+    "slug": "business-loan-assistance",
+    "name": "Business Loan Assistance (Government & Private)",
+    "label": "Business Loan Assistance",
+    "short": "Business Loan",
+    "nameMr": "बिझनेस लोन सहाय्य (सरकारी / खासगी)",
+    "category": "loan",
+    "keywords": "business loan vyavsay karj government scheme loan private loan mudra loan assistance loan paperwork msme loan",
+    "summary": "Paperwork and application help for a government or private business loan.",
+    "intro": [
+      "A business loan is a loan taken for a business, through a government scheme or a private lender. We help with the loan paperwork and application only.",
+      "At Matoshree Enterprises we help with the paperwork and the application only. We do not offer loans, set interest rates or promise approval; the lender decides that. Message us on WhatsApp and we will send you the document checklist."
+    ],
+    "documents": [],
+    "documentsNeedReview": true,
+    "sections": [
+      {
+        "heading": "How we help",
+        "items": [],
+        "paragraphs": [
+          "Send us a WhatsApp message naming this service. We reply with the document checklist for your case, check the photos of your papers for free and help you fill in the application forms. Whether a loan is given, and on what terms, is decided by the lender."
+        ]
+      }
+    ],
+    "fee": null,
+    "processingTime": null,
+    "popular": false
+  },
+  {
+    "slug": "succession-documentation",
+    "name": "Succession Documentation",
+    "label": "Succession Documentation",
+    "short": "Succession",
+    "nameMr": "वारसा दस्तऐवजीकरण",
+    "category": "legal",
+    "keywords": "succession documentation succession certificate legal heir vaarsa warasa dakhla inheritance transmission",
+    "summary": "Help preparing succession (inheritance) documents.",
+    "intro": [
+      "Succession documentation is the paperwork that records who inherits the property or assets of a person who has died.",
+      "At Matoshree Enterprises we help you prepare and file the application. The documents needed depend on your case, so message us on WhatsApp and we will send you the document checklist."
+    ],
+    "documents": [],
+    "documentsNeedReview": true,
+    "sections": [
+      {
+        "heading": "How we help",
+        "items": [],
+        "paragraphs": [
+          "Send us a WhatsApp message naming this service. We reply with the document checklist for your case, check the photos of your papers for free, then help you fill in and file the application and follow it up."
+        ]
+      }
+    ],
+    "fee": null,
+    "processingTime": null,
+    "popular": false
+  },
+  {
+    "slug": "affidavit-indemnity-bond",
+    "name": "Affidavit & Indemnity Bond",
+    "label": "Affidavit & Indemnity Bond",
+    "short": "Affidavit",
+    "nameMr": "प्रतिज्ञापत्र व नुकसानभरपाई बंधपत्र",
+    "category": "legal",
+    "keywords": "affidavit indemnity bond pratidnya patra shapath patra indemnity notary affidavit sworn statement",
+    "summary": "Help drafting an affidavit or indemnity bond.",
+    "intro": [
+      "An affidavit is a written statement made on oath; an indemnity bond is a written promise to make good a loss.",
+      "At Matoshree Enterprises we help you prepare and file the application. The documents needed depend on your case, so message us on WhatsApp and we will send you the document checklist."
+    ],
+    "documents": [],
+    "documentsNeedReview": true,
+    "sections": [
+      {
+        "heading": "How we help",
+        "items": [],
+        "paragraphs": [
+          "Send us a WhatsApp message naming this service. We reply with the document checklist for your case, check the photos of your papers for free, then help you fill in and file the application and follow it up."
+        ]
+      }
+    ],
+    "fee": null,
+    "processingTime": null,
+    "popular": false
+  },
+  {
+    "slug": "undertaking-declaration",
+    "name": "Undertaking & Declaration",
+    "label": "Undertaking & Declaration",
+    "short": "Undertaking",
+    "nameMr": "हमीपत्र व घोषणापत्र",
+    "category": "legal",
+    "keywords": "undertaking declaration hamipatra ghoshna patra self declaration undertaking letter declaration form",
+    "summary": "Help drafting an undertaking or declaration.",
+    "intro": [
+      "An undertaking is a written promise to do or not do something; a declaration is a written statement of facts.",
+      "At Matoshree Enterprises we help you prepare and file the application. The documents needed depend on your case, so message us on WhatsApp and we will send you the document checklist."
+    ],
+    "documents": [],
+    "documentsNeedReview": true,
+    "sections": [
+      {
+        "heading": "How we help",
+        "items": [],
+        "paragraphs": [
+          "Send us a WhatsApp message naming this service. We reply with the document checklist for your case, check the photos of your papers for free, then help you fill in and file the application and follow it up."
+        ]
+      }
+    ],
+    "fee": null,
+    "processingTime": null,
+    "popular": false
+  },
+  {
+    "slug": "agreement-drafting",
+    "name": "Agreement Drafting (including Agreement for Sale)",
+    "label": "Agreement Drafting",
+    "short": "Agreement",
+    "nameMr": "करारनामा लेखन (विक्री करारासह)",
+    "category": "legal",
+    "keywords": "agreement drafting agreement for sale sale agreement karar nama agreement writing draft agreement flat agreement",
+    "summary": "Help drafting agreements, including an agreement for sale.",
+    "intro": [
+      "Agreement drafting is the preparation of a written agreement between parties, including an agreement for sale of a property.",
+      "At Matoshree Enterprises we help you prepare and file the application. The documents needed depend on your case, so message us on WhatsApp and we will send you the document checklist."
+    ],
+    "documents": [],
+    "documentsNeedReview": true,
+    "sections": [
+      {
+        "heading": "How we help",
+        "items": [],
+        "paragraphs": [
+          "Send us a WhatsApp message naming this service. We reply with the document checklist for your case, check the photos of your papers for free, then help you fill in and file the application and follow it up."
+        ]
+      }
+    ],
+    "fee": null,
+    "processingTime": null,
+    "popular": false
+  },
+  {
+    "slug": "sale-deed-gift-deed",
+    "name": "Sale Deed & Gift Deed",
+    "label": "Sale Deed & Gift Deed",
+    "short": "Sale/Gift Deed",
+    "nameMr": "खरेदीखत व बक्षीसपत्र",
+    "category": "legal",
+    "keywords": "sale deed gift deed kharedi khat bakshis patra property transfer deed conveyance registration",
+    "summary": "Help preparing a sale deed or gift deed.",
+    "intro": [
+      "A sale deed transfers a property by sale; a gift deed transfers it as a gift.",
+      "At Matoshree Enterprises we help you prepare and file the application. The documents needed depend on your case, so message us on WhatsApp and we will send you the document checklist."
+    ],
+    "documents": [],
+    "documentsNeedReview": true,
+    "sections": [
+      {
+        "heading": "How we help",
+        "items": [],
+        "paragraphs": [
+          "Send us a WhatsApp message naming this service. We reply with the document checklist for your case, check the photos of your papers for free, then help you fill in and file the application and follow it up."
+        ]
+      }
+    ],
+    "fee": null,
+    "processingTime": null,
+    "popular": false
+  },
+  {
+    "slug": "mortgage-deed",
+    "name": "Mortgage Deed",
+    "label": "Mortgage Deed",
+    "short": "Mortgage Deed",
+    "nameMr": "गहाणखत",
+    "category": "legal",
+    "keywords": "mortgage deed gahan khat gahankhat property mortgage deed registration",
+    "summary": "Help preparing a mortgage deed.",
+    "intro": [
+      "A mortgage deed is the document that records a property being given as security for a loan.",
+      "At Matoshree Enterprises we help you prepare and file the application. The documents needed depend on your case, so message us on WhatsApp and we will send you the document checklist."
+    ],
+    "documents": [],
+    "documentsNeedReview": true,
+    "sections": [
+      {
+        "heading": "How we help",
+        "items": [],
+        "paragraphs": [
+          "Send us a WhatsApp message naming this service. We reply with the document checklist for your case, check the photos of your papers for free, then help you fill in and file the application and follow it up."
+        ]
+      }
+    ],
+    "fee": null,
+    "processingTime": null,
+    "popular": false
+  },
+  {
+    "slug": "partnership-deed",
+    "name": "Partnership Deed",
+    "label": "Partnership Deed",
+    "short": "Partnership",
+    "nameMr": "भागीदारी करारनामा (पार्टनरशिप डीड)",
+    "category": "legal",
+    "keywords": "partnership deed partnership agreement firm registration bhagidari karar partners business partnership",
+    "summary": "Help drafting a partnership deed.",
+    "intro": [
+      "A partnership deed is the written agreement between the partners of a firm.",
+      "At Matoshree Enterprises we help you prepare and file the application. The documents needed depend on your case, so message us on WhatsApp and we will send you the document checklist."
+    ],
+    "documents": [],
+    "documentsNeedReview": true,
+    "sections": [
+      {
+        "heading": "How we help",
+        "items": [],
+        "paragraphs": [
+          "Send us a WhatsApp message naming this service. We reply with the document checklist for your case, check the photos of your papers for free, then help you fill in and file the application and follow it up."
+        ]
+      }
+    ],
+    "fee": null,
+    "processingTime": null,
+    "popular": false
+  },
+  {
+    "slug": "stamp-duty-calculation",
+    "name": "Stamp Duty Calculation",
+    "label": "Stamp Duty Calculation",
+    "short": "Stamp Duty",
+    "nameMr": "मुद्रांक शुल्क गणना",
+    "category": "legal",
+    "keywords": "stamp duty calculation stamp duty calculator mudrank shulk ganana registration fee property stamp duty",
+    "summary": "Help working out the stamp duty on a document.",
+    "intro": [
+      "Stamp duty calculation works out the stamp duty payable on a document or property transaction.",
+      "At Matoshree Enterprises we help you prepare and file the application. The documents needed depend on your case, so message us on WhatsApp and we will send you the document checklist."
+    ],
+    "documents": [],
+    "documentsNeedReview": true,
+    "sections": [
+      {
+        "heading": "How we help",
+        "items": [],
+        "paragraphs": [
+          "Send us a WhatsApp message naming this service. We reply with the document checklist for your case, check the photos of your papers for free, then help you fill in and file the application and follow it up."
+        ]
+      }
+    ],
+    "fee": null,
+    "processingTime": null,
+    "popular": false
+  },
+  {
+    "slug": "property-document-verification",
+    "name": "Property Document Verification",
+    "label": "Property Doc Verification",
+    "short": "Property Check",
+    "nameMr": "मालमत्ता कागदपत्र पडताळणी",
+    "category": "legal",
+    "keywords": "property document verification title check property papers verification malmatta kagadpatra padtalni legal check",
+    "summary": "Help checking property papers before you buy, borrow or transfer.",
+    "intro": [
+      "Property document verification is checking the papers of a property before a purchase, loan or transfer.",
+      "At Matoshree Enterprises we help you prepare and file the application. The documents needed depend on your case, so message us on WhatsApp and we will send you the document checklist."
+    ],
+    "documents": [],
+    "documentsNeedReview": true,
+    "sections": [
+      {
+        "heading": "How we help",
+        "items": [],
+        "paragraphs": [
+          "Send us a WhatsApp message naming this service. We reply with the document checklist for your case, check the photos of your papers for free, then help you fill in and file the application and follow it up."
+        ]
+      }
+    ],
+    "fee": null,
+    "processingTime": null,
+    "popular": false
+  },
+  {
+    "slug": "registration-of-deeds",
+    "name": "Registration of Deeds (Sub-Registrar Office Documentation)",
+    "label": "Registration of Deeds",
+    "short": "Deed Register",
+    "nameMr": "दस्त नोंदणी (उपनिबंधक कार्यालय कागदपत्रे)",
+    "category": "legal",
+    "keywords": "registration of deeds sub registrar office documentation dast nondani upnibandhak karyalay deed registration igr",
+    "summary": "Help with the paperwork to register a deed at the Sub-Registrar office.",
+    "intro": [
+      "Registration of deeds is the documentation and registration of a deed at the Sub-Registrar office.",
+      "At Matoshree Enterprises we help you prepare and file the application. The documents needed depend on your case, so message us on WhatsApp and we will send you the document checklist."
+    ],
+    "documents": [],
+    "documentsNeedReview": true,
+    "sections": [
+      {
+        "heading": "How we help",
+        "items": [],
+        "paragraphs": [
+          "Send us a WhatsApp message naming this service. We reply with the document checklist for your case, check the photos of your papers for free, then help you fill in and file the application and follow it up."
+        ]
+      }
+    ],
+    "fee": null,
+    "processingTime": null,
+    "popular": false
   }
 ]

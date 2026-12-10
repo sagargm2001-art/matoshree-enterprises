@@ -16,6 +16,9 @@
 .deck [data-c=legal]{--dc:91 59 209;--ct:#5b3bd1}
 .deck [data-c=id]{--dc:26 107 201;--ct:#155aa8}
 .deck [data-c=other]{--dc:209 42 99;--ct:#b5204f}
+.deck [data-c=citizen]{--dc:183 121 31;--ct:#8a5a00}
+.deck [data-c=loan]{--dc:107 125 18;--ct:#566610}
+.dc-nodocs{font-size:.85rem;line-height:1.4;margin:8px 0;color:var(--ink)}
 .deck{--serif:var(--cond)}
 
 /* no-JS layout: a row you can scroll sideways */
