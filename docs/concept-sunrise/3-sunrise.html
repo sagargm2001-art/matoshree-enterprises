@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Concept 3 · Sunrise Token | Matoshree Enterprises home page</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fff4e4">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="sunrise.css">
+<script src="data.js" defer></script>
+<script src="arc.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#svc-panel">Skip to the service card</a>
+
+<header class="top">
+  <a class="brand" href="#" aria-label="Matoshree Enterprises, home">
+    <span class="mono" aria-hidden="true">M</span>
+    <span class="brand-t"><b>Matoshree</b><small>Enterprises</small></span>
+  </a>
+  <nav class="nav" aria-label="Main">
+    <a href="#services">Services</a><a href="#how">How it works</a><a href="#about">About</a><a href="#contact">Contact</a>
+  </nav>
+  <a class="call" href="#" data-tel><i data-icon="phone"></i><span>Call us</span></a>
+</header>
+
+<main class="hero" data-arc-root data-anim="ticket" data-interval="3400">
+  <div class="copy">
+    <p class="eyebrow">Documents &amp; e-Seva centre</p>
+    <h1>Paperwork, <span class="mark">sorted.</span></h1>
+    <p class="lede"><b data-n-services>29</b> government and legal services at one counter. We check every document before it is filed.</p>
+    <div class="ctas">
+      <a class="btn btn-ink" href="#" data-wa target="_blank" rel="noopener"><i data-icon="whatsapp"></i>WhatsApp us</a>
+      <a class="btn btn-paper" href="#" data-tel><i data-icon="phone"></i>Call</a>
+    </div>
+  </div>
+
+  <div class="arc" data-arc>
+    <div class="ring r-glow" aria-hidden="true"></div>
+    <div class="ring r-rays spin" aria-hidden="true"></div>
+    <div class="ring r-halo" aria-hidden="true"></div>
+    <div class="ring r-sun" aria-hidden="true"></div>
+    <div class="ring r-core" aria-hidden="true"></div>
+    <div class="ring r-rim spin" aria-hidden="true"></div>
+    <span class="apex" aria-hidden="true"><i></i></span>
+  </div>
+
+  <section class="stage" aria-label="Selected service">
+    <div class="card-slot" data-card-slot id="svc-panel" role="tabpanel" tabindex="-1"></div>
+    <div class="bar">
+      <button class="nb" type="button" data-step="-1" aria-label="Previous service"><i class="v" data-icon="up"></i><i class="h" data-icon="left"></i></button>
+      <button class="nb" type="button" data-step="1" aria-label="Next service"><i class="v" data-icon="down"></i><i class="h" data-icon="right"></i></button>
+      <button class="nb play" type="button" data-play aria-label="Pause the wheel"></button>
+      <p class="hint" aria-hidden="true"><span class="h-mouse">Spin the sun: scroll, drag or tap a ray</span><span class="h-touch">Swipe the sun or the token</span></p>
+    </div>
+    <ul class="stickers">
+      <li><b data-n-services>29</b><span>services</span></li>
+      <li><b>3</b><span>languages spoken here</span></li>
+      <li><b><i data-icon="check"></i></b><span>checked before filing</span></li>
+    </ul>
+  </section>
+
+  <p class="sr" aria-live="polite" data-live></p>
+</main>
+
+<nav class="review" aria-label="Design concepts"><a href="index.html">All</a><a href="1-aurora.html">1</a><a href="2-heritage.html">2</a><a href="3-sunrise.html" aria-current="page">3</a><a href="4-folio.html">4</a></nav>
+
+<template data-card>
+  <div class="tk-wrap">
+    <article class="tk">
+      <div class="tk-stub">
+        <span class="tk-lbl">Token</span>
+        <b class="tk-no" data-f="no"></b>
+        <span class="tk-of">of <span data-f="total"></span></span>
+        <span class="tk-ico" data-f="icon"></span>
+        <span class="tk-bar" aria-hidden="true"></span>
+      </div>
+      <div class="tk-body">
+        <p class="tk-cat" data-f="cat"></p>
+        <h2 class="tk-name" data-f="name"></h2>
+        <p class="tk-mr" lang="mr" data-f="mr"></p>
+        <p class="tk-sum" data-f="summary"></p>
+        <p class="tk-docs"><b data-f="docCount"></b> <span data-f="docsInline"></span></p>
+        <div class="tk-acts">
+          <a class="btn btn-ink" href="#" data-f="wa" target="_blank" rel="noopener"><i data-icon="whatsapp"></i>Get it done<span class="sr" data-f="sr"></span></a>
+          <a class="tk-link" href="#" data-f="link">Checklist<span class="sr" data-f="sr"></span> <i data-icon="arrow"></i></a>
+        </div>
+      </div>
+    </article>
+  </div>
+</template>
+</body>
+</html>
