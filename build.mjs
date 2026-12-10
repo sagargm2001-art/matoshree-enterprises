@@ -452,26 +452,70 @@ ${site.stats.asOf ? `<p class="stats-note">From our centre's records, ${esc(site
 </div></section>`;
 };
 
+/* ---------------- Sunrise Token hero (home) ----------------
+   The services are real links in .arc-list (the no-JS fallback and the crawlable list). src/sunrise.js lays them on a wheel,
+   reads each link's data-* for the token card, and spins it. Page-specific hashed CSS + JS, like the deck. */
+const sunHead = () => `<link rel="stylesheet" href="${asset("sunrise", "css", minCss(readFileSync(join(SRC, "sunrise.css"), "utf8")))}">\n<script src="${asset("sunrise", "js", readFileSync(join(SRC, "sunrise.js"), "utf8"))}" defer></script>`;
+const sunrise = () => {
+  const n = services.length;
+  const link = (s, i) => {
+    const cat = site.categories[s.category];
+    const first = s.documents.slice(0, 3).join(" · ");
+    const waSvc = wa(`Hello ${site.name}, I need help with ${s.name}. Please tell me the documents and fee.`);
+    return `<li class="arc-item"><a class="arc-link" href="${svcUrl(s)}" draggable="false" data-slug="${s.slug}" data-cat="${s.category}" data-catname="${esc(cat.name)}" data-icon="${CAT_ICON[s.category]}" data-mr="${esc(s.nameMr)}" data-sum="${esc(s.summary)}" data-docs="${s.documents.length}" data-first="${esc(first)}" data-wa="${esc(waSvc)}"><span class="arc-no">${String(i + 1).padStart(2, "0")}</span><span class="arc-name">${esc(s.name)}</span></a></li>`;
+  };
+  const tpl = `<template data-card><div class="tk-wrap"><article class="tk">
+<div class="tk-stub"><span class="tk-lbl">Token</span><b class="tk-no" data-f="no"></b><span class="tk-of">of <span data-f="total"></span></span><span class="tk-ico" data-f="icon"></span><span class="tk-bar" aria-hidden="true"></span></div>
+<div class="tk-body"><p class="tk-cat" data-f="cat"></p><h2 class="tk-name" data-f="name"></h2><p class="tk-mr" lang="mr" data-f="mr"></p><p class="tk-sum" data-f="summary"></p>
+<p class="tk-docs"><b data-f="docCount"></b> <span data-f="docsInline"></span></p>
+<div class="tk-acts"><a class="btn btn-primary" href="${waGeneral}" data-f="wa" ${ext}>${ic("whatsapp")}Get it done<span class="sr" data-f="sr"></span></a><a class="tk-link" href="/services" data-f="link"><span class="u">Checklist<span class="sr" data-f="sr"></span></span>${ic("arrow")}</a></div>
+</div></article></div></template>`;
+  return `<section class="sun" data-arc-root data-interval="3400" aria-labelledby="sun-h">
+<div class="sun-copy">
+<p class="sun-eyebrow">${esc(site.descriptor)}, Mumbai</p>
+<h1 id="sun-h">Paperwork, <span class="sun-mark">sorted.</span></h1>
+<p class="sun-lede"><b>${n}</b> government and legal services at one counter in ${esc(AREA)}. We check every document before filing and follow up until it is issued.</p>
+<div class="sun-ctas"><a class="btn btn-primary" href="${waGeneral}" ${ext}>${ic("whatsapp")}WhatsApp us</a><a class="btn btn-ghost" href="${tel}">${ic("phone")}Call ${esc(site.phoneDisplay)}</a></div>
+</div>
+<div class="arc" data-arc>
+<div class="ring r-glow" aria-hidden="true"></div><div class="ring r-rays spin" aria-hidden="true"></div><div class="ring r-halo" aria-hidden="true"></div><div class="ring r-sun" aria-hidden="true"></div><div class="ring r-core" aria-hidden="true"></div><div class="ring r-rim spin" aria-hidden="true"></div>
+<ol class="arc-list" aria-label="Our ${n} services">${services.map(link).join("")}</ol>
+<span class="apex" aria-hidden="true"><i></i></span>
+</div>
+<div class="sun-stage">
+<div class="card-slot" data-card-slot id="svc-panel" tabindex="-1" role="group" aria-label="Selected service"></div>
+<div class="sun-bar" data-js hidden>
+<button class="nb nb-prev" type="button" data-step="-1" aria-label="Previous service">${ic("arrow")}</button>
+<button class="nb nb-next" type="button" data-step="1" aria-label="Next service">${ic("arrow")}</button>
+<button class="nb play" type="button" data-play aria-label="Pause the wheel" aria-pressed="true"></button>
+<p class="hint" aria-hidden="true"><span class="h-mouse">Spin the sun: scroll, drag or tap a ray</span><span class="h-touch">Swipe the sun or the token</span></p>
+</div>
+<ul class="stickers"><li><b>${n}</b><span>services</span></li><li><b>3</b><span>languages spoken here</span></li><li><b>${ic("check")}</b><span>checked before filing</span></li></ul>
+</div>
+<p class="sr" aria-live="polite" data-live></p>
+${tpl}
+</section>`;
+};
+
 // Home
 const QUICK = [["Caste", "caste"], ["Income", "income"], ["Domicile", "domicile"], ["PAN card", "pan"], ["Rent agreement", "leave license"], ["Name change", "gazette"]];
 emit("/", "index.html", {
   title: `Aaple Sarkar Seva Kendra in ${AREA} | ${site.name}`,
   description: `Caste, income, domicile, PAN, passport, Gumasta and 20+ government services in ${AREA}, Mumbai. Documents checked, filed and followed up. Call ${site.phoneDisplay}.`,
   schema: [business, faqSchema],
-  head: (homeBanners.length ? preloadBanner(homeBanners[0]) : "") + deckHead(),
+  head: (homeBanners.length ? preloadBanner(homeBanners[0]) : "") + sunHead() + deckHead(),
   body: `
+${sunrise()}
 ${carousel(homeBanners)}
 <section class="hero"><div class="wrap hero-grid">
 <div>
-<p class="eyebrow">${ic("pin")}${esc(site.descriptor)}, Mumbai</p>
-<h1>Government certificates and documents, <span class="hl">handled properly.</span></h1>
-<p class="lede">Caste, income, domicile, PAN, passport, Gumasta, rent agreements and ${services.length - 7} more services. We check your documents before filing, submit the application, and follow it up until it is issued.</p>
-<div class="btn-row"><a class="btn btn-wa" href="${waGeneral}" ${ext}>${ic("chat")}WhatsApp us</a><a class="btn btn-ghost" href="${tel}">${ic("phone")}Call ${esc(site.phoneDisplay)}</a></div>
+<h2 class="fh">Not sure which service you need?</h2>
+<p class="lede">Search the list, or ask us on WhatsApp. We check your documents before filing, submit the application, and follow it up until it is issued.</p>
 <ul class="trust"><li>${ic("check")}${site.since ? `Serving ${esc(AREA)} since ${site.since}` : `Walk-in centre in ${esc(AREA)}`}</li><li>${ic("check")}Documents checked before filing</li><li>${ic("check")}Help in Marathi, Hindi and English</li></ul>
 <div class="mt-s">${statusPill()}</div>
 </div>
 <div class="finder">
-<h2>What do you need?</h2>
+<p class="finder-h">What do you need?</p>
 <div class="search"><label class="sr" for="finder-q">Search all services</label>${ic("search")}<input id="finder-q" type="search" placeholder="Type a service, e.g. caste" autocomplete="off" enterkeyhint="go" aria-controls="finder-results"></div>
 <div class="quick" aria-label="Popular searches">${QUICK.map(([t, q]) => `<a href="/services?q=${encodeURIComponent(q)}" data-fill="${esc(q)}">${t}</a>`).join("")}</div>
 <ul class="results" id="finder-results" aria-label="Matching services">${services.map((s) => `<li data-k="${esc(kw(s))}" data-pop="${s.popular ? 1 : 0}"${s.popular ? "" : " hidden"}><a href="${svcUrl(s)}"><span>${esc(s.name)}</span><small>${s.documents.length} documents</small></a></li>`).join("")}</ul>
