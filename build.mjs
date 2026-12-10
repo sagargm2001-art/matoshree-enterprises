@@ -400,7 +400,7 @@ const emit = (path, file, opts) => {
 const row = (s) => `<li data-svc data-k="${esc(kw(s))}"><a class="svc-row" href="${svcUrl(s)}" data-c="${s.category}">
 <span class="svc-ico">${ic(CAT_ICON[s.category])}</span>
 <span class="svc-txt"><b class="title-3">${esc(sName(s))}</b><small class="caption-5" lang="${other()}">${esc(sAlt(s))}</small></span>
-<span class="svc-docs caption-4">${s.documents.length} ${T("docs", "कागदपत्रे")}</span>${ic("arrow")}</a></li>`;
+<span class="svc-docs caption-4">${ic("files")}${s.documents.length} ${T("documents needed", "कागदपत्रे लागतात")}</span>${ic("arrow")}</a></li>`;
 
 // "Service desk": category tabs + the list for the chosen tab, with an optional search. Without JS every list shows, stacked.
 const desk = ({ search = false, level = 3 } = {}) => {
@@ -547,15 +547,19 @@ const proofLine = (kind) => {
 };
 
 // Hero (skill A2 + B5): headline, subheadline, ONE action, one proof signal, picture. Heading and text capped at 680 px.
-const heroHtml = ({ crumbs = "", eyebrow, h1, sub, waHref, proof, extra = "", artHtml, after = "" }) => `
-<section class="hero"><div class="wrap hero-grid">
+const searchBox = (id, cls = "") => `<form class="hsearch${cls}" role="search" action="${P("/services")}" method="get"><label class="hsearch-l body-5" for="${id}">${T("What do you need?", "तुम्हाला काय हवे आहे?")}</label><div class="hsearch-row"><span class="hsearch-f">${ic("search")}<input id="${id}" name="q" type="search" placeholder="${T("e.g. caste, income, rent", "उदा. जात, उत्पन्न, भाडेकरार")}" autocomplete="off" enterkeyhint="search"></span><button class="btn btn-lg" type="submit">${T("Search", "शोधा")}</button></div></form>`;
+const popularChips = (n = 6) => `<ul class="chips" aria-label="${T("Popular services", "लोकप्रिय सेवा")}">${services.filter((s) => s.popular).slice(0, n).map((s) => `<li><a class="chip caption-1" data-c="${s.category}" href="${svcUrl(s)}"><span class="chip-i">${ic(CAT_ICON[s.category])}</span>${esc(sName(s))}</a></li>`).join("")}</ul>`;
+const trustRow = (status) => `<ul class="trust body-5"><li>${ic("check-circle-fill")}${T("Free document check", "मोफत कागदपत्र तपासणी")}</li><li>${ic("hand-coins")}${T("Pay only when filing starts", "अर्ज सुरू झाल्यावरच पैसे")}</li><li>${ic("translate")}${T("Marathi, Hindi, English", "मराठी, हिंदी, English")}</li>${status ? `<li class="trust-s">${status}</li>` : ""}</ul>`;
+const heroHtml = ({ crumbs = "", eyebrow, h1, sub, waHref, proof, extra = "", artHtml, after = "", portal = false }) => `
+<section class="hero${portal ? " hero-portal" : ""}"><div class="wrap hero-grid">
 <div class="hero-copy">
 ${crumbs}
 <p class="eyebrow caption-1">${eyebrow}</p>
 <h1 class="hero-h heading-3 md:heading-2 lg:heading-1">${h1}</h1>
 <p class="hero-sub body-7">${sub}</p>
+${portal ? searchBox("hq") + popularChips() : ""}
 <div class="hero-cta"><a class="btn btn-wa btn-lg" href="${waHref}" ${ext} data-hero-cta>${ic("chat")}${CHECK}</a><p class="note caption-2">${ic("check")}${T("Free. You pay only when we start your application.", "मोफत. अर्जाचे काम सुरू झाल्यावरच पैसे द्या.")}</p></div>
-<div class="hero-proof"><p class="proof body-5">${ic("award")}<span>${proof}</span></p>${extra}</div>
+${portal ? trustRow(extra) : `<div class="hero-proof"><p class="proof body-5">${ic("award")}<span>${proof}</span></p>${extra}</div>`}
 </div>
 ${artHtml}
 </div>${after}</section>`;
@@ -704,6 +708,7 @@ ${heroHtml({
   h1: T("Your certificates,<br>done right<br>the first time.", "सरकारी दाखले,<br>पहिल्याच प्रयत्नात<br>अगदी अचूक."),
   sub: T(`Caste, income, domicile, PAN, Gumasta and ${services.length - 5} more services. Send photos of your documents on WhatsApp. We check them free, then file and follow up until it is issued.`, `जात, उत्पन्न, अधिवास, पॅन, गुमास्ता आणि आणखी ${services.length - 5} सेवा. तुमच्या कागदपत्रांचे फोटो WhatsApp वर पाठवा. आम्ही ते मोफत तपासतो, मग अर्ज दाखल करून प्रमाणपत्र मिळेपर्यंत पाठपुरावा करतो.`),
   waHref: waCheck,
+  portal: true,
   proof: proofLine("cert"),
   extra: statusPill(),
   artHtml: certFan([homeSvc, ...["domicile-certificate-document", "caste-certificate-document"].map((k) => services.find((x) => x.slug === k)).filter(Boolean)], "turns"),
@@ -997,7 +1002,7 @@ ${isMr() ? `<p class="caption-2">हा इंग्रजी अटींचा
 if (!isMr()) write("404.html", page({
   path: "/404", title: `Page not found | ${site.name}`,
   description: `This page does not exist. Search all government services at ${site.name}, ${AREA}, or call or WhatsApp us on ${site.phoneDisplay} for help.`,
-  body: `<section class="phead"><div class="wrap"><p class="eyebrow caption-1">Error 404</p><h1 class="heading-3 md:heading-2 hero-h">We couldn't find that page</h1><p class="lede body-7">It may have moved. Try the service list, or ask us directly.</p><p class="lede body-7" lang="mr">हे पान सापडले नाही. ते हलवले गेले असेल. सेवांची यादी पाहा किंवा आम्हाला थेट विचारा.</p><div class="btn-row"><a class="btn" href="/services">See all services</a><a class="btn btn-ghost" href="/">${ic("home")}Home page</a><a class="btn btn-ghost" href="/mr/services" lang="mr">सर्व सेवा पाहा</a><a class="btn btn-wa" href="${waGeneral}" ${ext}>${ic("chat")}WhatsApp us</a></div></div></section><div class="spacer"></div>`,
+  body: `<section class="nf"><div class="wrap nf-grid"><div class="nf-copy"><p class="eyebrow caption-1">Error 404</p><h1 class="heading-3 md:heading-2 hero-h">We couldn't find that page</h1><p class="lede body-7">It may have moved. Search for the service you need, or ask us directly.</p><p class="lede body-7" lang="mr">हे पान सापडले नाही. ते हलवले गेले असेल. तुम्हाला हवी ती सेवा शोधा किंवा आम्हाला थेट विचारा.</p>${searchBox("nq")}<div class="btn-row"><a class="btn" href="/services">See all services</a><a class="btn btn-ghost" href="/">${ic("house")}Home page</a><a class="btn btn-ghost" href="/mr/services" lang="mr">सर्व सेवा पाहा</a><a class="btn btn-wa" href="${waGeneral}" ${ext}>${ic("chat")}WhatsApp us</a></div></div><div class="nf-art" aria-hidden="true"><span class="nf-n">4</span><span class="nf-o">${ic("search")}</span><span class="nf-n">4</span></div></div></section><section class="sec sec-alt"><div class="wrap"><div class="sec-head"><p class="eyebrow caption-1">Popular services</p><h2 class="heading-5 md:heading-4">Looking for one of these?</h2></div>${popularChips(8)}</div></section>`,
 }).replace(`<link rel="canonical" href="${abs("/404")}">`, '<meta name="robots" content="noindex">'));
 }
 for (const l of Object.keys(LANGS)) buildLang(l);
