@@ -485,12 +485,12 @@ ${statsBand()}
 ${deck()}
 </div></section>
 
-<section class="sec sec-alt" id="how" aria-labelledby="how-h"><div class="wrap">
+<section class="sec sec-navy" id="how" aria-labelledby="how-h"><div class="wrap">
 <div class="sec-head"><div><p class="kicker">How it works</p><h2 id="how-h">Four steps, one visit for most services</h2></div></div>
 ${stepsHtml}
 </div></section>
 
-<section class="sec" aria-labelledby="why-h"><div class="wrap">
+<section class="sec sec-tint" aria-labelledby="why-h"><div class="wrap">
 <div class="sec-head"><div><p class="kicker">Why people come to us</p><h2 id="why-h">Less running around, fewer rejections</h2></div></div>
 <div class="feats">
 <div class="feat reveal"><span class="card-ico">${ic("list")}</span><div><h3>Documents checked first</h3><p>We go through every paper before filing, so your application is not sent back for a missing document.</p></div></div>
