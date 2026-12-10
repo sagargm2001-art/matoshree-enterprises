@@ -143,7 +143,9 @@
   var fbar = el("div", "filterbar"), fmsg = el("span"), clearBtn = el("button", "clear", null, { type: "button" });
   fbar.appendChild(fmsg); fbar.appendChild(clearBtn);
   var list = el("div", "list"), live = el("p", "sr", null, { role: "status", "aria-live": "polite" });
-  [bh, tabs, aud, loanNote, fbar, list, el("div", "board__end"), live].forEach(function (n) { mount.appendChild(n); });
+  var askRow = el("div", "askrow");
+  [tabs, aud, loanNote, fbar, list, askRow, el("div", "board__end"), live].forEach(function (n) { mount.appendChild(n); });
+  var boardEl = $("board"); boardEl.insertBefore(bh, boardEl.firstChild);
   var winEl = $("window"), wdetail = $("wdetail");
 
   /* ---------- URL ---------- */
@@ -178,7 +180,11 @@
     var n2 = el("span", "n-mr", s.nameMr, { lang: "mr" });
     tx.appendChild(n1); tx.appendChild(n2);
     if (withCat) tx.appendChild(el("span", "n-cat", cats[s.category] ? (state.lang === "mr" ? cats[s.category].nameMr : cats[s.category].name) : ""));
-    b.appendChild(tx); b.appendChild(el("span", "row__r", papersLabel(s)));
+    b.appendChild(tx);
+    var rr = el("span", "row__r");
+    if (s.docCount) { var pl = state.lang === "mr" ? " कागदपत्रे" : " papers"; rr.appendChild(el("span", "rn", state.lang === "mr" ? dn(s.docCount) : String(s.docCount))); rr.appendChild(el("span", "rw", pl)); }
+    else rr.appendChild(el("span", "rl", t().wlist));
+    b.appendChild(rr);
     li.appendChild(b);
     if (open && !wide.matches) li.appendChild(buildDetail(s));
     return li;
@@ -205,10 +211,10 @@
     catKeys.forEach(function (k) { tab(state.lang === "mr" ? cats[k].nameMr : cats[k].name, per[k] || 0, k); });
     aud.textContent = ""; aud.setAttribute("aria-label", L.forL);
     aud.appendChild(el("span", "aud__l", L.forL));
-    auds.forEach(function (a) { aud.appendChild(el("button", "tab", state.lang === "mr" ? a.mr : a.en, { type: "button", "aria-pressed": state.aud === a.key ? "true" : "false", "data-aud": a.key })); });
+    auds.forEach(function (a) { var ab = el("button", "tab", state.lang === "mr" ? a.mr : a.en, { type: "button", "aria-pressed": state.aud === a.key ? "true" : "false", "data-aud": a.key }); ab.appendChild(el("small", null, state.lang === "mr" ? dn(a.services.length) : String(a.services.length))); aud.appendChild(ab); });
     clearBtn.textContent = L.clear + " " + (state.lang === "mr" ? dn(svcs.length) : svcs.length);
     var filtered = !!(state.q || state.cat || state.aud);
-    clearBtn.hidden = !filtered; fmsg.textContent = filtered ? L.showing(res.length) : "";
+    clearBtn.hidden = !filtered; fbar.hidden = !filtered; fmsg.textContent = filtered ? L.showing(res.length) : "";
     // loan note
     var anyLoan = res.some(function (r) { return isLoan(r.s); }), flat = !!q;
     loanNote.hidden = !(anyLoan && flat); loanNote.textContent = anyLoan && flat ? L.loan : "";
@@ -232,6 +238,11 @@
         if (k === "loan") sec.appendChild(el("p", "loannote loannote--grp", L.loan));
         var u = el("ul", "rows"); g.forEach(function (r) { u.appendChild(rowEl(r.s, false)); }); sec.appendChild(u); list.appendChild(sec);
       });
+    }
+    askRow.textContent = "";
+    if (res.length) {
+      var qa = state.q.replace(/\d{6,}/g, "").trim(), ar = el("a", "askrow__a", null, { href: waUrl(0, qa ? MSG[state.lang].none(qa) : MSG[state.lang].generic), rel: "noopener" });
+      ar.appendChild(icon("wa")); ar.appendChild(el("span", null, L.noRes + " " + L.noRes2)); askRow.appendChild(ar);
     }
     // roving tabindex
     var rows = list.querySelectorAll(".row"), tgt = null;
@@ -299,13 +310,15 @@
     d.appendChild(el("h4", null, L.fee));
     var fp = el("p", null, null); var fb = el("b", null, s.fee ? String(s.fee) : L.ask); fp.appendChild(fb); fp.appendChild(doc.createTextNode(". " + L.feeNote)); d.appendChild(fp);
     d.appendChild(chipA(waUrl(0, M.fee(nm)), L.askfee));
-    var more = el("a", "more", L.more + " →", { href: s.url }); d.appendChild(el("p")).appendChild(more);
+    var more = el("a", "more", L.more + " →", { href: "../../services/" + s.slug }); d.appendChild(el("p")).appendChild(more);
     return d;
   }
   /* static trust: hours + generic WhatsApp links + slots */
   function paintStatic() {
     var gen = MSG[state.lang].generic;
     doc.querySelectorAll("[data-wa=generic]").forEach(function (a) { a.href = waUrl(+a.getAttribute("data-ph"), gen); });
+    var dk = doc.querySelector("[data-wa=dock]");
+    if (dk) { var sv = state.s ? bySlug(state.s) : null; dk.href = waUrl(0, sv ? MSG[state.lang].main(svcName(sv)) + (isLoan(sv) ? MSG[state.lang].loan : "") : gen); }
     var hrs = doc.querySelectorAll("[data-hours]"), txt = openText();
     hrs.forEach(function (h) { if (txt) h.textContent = txt; });
   }
