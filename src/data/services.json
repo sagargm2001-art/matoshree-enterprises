@@ -2,6 +2,8 @@
   {
     "slug": "senior-citizen-certificate",
     "name": "Senior Citizen Certificate",
+    "label": "Senior Citizen Certificate",
+    "short": "Senior Citizen",
     "nameMr": "ज्येष्ठ नागरिक प्रमाणपत्र",
     "category": "cert",
     "keywords": "senior old age jyeshtha nagrik 60",
@@ -54,6 +56,8 @@
   {
     "slug": "caste-certificate-document",
     "name": "Caste Certificate",
+    "label": "Caste Certificate",
+    "short": "Caste Certificate",
     "nameMr": "जात प्रमाणपत्र",
     "category": "cert",
     "keywords": "caste jaat jati sc st obc sbc nt vjnt",
@@ -96,6 +100,8 @@
   {
     "slug": "caste-validity-certificate",
     "name": "Caste Validity Certificate",
+    "label": "Caste Validity Certificate",
+    "short": "Caste Validity",
     "nameMr": "जात वैधता प्रमाणपत्र",
     "category": "cert",
     "keywords": "caste validity vaidhata jaat padtalani",
@@ -124,6 +130,8 @@
   {
     "slug": "non-creamy-layer-certificate",
     "name": "Non-Creamy Layer Certificate",
+    "label": "Non-Creamy Layer Certificate",
+    "short": "Non-Creamy Layer",
     "nameMr": "नॉन-क्रिमीलेयर प्रमाणपत्र",
     "category": "cert",
     "keywords": "ncl non creamy layer obc",
@@ -160,6 +168,8 @@
   {
     "slug": "ews-certificate-document",
     "name": "EWS Certificate",
+    "label": "EWS Certificate",
+    "short": "EWS Certificate",
     "nameMr": "ईडब्ल्यूएस प्रमाणपत्र",
     "category": "cert",
     "keywords": "ews economically weaker section",
@@ -198,6 +208,8 @@
   {
     "slug": "income-certificate-document-education",
     "name": "Income Certificate (Education)",
+    "label": "Income Certificate (Education)",
+    "short": "Income · Education",
     "nameMr": "उत्पन्न प्रमाणपत्र (शैक्षणिक)",
     "category": "cert",
     "keywords": "income utpanna dakhla scholarship college fee",
@@ -232,6 +244,8 @@
   {
     "slug": "income-certificate-document-medical",
     "name": "Income Certificate (Medical)",
+    "label": "Income Certificate (Medical)",
+    "short": "Income · Medical",
     "nameMr": "उत्पन्न प्रमाणपत्र (वैद्यकीय)",
     "category": "cert",
     "keywords": "income utpanna medical hospital",
@@ -266,6 +280,8 @@
   {
     "slug": "domicile-certificate-document",
     "name": "Domicile Certificate",
+    "label": "Domicile Certificate",
+    "short": "Domicile",
     "nameMr": "अधिवास प्रमाणपत्र",
     "category": "cert",
     "keywords": "domicile adhivas nationality maharashtra",
@@ -305,6 +321,8 @@
   {
     "slug": "residence-certificate",
     "name": "Residence Certificate",
+    "label": "Residence Certificate",
+    "short": "Residence",
     "nameMr": "रहिवासी प्रमाणपत्र",
     "category": "cert",
     "keywords": "residence rahivasi address proof",
@@ -340,6 +358,8 @@
   {
     "slug": "heirship-certificate",
     "name": "Heirship Certificate",
+    "label": "Heirship Certificate",
+    "short": "Heirship",
     "nameMr": "वारस प्रमाणपत्र",
     "category": "cert",
     "keywords": "heirship legal heir waras",
@@ -375,6 +395,8 @@
   {
     "slug": "digital-life-certificate",
     "name": "Digital Life Certificate",
+    "label": "Digital Life Certificate",
+    "short": "Life Certificate",
     "nameMr": "डिजिटल हयात प्रमाणपत्र",
     "category": "cert",
     "keywords": "life certificate jeevan pramaan hayat pension",
@@ -408,6 +430,8 @@
   {
     "slug": "gumasta-license",
     "name": "Gumasta License (Shop Act)",
+    "label": "Gumasta License (Shop Act)",
+    "short": "Gumasta / Shop Act",
     "nameMr": "गुमास्ता परवाना (शॉप ॲक्ट)",
     "category": "biz",
     "keywords": "gumasta shop act establishment licence",
@@ -462,6 +486,8 @@
   {
     "slug": "udyam-registration-msme",
     "name": "Udyam Registration (MSME)",
+    "label": "Udyam Registration (MSME)",
+    "short": "Udyam (MSME)",
     "nameMr": "उद्यम नोंदणी (MSME)",
     "category": "biz",
     "keywords": "udyam msme udyog aadhaar small business",
@@ -497,6 +523,8 @@
   {
     "slug": "mcgm-license-renewal",
     "name": "MCGM License Renewal",
+    "label": "MCGM License Renewal",
+    "short": "MCGM Renewal",
     "nameMr": "महानगरपालिका परवाना नूतनीकरण",
     "category": "biz",
     "keywords": "mcgm bmc municipal licence renewal trade",
@@ -531,6 +559,8 @@
   {
     "slug": "digital-signature-certificate",
     "name": "Digital Signature Certificate",
+    "label": "Digital Signature Certificate",
+    "short": "Digital Signature",
     "nameMr": "डिजिटल स्वाक्षरी प्रमाणपत्र",
     "category": "biz",
     "keywords": "dsc digital signature class 3 dgft",
@@ -572,6 +602,8 @@
   {
     "slug": "gazette-name-change",
     "name": "Gazette Name Change",
+    "label": "Gazette Name Change",
+    "short": "Gazette Name Change",
     "nameMr": "गॅझेट नाव बदल",
     "category": "legal",
     "keywords": "gazette name change spelling marriage",
@@ -597,6 +629,8 @@
   {
     "slug": "marriage-registration",
     "name": "Marriage Registration",
+    "label": "Marriage Registration",
+    "short": "Marriage Registration",
     "nameMr": "विवाह नोंदणी",
     "category": "legal",
     "keywords": "marriage vivah lagna nondani certificate",
@@ -632,6 +666,8 @@
   {
     "slug": "notary",
     "name": "Notary",
+    "label": "Notary",
+    "short": "Notary",
     "nameMr": "नोटरी",
     "category": "legal",
     "keywords": "notary affidavit attestation stamp",
@@ -666,6 +702,8 @@
   {
     "slug": "agreement-registration",
     "name": "Agreement Registration",
+    "label": "Agreement Registration",
+    "short": "Agreement Registration",
     "nameMr": "करारनामा नोंदणी",
     "category": "legal",
     "keywords": "agreement registration karar sale deed",
@@ -701,6 +739,8 @@
   {
     "slug": "leave-and-license-agreement",
     "name": "Leave and License Agreement",
+    "label": "Leave and License Agreement",
+    "short": "Rent Agreement",
     "nameMr": "लिव्ह अँड लायसन्स करार",
     "category": "legal",
     "keywords": "leave license rent agreement bhade karar tenant",
@@ -736,6 +776,8 @@
   {
     "slug": "inspector-general-of-registration-igr",
     "name": "IGR Services (Registration & Stamp Duty)",
+    "label": "IGR Registration & Stamp Duty",
+    "short": "IGR & Stamp Duty",
     "nameMr": "नोंदणी व मुद्रांक (IGR) सेवा",
     "category": "legal",
     "keywords": "igr inspector general registration stamp duty mutation",
@@ -780,6 +822,8 @@
   {
     "slug": "deemed-conveyance",
     "name": "Deemed Conveyance",
+    "label": "Deemed Conveyance",
+    "short": "Deemed Conveyance",
     "nameMr": "मानीव अभिहस्तांतरण",
     "category": "legal",
     "keywords": "deemed conveyance society land builder",
@@ -814,6 +858,8 @@
   {
     "slug": "property-card",
     "name": "Property Card",
+    "label": "Property Card",
+    "short": "Property Card",
     "nameMr": "मालमत्ता पत्रक",
     "category": "legal",
     "keywords": "property card land record ownership",
@@ -848,6 +894,8 @@
   {
     "slug": "collector-land-noc-service",
     "name": "Collector Land NOC",
+    "label": "Collector Land NOC",
+    "short": "Collector NOC",
     "nameMr": "जिल्हाधिकारी जमीन ना-हरकत प्रमाणपत्र",
     "category": "legal",
     "keywords": "collector noc land no objection",
@@ -882,6 +930,8 @@
   {
     "slug": "pan-card",
     "name": "PAN Card",
+    "label": "PAN Card",
+    "short": "PAN Card",
     "nameMr": "पॅन कार्ड",
     "category": "id",
     "keywords": "pan card new correction income tax",
@@ -916,6 +966,8 @@
   {
     "slug": "passport-application",
     "name": "Passport Application",
+    "label": "Passport Application",
+    "short": "Passport",
     "nameMr": "पासपोर्ट अर्ज",
     "category": "id",
     "keywords": "passport new renewal tatkal appointment",
@@ -951,6 +1003,8 @@
   {
     "slug": "rto-services",
     "name": "RTO Services",
+    "label": "RTO Services",
+    "short": "RTO Services",
     "nameMr": "आरटीओ सेवा",
     "category": "id",
     "keywords": "rto driving licence learner vehicle rc transfer",
@@ -996,6 +1050,8 @@
   {
     "slug": "insurance-service",
     "name": "Insurance Services",
+    "label": "Insurance Services",
+    "short": "Insurance",
     "nameMr": "विमा सेवा",
     "category": "other",
     "keywords": "insurance vima life health vehicle",
@@ -1040,6 +1096,8 @@
   {
     "slug": "government-scheme-services",
     "name": "Government Scheme Services",
+    "label": "Government Scheme Services",
+    "short": "Govt Schemes",
     "nameMr": "शासकीय योजना सेवा",
     "category": "other",
     "keywords": "government scheme yojana pmay ayushman pension",

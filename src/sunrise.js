@@ -18,7 +18,7 @@
   const links = items.map((li) => li.querySelector("a"));
   const N = items.length;
   if (!N) return;
-  const S = links.map((a) => ({ ...a.dataset, name: a.querySelector(".arc-name").textContent, href: a.getAttribute("href") }));
+  const S = links.map((a) => ({ ...a.dataset, href: a.getAttribute("href") }));
   const STEP = 360 / N, RAD = Math.PI / 180;
   const SVG = "http://www.w3.org/2000/svg";
   const pad = (n) => String(n).padStart(2, "0");
@@ -301,6 +301,7 @@
   const paintPlay = () => playBtns.forEach((b) => {
     b.setAttribute("aria-pressed", String(auto));
     b.setAttribute("aria-label", auto ? "Pause the wheel" : "Play the wheel");
+    b.replaceChildren(icon(auto ? "pause" : "play"));
   });
   function schedule() {
     clearTimeout(autoT);

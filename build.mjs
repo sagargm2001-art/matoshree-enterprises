@@ -133,6 +133,8 @@ const ICONS = {
   users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.4 3.2-5.5 6.5-5.5s5.9 2.1 6.5 5.5M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c2 .7 3.2 2.5 3.5 5.2"/>',
   award: '<circle cx="12" cy="9" r="6"/><path d="m8.6 13.9-1.6 7.6 5-2.6 5 2.6-1.6-7.6"/><path d="m9.7 9 1.6 1.6 3-3"/>',
   zoom: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/>',
+  up: '<path d="m6 15 6-6 6 6"/>', down: '<path d="m6 9 6 6 6-6"/>', left: '<path d="m15 6-6 6 6 6"/>', right: '<path d="m9 6 6 6-6 6"/>',
+  play: '<path fill="currentColor" stroke="none" d="M8 5v14l11-7z"/>', pause: '<path fill="currentColor" stroke="none" d="M8 5h3v14H8zM13 5h3v14h-3z"/>',
   // WhatsApp glyph (filled), used on the floating button
   whatsapp: '<path fill="currentColor" stroke="none" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>',
 };
@@ -174,7 +176,14 @@ const ld = (o) => `<script type="application/ld+json">${JSON.stringify(o).replac
 
 /* ---------------- shared fragments ---------------- */
 const NAV = [["/services", "Services"], ["/#how", "How it works"], ["/about", "About"], ["/contact", "Contact"]];
-const header = (path) => `
+const homeHeader = () => `
+<a class="skip" href="#main">Skip to content</a>
+<header class="sunhdr">
+<a class="sh-brand" href="/" aria-label="${esc(site.name)}, home"><span class="sh-mono" aria-hidden="true">${esc((site.monogram || BRAND).slice(0, 1).toUpperCase())}</span><span class="sh-t"><b>${esc(BRAND)}</b><small>Enterprises</small></span></a>
+<nav class="sh-nav" aria-label="Main">${NAV.map(([h, t]) => `<a href="${h}">${t}</a>`).join("")}</nav>
+<a class="sh-call" href="${tel}">${ic("phone")}<span>Call us</span></a>
+</header>`;
+const header = (path) => path === "/" ? homeHeader() : `
 <a class="skip" href="#main">Skip to content</a>
 <div class="topbar"><div class="wrap"><div class="topbar-l"><a href="${tel}">${ic("phone")}${esc(site.phoneDisplay)}</a><a href="${waGeneral}" ${ext}>${ic("chat")}WhatsApp</a></div><div class="topbar-r">${esc(hoursSummary)} · ${esc(AREA)}${branches.length ? " & " + branches.map((b) => esc(b.locality)).join(", ") : ""}</div></div></div>
 <header class="hdr"><div class="wrap">
@@ -462,20 +471,20 @@ const sunrise = () => {
     const cat = site.categories[s.category];
     const first = s.documents.slice(0, 3).join(" · ");
     const waSvc = wa(`Hello ${site.name}, I need help with ${s.name}. Please tell me the documents and fee.`);
-    return `<li class="arc-item"><a class="arc-link" href="${svcUrl(s)}" draggable="false" data-slug="${s.slug}" data-cat="${s.category}" data-catname="${esc(cat.name)}" data-icon="${CAT_ICON[s.category]}" data-mr="${esc(s.nameMr)}" data-sum="${esc(s.summary)}" data-docs="${s.documents.length}" data-first="${esc(first)}" data-wa="${esc(waSvc)}"><span class="arc-no">${String(i + 1).padStart(2, "0")}</span><span class="arc-name">${esc(s.name)}</span></a></li>`;
+    return `<li class="arc-item"><a class="arc-link" href="${svcUrl(s)}" draggable="false" data-slug="${s.slug}" data-name="${esc(s.name)}" data-cat="${s.category}" data-catname="${esc(cat.name)}" data-icon="${CAT_ICON[s.category]}" data-mr="${esc(s.nameMr)}" data-sum="${esc(s.summary)}" data-docs="${s.documents.length}" data-first="${esc(first)}" data-wa="${esc(waSvc)}"><span class="arc-no">${String(i + 1).padStart(2, "0")}</span><span class="arc-name">${esc(s.label || s.name)}</span><span class="arc-short">${esc(s.short || s.label || s.name)}</span></a></li>`;
   };
   const tpl = `<template data-card><div class="tk-wrap"><article class="tk">
 <div class="tk-stub"><span class="tk-lbl">Token</span><b class="tk-no" data-f="no"></b><span class="tk-of">of <span data-f="total"></span></span><span class="tk-ico" data-f="icon"></span><span class="tk-bar" aria-hidden="true"></span></div>
 <div class="tk-body"><p class="tk-cat" data-f="cat"></p><h2 class="tk-name" data-f="name"></h2><p class="tk-mr" lang="mr" data-f="mr"></p><p class="tk-sum" data-f="summary"></p>
 <p class="tk-docs"><b data-f="docCount"></b> <span data-f="docsInline"></span></p>
-<div class="tk-acts"><a class="btn btn-primary" href="${waGeneral}" data-f="wa" ${ext}>${ic("whatsapp")}Get it done<span class="sr" data-f="sr"></span></a><a class="tk-link" href="/services" data-f="link"><span class="u">Checklist<span class="sr" data-f="sr"></span></span>${ic("arrow")}</a></div>
+<div class="tk-acts"><a class="btn btn-ink" href="${waGeneral}" data-f="wa" ${ext}><i>${ic("whatsapp")}</i>Get it done<span class="sr" data-f="sr"></span></a><a class="tk-link" href="/services" data-f="link">Checklist<span class="sr" data-f="sr"></span> <i>${ic("arrow")}</i></a></div>
 </div></article></div></template>`;
   return `<section class="sun" data-arc-root data-interval="3400" aria-labelledby="sun-h">
 <div class="sun-copy">
-<p class="sun-eyebrow">${esc(site.descriptor)}, Mumbai</p>
+<p class="sun-eyebrow">Documents &amp; e-Seva centre</p>
 <h1 id="sun-h">Paperwork, <span class="sun-mark">sorted.</span></h1>
-<p class="sun-lede"><b>${n}</b> government and legal services at one counter in ${esc(AREA)}. We check every document before filing and follow up until it is issued.</p>
-<div class="sun-ctas"><a class="btn btn-primary" href="${waGeneral}" ${ext}>${ic("whatsapp")}WhatsApp us</a><a class="btn btn-ghost" href="${tel}">${ic("phone")}Call ${esc(site.phoneDisplay)}</a></div>
+<p class="sun-lede"><b>${n}</b> government and legal services at one counter. We check every document before it is filed.</p>
+<div class="sun-ctas"><a class="btn btn-ink" href="${waGeneral}" ${ext}>${ic("whatsapp")}WhatsApp us</a><a class="btn btn-paper" href="${tel}">${ic("phone")}Call</a></div>
 </div>
 <div class="arc" data-arc>
 <div class="ring r-glow" aria-hidden="true"></div><div class="ring r-rays spin" aria-hidden="true"></div><div class="ring r-halo" aria-hidden="true"></div><div class="ring r-sun" aria-hidden="true"></div><div class="ring r-core" aria-hidden="true"></div><div class="ring r-rim spin" aria-hidden="true"></div>
@@ -485,8 +494,8 @@ const sunrise = () => {
 <div class="sun-stage">
 <div class="card-slot" data-card-slot id="svc-panel" tabindex="-1" role="group" aria-label="Selected service"></div>
 <div class="sun-bar" data-js hidden>
-<button class="nb nb-prev" type="button" data-step="-1" aria-label="Previous service">${ic("arrow")}</button>
-<button class="nb nb-next" type="button" data-step="1" aria-label="Next service">${ic("arrow")}</button>
+<button class="nb" type="button" data-step="-1" aria-label="Previous service"><i class="v">${ic("up")}</i><i class="h">${ic("left")}</i></button>
+<button class="nb" type="button" data-step="1" aria-label="Next service"><i class="v">${ic("down")}</i><i class="h">${ic("right")}</i></button>
 <button class="nb play" type="button" data-play aria-label="Pause the wheel" aria-pressed="true"></button>
 <p class="hint" aria-hidden="true"><span class="h-mouse">Spin the sun: scroll, drag or tap a ray</span><span class="h-touch">Swipe the sun or the token</span></p>
 </div>
@@ -503,10 +512,9 @@ emit("/", "index.html", {
   title: `Aaple Sarkar Seva Kendra in ${AREA} | ${site.name}`,
   description: `Caste, income, domicile, PAN, passport, Gumasta and 20+ government services in ${AREA}, Mumbai. Documents checked, filed and followed up. Call ${site.phoneDisplay}.`,
   schema: [business, faqSchema],
-  head: (homeBanners.length ? preloadBanner(homeBanners[0]) : "") + sunHead() + deckHead(),
+  head: sunHead() + deckHead(),
   body: `
 ${sunrise()}
-${carousel(homeBanners)}
 <section class="hero"><div class="wrap hero-grid">
 <div>
 <h2 class="fh">Not sure which service you need?</h2>
