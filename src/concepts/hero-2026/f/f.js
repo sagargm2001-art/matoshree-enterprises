@@ -175,7 +175,7 @@
       if (ctr > -1 && active[ctr]) { active[ctr]._el.classList.remove("ctr"); active[ctr]._btn.tabIndex = -1; }
       ctr = c; var s2 = active[c]; s2._el.classList.add("ctr"); s2._btn.tabIndex = 0;
       cap.textContent = "";
-      cap.appendChild(bi("Front: ", "समोर: ")); cap.appendChild(h("b", { lang: "en", text: s2._en })); cap.appendChild(document.createTextNode(" · " + (c + 1) + " / " + N));
+      cap.appendChild(bi("Front: ", "समोर: ")); cap.appendChild(h("b", { text: S.lang === "mr" ? s2._mr : s2._en })); cap.appendChild(document.createTextNode(" · " + (c + 1) + " / " + N));
     }
   }
   function ease(k) { return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; }
