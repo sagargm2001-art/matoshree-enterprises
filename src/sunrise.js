@@ -19,7 +19,9 @@
   const N = items.length;
   if (!N) return;
   const S = links.map((a) => ({ ...a.dataset, href: a.getAttribute("href") }));
-  const STEP = 360 / N, RAD = Math.PI / 180;
+  // Visual spacing between rays stays at the concept's 29-ray pitch however many services there are: only the ~5 nearest
+  // each side are shown (|angle| <= span), the rest wait out of view and cycle in as the wheel turns.
+  const STEP = 360 / 29, RAD = Math.PI / 180;
   const SVG = "http://www.w3.org/2000/svg";
   const pad = (n) => String(n).padStart(2, "0");
   const mod = (a) => ((a % N) + N) % N;
@@ -44,7 +46,17 @@
   const spins = Array.from(arc.querySelectorAll(".spin")); // decorations that turn with the wheel
   const num = (cs, k, d) => { const v = parseFloat(cs.getPropertyValue(k)); return Number.isFinite(v) ? v : d; };
 
+  let copyBoxes = [];
+  const measureCopy = () => { // text boxes of the headline copy, relative to the wheel
+    const base = arc.getBoundingClientRect(), out = [];
+    root.querySelectorAll(".sun-copy > *").forEach((e) => {
+      const rects = e.classList.contains("sun-ctas") ? Array.from(e.children, (c) => c.getBoundingClientRect()) : (() => { const g = document.createRange(); g.selectNodeContents(e); return Array.from(g.getClientRects()); })();
+      rects.forEach((q) => { if (q.width) out.push({ l: q.left - base.left, r: q.right - base.left, t: q.top - base.top, b: q.bottom - base.top }); });
+    });
+    copyBoxes = out;
+  };
   function measure() {
+    measureCopy();
     const cs = getComputedStyle(arc);
     mode = cs.getPropertyValue("--arc-mode").trim() === "bottom" ? "bottom" : "left";
     W = arc.clientWidth; H = arc.clientHeight;
@@ -83,10 +95,10 @@
   function render() {
     const rot = `rotate(${(-pos * STEP).toFixed(3)}deg)`;
     spins.forEach((el) => { el.style.transform = rot; });
-    const r = R + off;
+    const r = R + off, cand = [];
     for (let i = 0; i < N; i++) {
       const b = items[i], d = wrap(i - pos), th = d * STEP, ad = Math.abs(d);
-      if (Math.abs(th) > span) { b.classList.add("is-out"); continue; }
+      if (Math.abs(th) > span) { b.classList.add("is-out"); b.classList.remove("is-clash"); continue; }
       b.classList.remove("is-out");
       const a = th * RAD;
       const x = mode === "left" ? cx + r * Math.cos(a) : cx + r * Math.sin(a);
@@ -96,6 +108,16 @@
       b.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${(th * tilt).toFixed(2)}deg) scale(${s.toFixed(3)}) translate(${anchor * 100}%,-50%)`;
       b.style.opacity = (Math.max(0, 1 - fade * ad) * edge).toFixed(3);
       b.classList.toggle("is-on", ad < .5);
+      if (ad >= .5 && mode === "left") cand.push(b); else b.classList.remove("is-clash");
+    }
+    // Labels never run through the headline, lede or buttons: after placing everything, hide the few that touch them.
+    if (copyBoxes.length && cand.length) {
+      const base = arc.getBoundingClientRect();
+      const hit = cand.map((b) => {
+        const l = b.firstElementChild.getBoundingClientRect();
+        return copyBoxes.some((c) => l.left - base.left - 6 < c.r && l.right - base.left + 6 > c.l && l.top - base.top - 4 < c.b && l.bottom - base.top + 4 > c.t);
+      });
+      cand.forEach((b, k) => b.classList.toggle("is-clash", hit[k]));
     }
   }
   function tick(now) {

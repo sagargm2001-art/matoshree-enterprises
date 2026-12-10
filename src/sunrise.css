@@ -34,7 +34,7 @@
   background: radial-gradient(80% 90% at 0% 50%, #ffe3bd, transparent 70%), var(--cream);}
 .sun .arc{grid-area: arc; align-self: stretch; height: 100svh; min-height: 640px; z-index: 1;
   --arc-mode: left; --arc-r: .6; --arc-x: .56; --arc-off: 24; --arc-tilt: 1; --arc-anchor: 0;
-  --arc-span: 32; --arc-fade: .16; --arc-shrink: .035; --arc-min: .8; --arc-stiff: 12;}
+  --arc-span: 66; --arc-fade: .1; --arc-shrink: .025; --arc-min: .8; --arc-stiff: 12;}
 .sun .r-glow{--k: 1.55; background: radial-gradient(closest-side, rgba(255, 170, 50, .34), rgba(255, 170, 50, .1) 62%, transparent);}
 .sun .r-rays{--k: 1.95; will-change: transform;
   background: repeating-conic-gradient(from calc((var(--from, 90) + var(--step, 12.41) / 2 - .2) * 1deg), rgba(242, 92, 18, .3) 0 .4deg, transparent .4deg calc(var(--step, 12.41) * 1deg));
@@ -171,8 +171,8 @@
 .sun .sun-bar{justify-content: center;}
 .sun .hint{margin: 0; font-size: 13px;}
 .sun .arc{height: clamp(160px, 26svh, 220px); min-height: 0; align-self: end;
-    --arc-mode: bottom; --arc-r: 2.55; --arc-y: .4; --arc-off: 0; --arc-tilt: 1; --arc-anchor: -.5;
-    --arc-span: 26; --arc-fade: .1; --arc-shrink: .1; --arc-min: .72;}
+    --arc-mode: bottom; --arc-r: 1.25; --arc-y: .4; --arc-off: 0; --arc-tilt: 1; --arc-anchor: -.5;
+    --arc-span: 34; --arc-fade: .1; --arc-shrink: .1; --arc-min: .72;}
 .sun .r-rays{--k: 2.1;}
 .sun .r-glow{--k: 1.5;}
 .sun .apex{display: none;}
@@ -252,3 +252,5 @@
 @media (max-width:859px){.sun .arc-link{white-space:normal}}
 .sun .btn i{flex:0 1 auto;min-width:0}
 @media (max-width:859px){.sun .arc-link{text-align:center}.sun .tk-acts .btn i{display:none}}
+
+.sun .arc-item.is-clash{visibility:hidden;pointer-events:none}
