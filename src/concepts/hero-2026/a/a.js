@@ -18,6 +18,13 @@ document.addEventListener("DOMContentLoaded", function () {
     id: ["For Aadhaar update help, PAN, ID and bills", "आधार अपडेट मदत, पॅन, ओळखपत्र व बिले"],
     other: ["Something else? Search all our services", "इतर काही? सर्व सेवा शोधा"]
   };
+  var WHO = {
+    student: ["I'm a student / parent.", "मी विद्यार्थी / पालक आहे."],
+    senior: ["I'm calling for a senior citizen.", "मी ज्येष्ठ नागरिकासाठी संपर्क करत आहे."],
+    business: ["I run a shop / business.", "माझे दुकान / व्यवसाय आहे."],
+    property: ["I need help with property / legal papers.", "मला मालमत्ता / कायदेशीर कागदपत्रांसाठी मदत हवी आहे."],
+    id: ["I need help with Aadhaar, PAN, ID or a bill.", "मला आधार, पॅन, ओळखपत्र किंवा बिलासाठी मदत हवी आहे."]
+  };
   var LOAN = ["We help with loan paperwork only. We are not a bank or lender and do not approve loans.", "आम्ही फक्त कर्जाच्या कागदपत्रांसाठी मदत करतो; आम्ही बँक/कर्जदाता नाही."];
   var st = { lang: "en", key: null, name: "", all: false };
   var q = new URLSearchParams(location.search);
@@ -39,9 +46,10 @@ document.addEventListener("DOMContentLoaded", function () {
     if (a.key === "loan") { var sv = s || SV[a.services[0]];
       return hello() + t("I need help with the paperwork for " + sv.name + ". I understand you help with documents only, not loan approval.", "मला " + (sv.nameMr || sv.name) + " च्या कागदपत्रांसाठी मदत हवी आहे. तुम्ही फक्त कागदपत्रांसाठी मदत करता, कर्ज मंजूर करत नाही, हे मला माहीत आहे.") + nameLine(); }
     if (a.key === "other") return msgFor(null);
-    if (s) return hello() + t("I'm a " + a.en.toLowerCase() + ". I need help with " + s.name + ". Please check my documents for free.", "मी " + a.mr + " आहे. मला " + (s.nameMr || s.name) + " साठी मदत हवी आहे. कृपया माझी कागदपत्रे मोफत तपासा.") + nameLine();
+    var w = WHO[a.key];
+    if (s) return hello() + t(w[0] + " I need help with " + s.name + ". Please check my documents for free.", w[1] + " मला " + (s.nameMr || s.name) + " बाबत मदत हवी आहे. कृपया माझी कागदपत्रे मोफत तपासा.") + nameLine();
     var l = SV[a.services[0]];
-    return hello() + t("I'm a " + a.en.toLowerCase() + ". Which documents do I need for " + l.name + " or other papers? Please check them for free.", "मी " + a.mr + " आहे. " + (l.nameMr || l.name) + " किंवा इतर कागदपत्रांसाठी मला कोणती कागदपत्रे लागतील? कृपया ती मोफत तपासा.") + nameLine();
+    return hello() + t(w[0] + " Which documents do I need for " + l.name + " or other papers? Please check them for free.", w[1] + " " + (l.nameMr || l.name) + " किंवा इतर कामांसाठी कोणती कागदपत्रे लागतील? कृपया ती मोफत तपासा.") + nameLine();
   }
   function docInfo(s) { return s.docCount ? t(s.docCount + " documents to bring", s.docCount + " कागदपत्रे आणायची") : t("We’ll send the list on WhatsApp", "यादी आम्ही WhatsApp वर पाठवू"); }
   var WAI = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14c-.2.6-1.300 1.200-1.800 1.200-.5.100-1 .200-3.300-.700-2.800-1.200-4.600-4-4.700-4.200-.1-.2-1.100-1.500-1.100-2.800s.7-2 1-2.300c.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 2c.1.200.1.300 0 .5l-.3.500-.4.400c-.1.100-.3.300-.1.600.2.300.8 1.300 1.700 2.100 1.100 1 2 1.300 2.300 1.400.3.100.4.100.6-.1l.8-1c.2-.3.400-.2.600-.1l1.900.9c.3.100.5.200.5.300.1.200.1.800-.1 1.400Z"/></svg>';
@@ -94,7 +102,6 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!a) {
       h = '<h2>' + t("Pick your line to begin", "सुरू करण्यासाठी तुमची रेषा निवडा") + '</h2><p class="lead">' + t("Or message us now. The free check works for any paper.", "किंवा आताच संदेश पाठवा. कोणत्याही कागदासाठी मोफत तपासणी.") + "</p>" +
         '<div class="board" role="status"><i aria-hidden="true">●</i><span>' + esc(hoursText()) + "</span></div>" +
-        '<ul class="dir">' + M.audiences.map(function (x) { return '<li data-line="' + x.key + '"><span>' + esc(lab(x)) + '</span><span class="n">' + esc(t(x.services.length + " services", x.services.length + " सेवा")) + "</span></li>"; }).join("") + "</ul>" +
         nameField() + '<a class="btn" data-wa="main" href="' + wa(0, msgFor(null)) + '">' + WAI + t("Get a free document check on WhatsApp", "WhatsApp वर मोफत कागदपत्र तपासणी") + "</a>" +
         '<div class="alt">' + tels() + "</div>";
     } else if (a.key === "other") {
@@ -130,6 +137,8 @@ document.addEventListener("DOMContentLoaded", function () {
     out.innerHTML = H(r.length ? r.map(function (s) { return '<li><a href="' + esc(s.url) + '">' + esc(sname(s)) + "</a></li>"; }).join("") : "<li>" + t("Not found. Message us and we will help.", "सापडले नाही. आम्हाला संदेश पाठवा.") + "</li>");
   }
 
+  if (window.IntersectionObserver) new IntersectionObserver(function (en) { $("fab").classList.toggle("away", en[0].isIntersecting); }).observe(chipsEl);
+  addEventListener("load", function () { trail(false); });
   /* ---- fab ---- */
   function setFab() {
     var f = $("fab"), a = aud(st.key); f.hidden = false; f.setAttribute("data-line", st.key || "none");
@@ -160,14 +169,17 @@ document.addEventListener("DOMContentLoaded", function () {
   /* ---- trail (wide screens): draws from chip to panel ---- */
   var svg = $("trail"), path = $("trail-p");
   function trail(animate) {
-    path.removeAttribute("class"); path.setAttribute("d", "");
+    path.removeAttribute("class"); path.setAttribute("d", ""); path.removeAttribute("stroke-dasharray");
     var chip = st.key && $("tab-" + st.key);
     if (!chip || !matchMedia("(min-width:64rem)").matches) return;
-    var root = svg.parentNode.getBoundingClientRect(), c = chip.getBoundingClientRect(), p = panel.getBoundingClientRect();
-    var y = c.top + c.height / 2 - root.top, x1 = c.right - root.left, x2 = p.left - root.left + 4, pt = p.top - root.top, pb = p.bottom - root.top;
-    path.setAttribute("d", "M" + x1 + "," + y + " H" + x2 + " V" + (y < pt ? pt : y) + " M" + x2 + "," + pt + " V" + pb);
-    path.style.setProperty("--len", "1200"); path.setAttribute("stroke-dasharray", "1200");
-    if (animate) { path.setAttribute("class", "draw"); } else { path.setAttribute("stroke-dashoffset", "0"); }
+    svg.setAttribute("data-line", st.key);
+    var cta = panel.querySelector(".btn"), root = svg.parentNode.getBoundingClientRect(), c = chip.getBoundingClientRect(), p = panel.getBoundingClientRect();
+    var y = c.top + c.height / 2 - root.top, x1 = c.right - root.left, x2 = p.left - root.left + 4, pt = p.top - root.top;
+    var cb = (cta ? cta.getBoundingClientRect().bottom : p.bottom) - root.top + 8;
+    var top = Math.min(pt, y), bot = Math.max(cb, y);
+    path.setAttribute("d", "M" + x1 + "," + y + " H" + x2 + " M" + x2 + "," + top + " V" + bot + " H" + ((cta ? cta.getBoundingClientRect().left - root.left : x2 + 40)) );
+    var len = path.getTotalLength(); path.setAttribute("stroke-dasharray", len); path.style.setProperty("--len", len);
+    if (animate) path.setAttribute("class", "draw");
   }
 
   /* ---- state ---- */
@@ -177,7 +189,14 @@ document.addEventListener("DOMContentLoaded", function () {
     try { sessionStorage.setItem("a-for", k); } catch (e) {}
     var u = new URL(location.href); u.searchParams.set("for", k); history.replaceState(null, "", u);
     paint(!init, true);
-    if (!init) panel.classList.add("swap");
+    if (!init) {
+      panel.classList.add("swap");
+      if (!matchMedia("(min-width:64rem)").matches) {
+        var h2 = panel.querySelector("h2"), rm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+        if (h2) { h2.tabIndex = -1; h2.focus({ preventScroll: true }); }
+        panel.scrollIntoView({ block: "start", behavior: rm ? "auto" : "smooth" });
+      }
+    }
   }
   function paint(animate, keepFocus) {
     var had = document.activeElement && document.activeElement.id;

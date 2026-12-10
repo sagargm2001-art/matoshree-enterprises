@@ -4,6 +4,7 @@
   // All strings are escaped with esc() before insertion; the policy satisfies the site's require-trusted-types-for CSP.
   var tt = window.trustedTypes ? window.trustedTypes.createPolicy("me-hero-b", { createHTML: function (v) { return v; } }) : null;
   Object.defineProperty(Element.prototype, "h", { set: function (v) { this.innerHTML = tt ? tt.createHTML(v) : v; } });
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
   var bi = function (en, mr) { return '<span class="en">' + esc(en) + '</span><span class="mr" lang="mr">' + esc(mr) + "</span>"; };
@@ -43,7 +44,7 @@
   // ---------- URL state ----------
   function readURL() {
     var p = new URLSearchParams(location.search), o = {};
-    o.lang = p.get("lang") === "mr" ? "mr" : p.get("lang") === "en" ? "en" : (localStorage.getItem("me-lang") || "en");
+    o.lang = p.get("lang") === "mr" ? "mr" : p.get("lang") === "en" ? "en" : (store("me-lang") || "en");
     var need = p.get("need"), forK = p.get("for");
     o.q1 = p.get("q1"); o.q2 = p.get("q2"); o.q3 = p.get("q3");
     if (need && svcBy[need]) {
@@ -93,15 +94,17 @@
   }
 
   // ---------- result ----------
-  function msgFor(name, slot, callback) {
+  function msgFor(name, slot, callback, ask) {
     var s = svcBy[st.q2], q1 = Q1by[st.q1], w = Q3.filter(function (x) { return x[0] === st.q3; })[0] || Q3[2], m;
     var purpose = lang === "mr" ? q1[4] : q1[3], when = lang === "mr" ? w[4] : w[3];
     if (callback) {
       m = lang === "mr" ? "नमस्कार मातोश्री एंटरप्रायझेस, कृपया " + (s ? s.nameMr || s.name : purpose) + " बद्दल मला परत फोन करा." + (slot ? " योग्य वेळ: " + slot + "." : "")
         : "Hello Matoshree Enterprises, please call me back about " + (s ? s.name : purpose) + "." + (slot ? " Best time: " + slot + "." : "");
     } else if (!s) {
-      m = lang === "mr" ? "नमस्कार मातोश्री एंटरप्रायझेस, मला " + purpose + " साठी कागदपत्रे हवी आहेत पण कोणते प्रमाणपत्र ते माहीत नाही. मदत कराल का?"
-        : "Hello Matoshree Enterprises, I need papers for " + purpose + " but I'm not sure which certificate. Can you help?";
+      var oth = st.q1 === "other";
+      m = lang === "mr" ? (oth ? "नमस्कार मातोश्री एंटरप्रायझेस, मला काही कागदपत्रांसाठी मदत हवी आहे पण कोणती सेवा लागेल ते माहीत नाही. मदत कराल का?" : "नमस्कार मातोश्री एंटरप्रायझेस, मला " + purpose + " साठी कागदपत्रे हवी आहेत पण कोणते प्रमाणपत्र ते माहीत नाही. मदत कराल का?")
+        : (oth ? "Hello Matoshree Enterprises, I need help with some papers and I'm not sure which service. Can you help?" : "Hello Matoshree Enterprises, I need papers for " + purpose + " but I'm not sure which certificate. Can you help?");
+      if (ask) m += (lang === "mr" ? " त्यांनी मागितले: " : " They asked for: ") + ask;
     } else if (lang === "mr") {
       m = "नमस्कार मातोश्री एंटरप्रायझेस, मला " + purpose + " साठी " + (s.nameMr || s.name) + " हवे आहे." + (when ? " " + when + " लागेल." : "") + " कृपया माझी कागदपत्रे मोफत तपासा.";
     } else {
@@ -130,6 +133,7 @@
         bi("Tell us what the office or college asked for. We'll tell you which certificate it is and what to bring.", "तुम्हाला कार्यालय किंवा कॉलेजने काय मागितले ते सांगा. कोणते प्रमाणपत्र व काय आणायचे ते आम्ही सांगू.") + "</p>";
     }
     if (isLoan) h += '<p class="note">' + bi("We help with loan paperwork only. We are not a bank or lender and do not approve loans.", "आम्ही फक्त कर्जाच्या कागदपत्रांसाठी मदत करतो; आम्ही बँक/कर्जदाता नाही.") + "</p>";
+    if (!s) h += '<label class="field field--ask"><span>' + bi("What did they ask for? (optional)", "त्यांनी काय मागितले? (ऐच्छिक)") + '</span><input type="text" id="ask" maxlength="120"></label>';
     h += '<label class="field"><span>' + bi("Your name (optional)", "तुमचे नाव (ऐच्छिक)") + '</span><input type="text" id="nm" autocomplete="name" maxlength="60"></label>';
     h += '<div class="stack"><a class="btn btn--primary btn--block" id="wa1" href="#" target="_blank" rel="noopener">' + bi("Send for a free check on WhatsApp", "मोफत तपासणीसाठी WhatsApp वर पाठवा") + "</a>";
     if (P2) h += '<a class="btn btn--ghost btn--block" id="wa2" href="#" target="_blank" rel="noopener">' + bi("Line busy? Same message to " + P2.display, "लाईन व्यस्त? हाच संदेश " + P2.display + " वर") + "</a>";
@@ -144,8 +148,9 @@
     function upd() {
       var n = nm.value.trim(), slot = ($("input[name=slot]:checked", result) || {}).value, sl = null;
       SLOTS.forEach(function (x) { if (x[0] === slot) sl = lang === "mr" ? x[2] : x[1]; });
-      $("#wa1").href = wa(P1.whatsapp, msgFor(n));
-      if ($("#wa2")) $("#wa2").href = wa(P2.whatsapp, msgFor(n));
+      var ak = $("#ask") ? $("#ask").value.trim() : "";
+      $("#wa1").href = wa(P1.whatsapp, msgFor(n, null, false, ak));
+      if ($("#wa2")) $("#wa2").href = wa(P2.whatsapp, msgFor(n, null, false, ak));
       $("#cb").href = wa(P1.whatsapp, msgFor(n, sl, true));
     }
     result.addEventListener("input", upd); result.addEventListener("change", upd); upd();
@@ -213,6 +218,7 @@
     $("#phones").h = B.phones.map(function (p, i) {
       return '<a href="tel:' + esc(p.e164) + '">' + bi(i ? "Alt" : "Call", i ? "दुसरा" : "फोन") + " " + esc(p.display) + "</a>";
     }).join("");
+    $("#skipwa").href = wa(P1.whatsapp, pick("Hello Matoshree Enterprises, I need help with some documents. Please check them for free.", "नमस्कार मातोश्री एंटरप्रायझेस, मला काही कागदपत्रांसाठी मदत हवी आहे. कृपया ती मोफत तपासा."));
     var map = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(B.landmark + ", " + addr());
     var langs = B.languages.join(" · ");
     $("#office").h =
@@ -258,7 +264,7 @@
   });
   window.addEventListener("popstate", function () { var o = readURL(); st = { q1: o.q1, q2: o.q2, q3: o.q3 }; pending = {}; render(true); });
   [].forEach.call(document.querySelectorAll("[data-set-lang]"), function (b) {
-    b.addEventListener("click", function () { lang = b.dataset.setLang; localStorage.setItem("me-lang", lang); history.replaceState(st, "", toQuery(st)); render(false); });
+    b.addEventListener("click", function () { lang = b.dataset.setLang; store("me-lang", lang); history.replaceState(st, "", toQuery(st)); render(false); });
   });
 
   // init

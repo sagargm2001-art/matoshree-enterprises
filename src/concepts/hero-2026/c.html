@@ -7,8 +7,7 @@
 <meta name="color-scheme" content="light">
 <title>What to bring, checked free · Matoshree Enterprises, Parel (concept C)</title>
 <meta name="description" content="Pick your service, tick the documents you already have, and send the list to the centre for a free check on WhatsApp.">
-<link rel="preload" href="fonts/khand-Bold.woff" as="font" type="font/woff" crossorigin>
-<link rel="preload" href="fonts/hind-Regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fonts/khand-Bold-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="c/c.css">
 </head>
 <body>
@@ -58,7 +57,7 @@
       </h2>
       <div class="nojs">
         <p><span class="en" lang="en">Open a service page for its full document checklist, or ask us on WhatsApp.</span><span class="mr" lang="mr">पूर्ण कागदपत्र यादीसाठी सेवा पृष्ठ उघडा किंवा WhatsApp वर विचारा.</span></p>
-        <p class="nojs__links"><a class="btn btn--ghost" href="/services" data-base>All services / सर्व सेवा</a> <a class="btn" data-wa-generic href="https://wa.me/917506464355?text=Hello%20Matoshree%20Enterprises%2C%20please%20send%20me%20the%20document%20list.">WhatsApp</a></p>
+        <p class="nojs__links"><a class="btn btn--ghost" href="../../services">All services / सर्व सेवा</a> <a class="btn" data-wa-generic href="https://wa.me/917506464355?text=Hello%20Matoshree%20Enterprises%2C%20please%20send%20me%20the%20document%20list.">WhatsApp</a></p>
       </div>
       <div class="js-only">
         <label class="srch" for="q">
@@ -70,6 +69,7 @@
         <p class="loan-note" id="loan-note" hidden></p>
         <p class="count" id="count" role="status" aria-live="polite"></p>
         <ul class="results" id="results"></ul>
+        <button type="button" class="btn btn--ghost more-btn" id="showall" hidden></button>
         <ul class="picked" id="picked" aria-label="Picked services"></ul>
       </div>
     </div>
@@ -84,6 +84,7 @@
       <div id="sheet-body" class="sheet__body">
         <noscript><p class="sheet__ns">JavaScript is off. Use the service pages or WhatsApp above.</p></noscript>
       </div>
+      <p class="gen" id="gen"><a class="btn btn--primary" id="gen-wa" href="https://wa.me/917506464355?text=Hello%20Matoshree%20Enterprises%2C%20please%20send%20me%20the%20document%20list." rel="noopener"><span class="en" lang="en">Not sure? Ask us on WhatsApp</span><span class="mr" lang="mr">खात्री नाही? WhatsApp वर विचारा</span></a></p>
       <p class="status" id="status" role="status" aria-live="polite"></p>
       <div class="actions" id="actions" hidden>
         <label class="name" for="nm"><span class="en" lang="en">Your name (optional)</span><span class="mr" lang="mr">तुमचे नाव (ऐच्छिक)</span></label>
@@ -126,6 +127,7 @@
   <p class="end__c">Concept C · red-pen checklist · not the live site</p>
 </footer>
 
+<a class="gobar" id="gobar" href="#sheet-h" hidden><span class="btn btn--primary"></span></a>
 <script src="../data.js"></script>
 <script src="c/c.js" defer></script>
 </body>

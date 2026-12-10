@@ -1,7 +1,7 @@
-@font-face{font-family:"Tiro Mr";src:url("../fonts/tiro-mr-Regular.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:"Mukta";src:url("../fonts/mukta-Regular.woff") format("woff");font-weight:400;font-display:swap}
-@font-face{font-family:"Mukta";src:url("../fonts/mukta-SemiBold.woff") format("woff");font-weight:600;font-display:swap}
-@font-face{font-family:"Mukta";src:url("../fonts/mukta-Bold.woff") format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:"Tiro Mr";src:url("../fonts/tiro-mr-Regular-latin.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20B9,U+2122,U+2190-2199,U+2212,U+2713}
+@font-face{font-family:"Tiro Mr";src:url("../fonts/tiro-mr-Regular-deva.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0900-097F,U+1CD0-1CFF,U+200C-200D,U+20B9,U+25CC,U+A8E0-A8FF}
+@font-face{font-family:"Mukta";src:url("../fonts/mukta-Regular-latin.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20B9,U+2122,U+2190-2199,U+2212,U+2713}
+@font-face{font-family:"Mukta";src:url("../fonts/mukta-Regular-deva.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0900-097F,U+1CD0-1CFF,U+200C-200D,U+20B9,U+25CC,U+A8E0-A8FF}
 
 :root{
   --paper:#FBFAF6; --ink:#1B1F3B; --muted:#4B4F66; --violet:#5B3B8C; --carbon:#ECE7F5; --rule:#767B92; --hair:#D9D6CC; --white:#fff;
@@ -159,3 +159,21 @@ html[data-lang=mr] .result h2{line-height:1.4}
   .q.is-in,.result.is-in .result__stamp{animation:none}
 }
 .top__phones a,.calls a{gap:.3em}
+.skipwa{margin:0 0 var(--s3)}
+.skipwa a{display:inline-flex;align-items:center;min-height:2.75rem;font-weight:600}
+.nojs{margin:var(--s4) 0;padding:var(--s3);border:1.5px dashed var(--rule);font-size:var(--fs-0)}
+.nojs__calls a{display:inline-block;padding:var(--s2) var(--s3) var(--s2) 0;font-weight:600}
+.nojs__groups{padding-left:1.25rem}
+.nojs__groups a{display:inline-block;padding:var(--s2) 0}
+.nojs section{margin-top:var(--s4)}
+.nojs h3{margin:0 0 var(--s2);border-bottom:2px solid var(--ink)}
+.nojs ul{list-style:none;margin:0;padding:0}
+.nojs li{padding:var(--s2) 0;border-bottom:1px solid var(--hair)}
+.nojs li a{display:inline-block;min-height:2.75rem;padding:.6rem 0}
+.field--ask{margin-top:var(--s3)}
+@media (max-width:47.99rem){
+  .result .stack{position:sticky;bottom:0;z-index:2;background:var(--paper);padding:var(--s2) 0;box-shadow:0 -1px 0 var(--hair)}
+  .result .stack .btn{min-height:2.75rem}
+}
+@media (min-width:48rem){.sheet{margin-right:var(--s6)}}
+@media (min-width:64rem){.sheet{margin-right:0}}
