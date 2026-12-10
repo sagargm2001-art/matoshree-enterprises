@@ -85,9 +85,9 @@ const hashedImg = (dir, key) => {
   return "/" + bannerFiles[key].rel;
 };
 const bannerSrc = (name, w) => hashedImg("banners", `${name}-${w}`);
-// Aaple Sarkar / Maha e-Seva Kendra logo, as on the old site (tools/make-logo.mjs). `w` = CSS width in px.
+// Maha e-Seva Kendra logo (Aaple Sarkar part removed on request, 2026-12-10) (tools/make-logo.mjs). `w` = CSS width in px.
 const logoMeta = existsSync(join(SRC, "data/logo.json")) ? JSON.parse(readFileSync(join(SRC, "data/logo.json"), "utf8")) : null;
-const LOGO_ALT = () => T("Aaple Sarkar and Maha e-Seva Kendra logo", "आपले सरकार आणि महा ई-सेवा केंद्राचा लोगो");
+const LOGO_ALT = () => T("Maha e-Seva Kendra logo", "महा ई-सेवा केंद्राचा लोगो");
 const logoImg = ({ w, sizes = `${w}px`, cls = "logo", alt = LOGO_ALT() }) => {
   if (!logoMeta) { warnings.push("Logo missing: run node tools/make-logo.mjs"); return ""; }
   const h = Math.round((w * logoMeta.height) / logoMeta.width);
@@ -127,7 +127,7 @@ if (!site.urlConfirmed) warnings.push(`Domain ${site.url} is a placeholder (site
 if (!site.since) warnings.push("No opening year (site.json → since), so 'since …' and the years count are hidden.");
 branches.length && warnings.push("Branch offices are listed (site.json → branches): confirm each address before launch.");
 warnings.push("Terms of service page (/terms) is new: the owner should read it before launch.");
-logoMeta && !site.centreId && warnings.push("Header/footer show the Aaple Sarkar + Maha e-Seva Kendra logo: confirm the centre is authorised and add its Centre ID (site.json → centreId).");
+logoMeta && !site.centreId && warnings.push("Header/footer show the Maha e-Seva Kendra logo: confirm the centre is authorised and add its Centre ID (site.json → centreId).");
 [site.banners?.about].filter((x) => x?.review).forEach((x) => warnings.push(`Banner ${x.name}: ${x.review}`));
 site.stats?.items?.length && warnings.push(`Trust numbers (${site.stats.items.filter((i) => i.value !== "years").map((i) => i.value).join(", ")}): keep them in line with the centre's records and site.json → stats.asOf current.`);
 services.filter((s) => s.documentsNeedReview).forEach((s) => warnings.push(`Document list needs owner review: ${s.name}`));
