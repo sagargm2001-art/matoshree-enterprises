@@ -21,3 +21,6 @@ h2 span { display: block; font-size: 17px; font-weight: 500; color: var(--muted)
 .btn:focus-visible, a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 .foot { padding-bottom: 40px; color: var(--muted); font-size: 14px; }
 .foot a { color: var(--ink); }
+.round { max-width: 1120px; margin: 8px auto 14px; padding: 0 20px; font-size: 19px; color: var(--muted); font-weight: 600; }
+@media (min-width: 860px) { .grid-2 { grid-template-columns: repeat(2, 1fr); } }
+.card-d { --k: #1d1d1b; } .card-e { --k: #0f6b66; }

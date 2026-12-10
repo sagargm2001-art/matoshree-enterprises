@@ -380,3 +380,305 @@ The three can share one engine: `audiences.json`, the WhatsApp builder and the h
 - Do hospital families from the Parel hospitals walk in? (It would justify a "Medical income certificate / Ayushman" shortcut in the senior line.)
 - Real document lists for the 32 services flagged `documentsNeedReview`.
 - Native Marathi review of all WhatsApp templates.
+
+---
+
+## Round 2: show-what-we-have + trust
+
+Brief (Sagar, 2026-12-11): "Customers know exactly which documents/service they need. So 'interactive' must NOT mean asking what they want; it means SHOWING what we have in the easiest and most interactive way. Trust is important for this website." It still has to look modern and civic (without impersonating the government), and still has to win WhatsApp and call leads from every kind of visitor.
+D and E drop the questionnaire. **All 60 services are browsable from the first screen in ≤ 1 tap**, and trust is part of the hero, not a footer. Section 0's shared rules (no impersonation, facts only from data, hours rule, both numbers, WhatsApp mechanics, loans and Aadhaar wording) still apply.
+
+### R2.0 Shared engine (D and E use the same one; they differ in metaphor and interaction)
+
+**Catalogue data.** `catalogue.[hash].js` is generated at build time via `asset()` from `services.json` + `services.mr.json` + `site.categories` + `audiences.json`. It holds only `slug, name, nameMr, cat, keywords, summary, summaryMr, documents, documentsNeedReview, popular`, about 25 KB raw and about 7 KB gzip. It makes no requests at runtime.
+
+**Search** (`<input type="search">`, instant on every keystroke; 60 items take < 1 ms).
+- **Normalise the query and the data:**
+  - Apply NFC, lower-case the text and strip punctuation.
+  - In Devanagari, remove ZWJ/ZWNJ and the nukta, and treat ँ/ं as the same.
+  - In Latin transliteration, fold `aa→a, ee→i, oo→u, w→v, sh→s, ph→f, z→j`, and collapse doubled letters. "jaati", "jati" and "jathi" then all land on the `keywords` of the caste services.
+- **Rank results:**
+  1. The name starts with the query (100).
+  2. A word in `name` or `nameMr` starts with the query (80).
+  3. A word in `keywords` starts with the query (60).
+  4. The query appears inside `name` (40), then inside `keywords` (30), then inside `summary` (10).
+  5. Ties go to `popular`, then data order.
+  6. "pan" must return PAN Card first (critique C, fix 2).
+- **Script:** Devanagari input matches `nameMr` and `keywords`. Hindi typed in Devanagari mostly matches too (प्रमाणपत्र, दाखला).
+- **Announcements:** a polite live region says "7 services" / "७ सेवा", debounced 300 ms.
+- **No result:** never a dead end. It shows "Not in our list? Ask us on WhatsApp" with the query included in the message. Any run of 6 or more digits is stripped from the query first.
+
+**Filters.**
+- **Category:** the 7 categories in `site.categories`, each showing its real count (19 / 12 / 11 / 9 / 4 / 3 / 2).
+- **Audience:** the 6 groups in `audiences.json`. These are a grouping, not facts.
+- Filters combine with search using AND. "All 60" is always one tap away.
+
+**Service detail (opens in place, never a new page and never a modal).**
+- Name in EN and MR, plus `summary`.
+- **Documents:** the numbered `documents[]`, or, if `documentsNeedReview`, "We'll send you the exact list on WhatsApp" with a button.
+- **Fee:** "Fee: ask us. Official government fee + our service charge, told before we start." `fee` is null for all 60 services, so no number ever appears.
+- **Contact:** a primary pre-filled WhatsApp button (75064 64355), Call 75064 64355, and "Line busy? 99873 15856" (call + WhatsApp).
+- A link to the full page "All details →" (`svcPath(s)`, prefixed at build time).
+- The loan line and the "Aadhaar update help" wording from §0.
+
+**URL state.**
+- Search and filter changes use `replaceState`: `?q=…&cat=<key>&for=<aud>`.
+- Opening a detail uses `pushState` with `?s=<slug>&cat=…`. The Android back button then closes the detail instead of leaving the site, which matters because most visitors arrive from WhatsApp.
+- On load, the page reads `?s=` and opens that detail scrolled into view, so Sagar can share `…/?s=gumasta-license` in a traders' group.
+
+**Keyboard.**
+- `/` focuses search (except when typing in a field). ↓ in search moves to the first result. ↑ and ↓ move between results (roving tabindex).
+- Enter or Space opens a detail, and focus goes to its heading.
+- Esc closes the detail and returns focus to the row or tile that opened it.
+- Every control is a native `button`/`a`/`input` with `aria-expanded` and `aria-controls`.
+
+**No-JS fallback (server-rendered, identical in D and E).**
+- The full static list of all 60 services, grouped under the 7 category headings.
+- Each row has the name (EN + MR) linking to its service page, plus a `wa.me` link pre-filled with that service's message. The search input is removed from the DOM until JS runs.
+- The trust block is fully static: both numbers, the address, the directions link and the hours line are all in HTML.
+
+**Reduced motion:** nothing animates. Expanding is instant and scrolling uses `behavior:'auto'`.
+
+**Trust inventory (the same content in both; the form changes).**
+1. **Logo:** the Maha e-Seva Kendra logo from `logo.json` (as decided 2026-12-10). The *words* "Aaple Sarkar / Maha e-Seva" stay out of hero copy until the centre's authorisation is confirmed (critique, shared note).
+2. **Address:**
+   - The full `address` / `addressMr` and the landmark "Opposite Indian Cancer Society".
+   - "Get directions" uses the existing `directions` constant in `build.mjs` (`google.com/maps/dir/?api=1&destination=` + `mapsQuery`). It is a plain link; there is no embed and no request on load.
+3. **Numbers:** both, each with `tel:` and `wa.me`.
+4. **Hours:** the §0 rule. "Open now" appears only when `hours.confirmed`; otherwise "Hours are being confirmed. Please call before visiting."
+5. **Languages:** "We speak मराठी · हिंदी · English".
+6. **Process**, as 4 numbered steps:
+   1. Send photos on WhatsApp.
+   2. We check them free.
+   3. Visit once with the originals.
+   4. We follow up until it's done.
+7. **Fee rule:** "Official government fee + our service charge, told before we start." / "अधिकृत सरकारी शुल्क + आमचे सेवा शुल्क, काम सुरू करण्याआधी सांगतो."
+8. **Privacy:** "This website keeps nothing about you: no forms, no tracking cookies, and search runs on your phone. Your papers go only into your WhatsApp chat with us." This is true of the build. Also: **{{TODO owner: how long are document photos and copies kept?}}**. That line renders only once it is filled in.
+9. **Not a government office:** "Private facilitation centre, not a government office." It is visible without scrolling at 360.
+10. **Posters as proof:** `matoshree-certificates` and `fssai-food-licence` as small thumbnails (≤ 120 px tall), each linking to the full image, captioned "Our posters at the counter". **Never `aadhaar-services`** (it shows the State Emblem). ⚠ The posters print 99873 **15956** (certificates) and 70451 32313 (FSSAI). The caption therefore adds "Call or WhatsApp only the numbers above". Ask the designer for corrected files (open question).
+11. **Owner-supplied slots that render NOTHING while null:** no placeholder, no "coming soon", and no empty frame. Each one only adds a build warning.
+    - `site.shopPhoto`: a new key, the shop front and board.
+    - `site.centreId`: shown as "Centre ID …".
+    - `site.since`: shown as "Serving Parel since …".
+    - `site.googleReviewUrl`: shown as "Read our Google reviews". While null, **no** reviews link at all; the Maps search fallback that `reviewUrl` uses elsewhere is not shown in the hero.
+
+**WhatsApp templates.** These go to 917506464355; the 99873 15856 link carries the same text. The `{name-optional}` line follows §0.
+
+| trigger | EN | MR |
+|---|---|---|
+| detail: primary | `Hello Matoshree Enterprises, I need help with {service}. Please check my documents for free. I'll send photos here.` | `नमस्कार मातोश्री एंटरप्रायझेस, मला {serviceMr} साठी मदत हवी आहे. कृपया माझी कागदपत्रे मोफत तपासा. फोटो इथेच पाठवत आहे.` |
+| detail: list on WhatsApp | `Hello Matoshree Enterprises, please send me the document list for {service}.` | `नमस्कार, कृपया {serviceMr} साठी लागणाऱ्या कागदपत्रांची यादी पाठवा.` |
+| detail: ask fee | `Hello Matoshree Enterprises, what is the total fee (government fee + your service charge) for {service}?` | `नमस्कार, {serviceMr} साठी एकूण शुल्क (सरकारी शुल्क + सेवा शुल्क) किती?` |
+| loan service | the primary text + ` I understand you help with documents only, not loan approval.` | the primary text + ` तुम्ही फक्त कागदपत्रांसाठी मदत करता, कर्ज मंजूर करत नाही हे मला माहीत आहे.` |
+| search: no result | `Hello Matoshree Enterprises, do you help with "{query}"?` | `नमस्कार, तुम्ही "{query}" साठी मदत करता का?` |
+| trust block (generic) | `Hello Matoshree Enterprises, I'd like a free document check.` | `नमस्कार, मला कागदपत्रांची मोफत तपासणी हवी आहे.` |
+
+Analytics stays on the existing privacy-friendly hook only: `lead_wa {service, from:'detail'|'search-empty'|'trust', lang}` and `search_empty {len}`. The query text is never logged.
+
+---
+
+## Direction D: Service board / सेवा फलक
+**Idea:** the Mumbai indicator board × the neighbourhood counter.
+- Everyone in Parel reads a dot-matrix indicator board every day ([on Mumbai's signboards](https://medium.com/@anish610/improving-mumbai-local-train-signboards-making-signboards-more-passenger-friendly-433bde9a8ba9)). Here the catalogue *is* that board: all 60 services as amber rows on black, filtered live as you type.
+- Picking a row opens it in the "counter window" beside the board.
+- No railway marks, codes or logos, no "Token" metaphor (that was Sunrise), no clock.
+
+**Mood:** legible, live, dense, dependable.
+
+**Type** (2 families, measured on the files in `fonts/`)
+- **Display and all board text:** **Khand Medium**, Latin + Devanagari (14.5 + 85.1 KB). Its condensed, square shapes fit long names such as "IGR Services (Registration & Stamp Duty)" on one board line, the way a signboard does.
+- **Body and UI (Latin):** **Mukta Regular** (18.9 KB). Devanagari body text (summaries on `/mr/`) uses the system face (`"Noto Sans Devanagari", "Nirmala UI"`; Android ships Noto).
+- **Total 118.5 KB, ≤ 120.** No bold weights are loaded; emphasis comes from Khand and from colour.
+- Fallback: `"Arial Narrow", "Noto Sans Devanagari", system-ui, sans-serif`, with a `size-adjust` fallback for Khand.
+
+**Palette: indicator-black + signal-amber** (WCAG 2.x)
+
+| role | hex | AA pairs |
+|---|---|---|
+| board | `#121518` | amber on it 10.2 · `#F7F7F4` on it 17.1 |
+| board row (hover / open) | `#1E2328` | amber on it 8.8 · dim on it 7.2 |
+| signal amber (service names, primary CTA fill) | `#FFB23E` | board ink on amber 10.2. **Never text on light** (1.7) |
+| dim (Marathi line, counts, category captions on board) | `#A7B0B8` | on board 8.3 |
+| concrete ground + sheet (counter window, trust) | `#E6E8E6` / `#F7F7F4` | ink `#121518` 14.9 / 17.1 · muted `#4A5258` 6.5 / 7.4 |
+
+Amber has one job: "this is a service you can pick". The WhatsApp CTA is amber with board-ink text and the WhatsApp glyph. Call is an outline button in the same colour pair.
+
+**Layout at 360**
+```
+[logo-mark  Matoshree Enterprises        EN/मराठी  A+]
+Private facilitation centre, not a government office.   ← muted, 1 line
+┌ TICKET (concrete) ─────────────────────────────────┐
+│ Opp. Indian Cancer Society, Jerbai Wadia Rd, Parel  │
+│ [Get directions ↗]   Hours being confirmed: call    │
+│ [WhatsApp 75064 64355] [Call]  · busy? 99873 15856  │
+└─────────────────────────────────────────────────────┘
+═ BOARD (black, full-bleed) ═════════════════════════
+ SERVICES  60          [ type: caste, gumasta, पॅन… ]
+ [All 60][Certificates 11][Property 19][Business 12]→  ← tabs scroll sideways
+ For: [Student][Senior][Shop][Property][Loan][ID]     ← second row, dim
+ ── CERTIFICATES · प्रमाणपत्रे ── 11 ──────────────
+ CASTE CERTIFICATE                       7 papers ›
+ जात प्रमाणपत्र
+ NON-CREAMY LAYER                        6 papers ›
+ …   (open row expands under itself: the detail spec)
+```
+- Rows are ≥ 52 px tall, with the name in amber Khand and the Marathi line in dim.
+- The right column shows "7 papers" or "list on WhatsApp".
+- The board header (`SERVICES 60` + search) sticks under the slim bar while you scroll the board.
+- After the board comes the full trust block as the "counter window": the process, fee rule, languages, privacy, posters and the slots.
+
+**Layout at 768**
+- The ticket becomes one row of 3 columns: address + directions | hours + languages | both numbers.
+- The board flows its rows in 2 columns with full-width category rules. The tabs fit on two lines without scrolling.
+- An open row expands to span both columns.
+
+**Layout at 1440** (12 columns, max 80rem)
+```
+[bar]  notice ··················································· [EN/मराठी]
+┌ BOARD  cols 1–8 ───────────────────────────┐┌ COUNTER WINDOW  cols 9–12 ┐
+│ SERVICES 60   [search……………………]  For:[…]    ││ (logo)  Matoshree Ent.    │
+│ [All][Cert 11][Citizen 9][Biz 12][Loan 4]…  ││ private centre, not govt  │
+│ CERTIFICATES 11 │ PROPERTY & LEGAL 19 │ …   ││ Opp. Indian Cancer Soc.   │
+│ Caste cert.  7› │ Leave & licence  ›  │     ││ [Get directions ↗]        │
+│ …3 flowed columns, 32px rows, ~23 lines     ││ hours line · languages    │
+│   each, all 60 in view at 900px …           ││ [WhatsApp] [Call] busy? … │
+└─────────────────────────────────────────────┘│ 1 Send photos 2 Free check│
+                                               │ 3 Visit once 4 Follow-up  │
+                                               │ Fee rule · privacy        │
+                                               │ [poster][poster] captions │
+                                               └───────────────────────────┘
+```
+- **Idle:** the window *is* the trust block.
+- **Row picked:** the detail takes the top of the window, with name, summary, papers, fee "Ask us" and the CTAs. Trust collapses to a 3-line footer inside the window (address + directions, hours, both numbers), so trust never leaves the screen.
+- The open row on the board turns inverse (amber fill, board ink) to show what is "at the counter".
+
+**Interaction**
+- **Search:** filters the board in place. Non-matching rows are removed, category rules with 0 matches are hidden, and the header count updates ("SERVICES 7").
+- **Ranking when searching:** while a query is active the board drops its grouping and shows one ranked list, with the category as a dim suffix. Grouping returns when the query is cleared.
+- **Tabs and filters:** category tabs use `aria-pressed` buttons (with `cat=` in the URL); the audience row uses `for=`.
+- **Detail:** at ≤ 1023 px the detail is a disclosure under its row (`aria-expanded`); at ≥ 1024 it fills the counter window.
+- **Motion with a job:**
+  - When the count changes, its digits flip once (150 ms, a split-flap nod).
+  - The opened row slides its amber fill in from the left (180 ms).
+  - Nothing moves on its own.
+  - Reduced motion: none of the above.
+
+**Why not slop, and not Sunrise / Polish / A / B / C:**
+- There are no cards, tiles or hero image. The whole hero is one dense, readable list of what the shop actually does, which is what Sagar asked for.
+- The dark board and amber come from a Parel street object, not a trend. It is the only dark hero in the set.
+- Sunrise is cream/saffron with a sun wheel and token; Polish is a blue/saffron/green portal with a certificate fan; A is grey coloured lines; B is a violet form; C is a photocopy sheet. None of them is a live list on black.
+- Blurred, it still reads as "a board of services at a counter".
+
+**Fingerprint:** `{"font_pair":["Khand","Mukta"],"palette_family":"indicator-black+signal-amber","hero_layout":"hero-counter-board-catalogue","section_order":["hero-counter-board-catalogue","counter-window-trust","visit-hours-map","posters-proof","faq","notice-private"]}`. Result: **unique** (the registry is empty). Similarity: 0.23 to A, B and C (one shared face + FAQ/visit sections), 0.05 to E.
+
+---
+
+## Direction E: Seva directory with thumb index / सेवा सूची
+**Idea:** a Marathi dictionary's thumb index × the shop's visiting card.
+- The 7 categories are big tiles, each led by its Devanagari initial (प्र · ना · व्य · क · मा · ओ · वि), like the letter tabs cut into the edge of a शब्दकोश.
+- Search is the first thing on the page. A tile expands in place into its service list.
+- A sticky **trust rail**, set like the visiting card the owner hands across the counter, stays beside (desktop) or below (mobile) everything you browse.
+
+**Mood:** bilingual, orderly, warm-civic, findable.
+
+**Type** (2 families, script-split through `unicode-range`)
+- **Devanagari, everywhere:** **Tiro Devanagari Marathi** Regular (95.6 KB). It is designed for Marathi, so every Marathi name reads like a well-printed Marathi directory, and the big tile initials are set in it.
+- **Latin, everywhere:** **Hind Medium** (16.5 KB), plain and legible at small sizes.
+- **Total 112.1 KB.** The two scripts are deliberately different (serif Marathi, sans English), so on bilingual rows the eye can pick its language instantly.
+- Fallback: `"Noto Serif Devanagari", "Kokila", serif` / `"Noto Sans", system-ui, sans-serif`, with Devanagari line-height 1.6.
+
+**Palette: limewash grey + Maha red + teal ink** (the red is taken from the "महा" in the centre's own logo, so the screen matches the board and posters customers see at the shop)
+
+| role | hex | AA pairs |
+|---|---|---|
+| limewash ground | `#EEF1EC` | ink 14.5 · muted `#4B5752` 6.6 |
+| sheet (tiles, rail) | `#FFFFFF` | ink `#17211E` 16.5 · muted 7.5 |
+| Maha red (tile initials, counts, focus, open-tile rule) | `#B8141B` | on sheet 6.7 · white on it 6.7 · on ground 5.8 |
+| red tint (open tile, selected row) | `#FBE9E7` | ink 14.1 · red 5.7 |
+| teal ink (WhatsApp + links) | `#0D5E54` | white on it 7.6 · on sheet 7.6 · on ground 6.7 |
+
+Rules are `#7C8A84` (3.6 against the sheet, non-text). There is no saffron/green swoosh outside the logo itself, and no tricolour.
+
+**Layout at 360**
+```
+[logo  Matoshree Enterprises                 EN/मराठी A+]
+Private facilitation centre, not a government office.
+60 services. Find yours.  / ६० सेवा. तुमची शोधा.        ← H1, Hind 32 / Tiro
+[ 🔍 caste, gumasta, rent agreement, पॅन, jaat… ]       ← 56px, autofocus off
+For: [Student][Senior][Shop][Property][Loan][ID]  →
+┌───────────┬───────────┐
+│ प्र    11 │ मा     19 │   ← 7 tiles, 2-col, 104px; the 7th full width
+│Certificates│Property & │     plus an 8th: "Not listed? Ask us" (teal)
+│प्रमाणपत्रे │legal …    │
+└───────────┴───────────┘
+ (tap ना → tile spans full width, lists its 9 services; tap a service →
+  the detail opens under it)
+── VISITING CARD (trust rail, full width) ──
+[sticky bottom bar 56px: ● Hours being confirmed · [Directions] [Call] [WhatsApp]]
+```
+- Typing replaces the tiles with a ranked results list (name EN + MR, category initial on the left). Clearing the search brings the tiles back.
+- The visiting card follows the tiles at about y 900.
+
+**Layout at 768**
+- Tiles in 4 columns (2 rows).
+- The visiting card sits in 2 columns under the tiles (left: logo, address, directions, hours; right: numbers, languages, process, fee, privacy, posters).
+- The sticky bottom bar stays.
+
+**Layout at 1440** (12 columns)
+```
+[bar] notice
+┌ DIRECTORY cols 1–8 ──────────────────────────┐ ┌ RAIL cols 9–12 (sticky top:1rem) ┐
+│ 60 services. Find yours.                      │ │ (logo) Matoshree Enterprises      │
+│ [search……………………………………]  For:[…]              │ │ Private facilitation centre,      │
+│ ┌प्र 11┐┌ना 9┐┌व्य 12┐┌क 4┐                     │ │ not a government office           │
+│ └──────┘└────┘└──────┘└───┘                    │ │ Shop 5, Parijat CHS, Jerbai Wadia │
+│ ┌मा 19┐┌ओ 3┐┌वि 2┐┌Ask us┐                      │ │ Rd, Bhoiwada, Parel 400012        │
+│ (open tile spans 8 cols:                      │ │ Opp. Indian Cancer Society [Dir ↗]│
+│   service list left | detail right)           │ │ hours line · मराठी हिंदी English  │
+│ thumb index ▐प्र▐ना▐व्य▐क▐मा▐ओ▐वि on the left │ │ 75064 64355 [WA][Call]            │
+│ edge while an open list scrolls               │ │ 99873 15856 [WA][Call]            │
+└───────────────────────────────────────────────┘ │ ① photos ② free check ③ visit ④ … │
+                                                  │ Fee rule · Privacy                │
+                                                  │ [poster][poster]                  │
+                                                  │ (slots: photo/ID/since/reviews)   │
+                                                  └───────────────────────────────────┘
+```
+- The 8 tiles are deliberately unequal: width follows the category's count, so Property (19) is widest. This avoids an equal card grid.
+- Detail inside an open tile: the list on the left, the detail on the right, with a red tint on the selected row.
+
+**Interaction**
+- **Search-first:** typing switches the directory to a ranked results list. Each result opens its detail inline, and `?q=` keeps the query in the URL.
+- **Tiles:** each tile is a `button[aria-expanded]` that controls its list panel, and only one is open at a time. Expanding scrolls the tile to the top below 768. `cat=` is in the URL.
+- **Thumb index (≥ 1024):** a vertical strip of 7 Devanagari initials that jumps between open categories. It is a set of `a` links with `aria-label` in EN/MR.
+- **Detail:** a disclosure inside the list, following the R2.0 detail spec. `?s=` opens the right tile and the right row.
+- **Motion with a job:**
+  - The opening tile grows to full width using FLIP (200 ms), so the eye keeps its place.
+  - The detail's height eases (160 ms).
+  - Nothing else moves.
+  - Reduced motion: instant.
+
+**Why not slop, and not Sunrise / Polish / A / B / C:**
+- The tiles have a job and a typographic mark, not icons: Devanagari initials from the trade's bilingual reality, with sizes that follow the data.
+- The trust rail is a real object (the owner's visiting card), not a "Why choose us" 3-card row.
+- Red is the centre's own logo colour, not a brand-template accent.
+- Polish also opens with search, but over a blue/saffron/green portal with a certificate fan; E has no blue, no saffron, no fan, and its search sits on a thumb-indexed directory.
+- A grouped people into coloured lines and C built a checklist; E simply shows the whole catalogue, the way a directory does.
+
+**Fingerprint:** `{"font_pair":["Tiro Devanagari Marathi","Hind"],"palette_family":"limewash-grey+maha-red+teal-ink","hero_layout":"hero-thumb-index-directory-trust-rail","section_order":["hero-thumb-index-directory-trust-rail","how-we-work-4-steps","posters-proof","visit-hours-map","faq","notice-private"]}`. Result: **unique**. Similarity: 0.23 to B and C, 0.03 to A, 0.05 to D.
+
+### D vs E (quick view)
+| | D · Service board | E · Seva directory |
+|---|---|---|
+| Metaphor | street indicator board + counter window | dictionary thumb index + visiting card |
+| First screen at 360 | trust ticket, then a dense black board of all 60 (grouped) | H1 + search, then 7 initial-letter tiles, with the trust bar sticky at the bottom |
+| Browsing | filter rows in place; tabs = categories | search replaces the tiles; tiles expand into lists |
+| Detail | under the row (mobile) / counter window (desktop) | inside the open tile (list on the left, detail on the right) |
+| Trust placement | ticket above the board + the counter window | sticky visiting-card rail + bottom bar |
+| Type / fonts | Khand + Mukta, 118.5 KB | Tiro Devanagari Marathi (Deva) + Hind (Latin), 112.1 KB |
+| Palette | indicator black + signal amber | limewash + Maha red + teal |
+
+### Round 2 open questions
+- **Posters:** ask the designer for corrected files. They print 99873 15956 (certificates) and 70451 32313 (FSSAI), and the FSSAI poster uses a stock model and the FSSAI logo. Until then, keep them small, add the caption, and use certificates as the primary poster.
+- **Shop-front photo:** add the `site.shopPhoto` key. How long do they keep document photos and copies (for the privacy line)?
+- **Owner-supplied facts:** centre ID, opening year and the Google review link. Each fills one empty slot.
+- **"We follow up until it's done":** confirm the owner commits to this wording.
