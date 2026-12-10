@@ -80,3 +80,4 @@ Or drop `aspect-ratio` and keep `min-height:260px`.
 - D3: `.tk-link` and the no-JS `.arc-link` are ≥44px; top-bar links are 44px.
 - D4: the WhatsApp icon on "Get it done" is back at ≤859px; the button stays on one line at 360px.
 - D5: `.crumbs ol{align-items:center}`.
+- D4 revised: WhatsApp icon on 'Get it done' stays hidden ≤859px (as in the concept); with it, 'Checklist' overflowed the token at 360px.

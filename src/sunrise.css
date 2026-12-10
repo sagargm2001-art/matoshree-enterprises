@@ -249,4 +249,4 @@
 .sun .tk-name{text-transform:none;letter-spacing:0}
 @media (max-width:859px){.sun .arc-link{white-space:normal}}
 .sun .btn i{flex:0 1 auto;min-width:0}
-@media (max-width:859px){.sun .arc-link{text-align:center}}
+@media (max-width:859px){.sun .arc-link{text-align:center}.sun .tk-acts .btn i{display:none}}
