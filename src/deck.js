@@ -36,7 +36,7 @@
     f.setAttribute("role", "button");
     f.setAttribute("aria-expanded", "false");
     f.setAttribute("aria-controls", b.id);
-    f.setAttribute("aria-label", `${li.dataset.name}, ${li.dataset.docs} documents. Show the document list`);
+    f.setAttribute("aria-label", li.dataset.label || `${li.dataset.name}, ${li.dataset.docs} documents. Show the document list`);
     f.tabIndex = -1;
     li.setAttribute("aria-hidden", "true");
   });

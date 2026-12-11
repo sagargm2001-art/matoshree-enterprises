@@ -13,9 +13,12 @@
     "stats: none yet. Add figures only from the centre's own records (see README)"
   ],
   "name": "Matoshree Enterprises",
+  "nameMr": "मातोश्री एंटरप्रायझेस",
   "shortName": "Matoshree",
+  "shortNameMr": "मातोश्री",
   "monogram": "ME",
   "descriptor": "Aaple Sarkar Seva Kendra, Parel",
+  "descriptorMr": "आपले सरकार सेवा केंद्र, परळ",
   "url": "https://matoshreeenterprises.in",
   "urlConfirmed": false,
   "phoneDisplay": "75064 64355",
@@ -40,6 +43,13 @@
     "postalCode": "400012",
     "country": "IN"
   },
+  "addressMr": {
+    "line1": "दुकान क्र. 5, इमारत क्र. 5, पारिजात को-ऑप. हौसिंग सोसायटी",
+    "line2": "जेरबाई वाडिया रोड, निसर्ग सोसायटी, भोईवाडा",
+    "locality": "परळ",
+    "city": "मुंबई",
+    "landmark": "इंडियन कॅन्सर सोसायटीसमोर"
+  },
   "landmark": "Opposite Indian Cancer Society",
   "areasServed": [
     "Parel",
@@ -49,6 +59,15 @@
     "Sewri",
     "Dadar",
     "Mumbai"
+  ],
+  "areasServedMr": [
+    "परळ",
+    "भोईवाडा",
+    "लालबाग",
+    "नायगाव",
+    "शिवडी",
+    "दादर",
+    "मुंबई"
   ],
   "geo": null,
   "mapsQuery": "Matoshree Enterprises, Parijat CHS, Jerbai Wadia Road, Bhoiwada, Parel, Mumbai 400012",
@@ -150,7 +169,9 @@
     "about": {
       "name": "matoshree-certificates",
       "alt": "Matoshree Enterprises poster: income, domicile, caste, caste validity, non-creamy layer, EWS and gap certificates for college admission and MahaDBT scholarships, with guidance for students and parents. Shop No. 5, Parijat SRA CHS, Jerbai Wadia Road, Parel, Bhoiwada, Mumbai 400012.",
-      "caption": "Certificates for college admission and scholarships"
+      "caption": "Certificates for college admission and scholarships",
+      "altMr": "मातोश्री एंटरप्रायझेसचे पोस्टर: महाविद्यालयीन प्रवेश व MahaDBT शिष्यवृत्तीसाठी उत्पन्न, अधिवास, जात, जात वैधता, नॉन-क्रिमीलेयर, EWS आणि गॅप प्रमाणपत्रे, विद्यार्थी व पालकांसाठी मार्गदर्शन. दुकान क्र. 5, पारिजात SRA सोसायटी, जेरबाई वाडिया रोड, परळ, भोईवाडा, मुंबई 400012.",
+      "captionMr": "महाविद्यालयीन प्रवेश व शिष्यवृत्तीसाठी प्रमाणपत्रे"
     }
   }
 }

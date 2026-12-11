@@ -26,7 +26,20 @@ for (const f of files) {
   if (rel !== "404.html" && !h.includes(`<link rel="canonical" href="${SITE_URL}`)) err("missing canonical");
   const h1 = (h.match(/<h1[\s>]/g) || []).length; if (h1 !== 1) err(`${h1} <h1> elements`);
   if (/ style="/.test(h.replace(/<svg class="sprite"[^>]*>/, ""))) err("inline style attribute (blocked by CSP)");
-  if (!/<html lang="en-IN">/.test(h)) err("missing lang");
+  // Language: every page is built in English (/…) and Marathi (/mr/…): the right <html lang>, hreflang alternates, a switch link
+  const isMr = rel === "mr.html" || rel.startsWith("mr/");
+  if (!h.includes(`<html lang="${isMr ? "mr-IN" : "en-IN"}">`)) err(`missing lang (expected ${isMr ? "mr-IN" : "en-IN"})`);
+  if (rel !== "404.html") {
+    const alt = (code) => (h.match(new RegExp(`<link rel="alternate" hreflang="${code}" href="([^"]+)"`)) || [])[1];
+    for (const code of ["en-IN", "mr-IN", "x-default"]) if (!alt(code)) err(`missing hreflang ${code}`);
+    if (alt("x-default") && alt("x-default") !== alt("en-IN")) err("x-default is not the English URL");
+    if (alt("mr-IN") && !alt("mr-IN").startsWith(SITE_URL + "/mr")) err("hreflang mr-IN does not point to /mr");
+    if (!new RegExp(`og:locale" content="${isMr ? "mr_IN" : "en_IN"}"`).test(h)) err("wrong og:locale");
+    const own = h.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+    if (own && own !== alt(isMr ? "mr-IN" : "en-IN")) err("canonical differs from this page's own hreflang URL");
+  }
+  if (!/<nav class="(lang|sh-lang)" aria-label="[^"]+">[\s\S]*?<a href="[^"]+" lang="(en|mr)" hreflang="(en|mr)-IN"/.test(h)) err("missing language switch link");
+  if (isMr && !/[\u0900-\u097F]/.test(strip((h.match(/<h1[\s>][\s\S]*?<\/h1>/) || [""])[0]))) err("Marathi page with a non-Devanagari <h1>");
   if (!/<main id="main">/.test(h)) err("missing <main>");
   if (/maximum-scale|user-scalable=no/.test(h)) err("zoom disabled");
   for (const m of h.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)) if (!strip(m[2]) && !/aria-label="/.test(m[1])) err(`link without text: ${m[1].slice(0, 60)}`);
@@ -65,6 +78,15 @@ for (const [mode, list] of Object.entries(pairs)) for (const [name, fg, bg] of l
   if (r < 4.5) errors.push(`contrast ${mode} ${name}: ${r.toFixed(2)}:1 (< 4.5)`);
   else notes.push(`contrast ${mode.padEnd(7)} ${name.padEnd(30)} ${r.toFixed(2)}:1`);
 }
+
+// Sitemap: every page in both languages, each with hreflang alternates
+const sm = readFileSync(join(DIST, "sitemap.xml"), "utf8");
+const locs = [...sm.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+const enLocs = locs.filter((u) => !u.startsWith(SITE_URL + "/mr")), mrLocs = locs.filter((u) => u.startsWith(SITE_URL + "/mr"));
+if (enLocs.length !== mrLocs.length) errors.push(`sitemap: ${enLocs.length} English URLs but ${mrLocs.length} Marathi ones`);
+if (!sm.includes('hreflang="x-default"')) errors.push("sitemap: no x-default alternates");
+const have = new Set(files.map((f) => relative(DIST, f).replace(/\\/g, "/")));
+for (const u of mrLocs) { const p = u.slice(SITE_URL.length) || "/"; const f = p === "/mr" ? "mr.html" : p.slice(1) + ".html"; if (!have.has(f)) errors.push(`sitemap: ${u} has no file ${f}`); }
 
 console.log(`Checked ${files.length} pages. Largest page ${(maxGz / 1024).toFixed(1)} KB gzipped (HTML incl. inline CSS).`);
 console.log(notes.join("\n"));
