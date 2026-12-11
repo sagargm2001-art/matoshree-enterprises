@@ -1,0 +1,24 @@
+// Cloudflare Workers config. Cloudflare first runs the build (Worker → Settings → Build → Build command:
+// node build.mjs && node tools/check.mjs), then `npx wrangler deploy` uploads dist/ and worker/index.js.
+// Every request that matches a file in dist/ is served straight from the asset store (no Worker code runs), with
+// _headers (CSP, HSTS, caching) and _redirects applied as they are. Page navigations to unknown URLs get dist/404.html
+// directly too (compatibility_date is after 2025-04-01). Only fetch() calls to URLs with no file reach the Worker:
+// that is the hidden visit counter, /api/hit and /api/visits (worker/index.js).
+{
+  "name": "matoshree-enterprises", // must match the Worker's name in the Cloudflare dashboard
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS", // the Worker hands anything that is not /api/… back to the asset store (→ 404 page)
+    "html_handling": "auto-trailing-slash", // /about serves about.html
+    "not_found_handling": "404-page" // unknown URLs get dist/404.html with status 404
+  },
+  // The visit counter's numbers: one Durable Object with SQLite storage (the only kind on the Workers Free plan).
+  // The migration below creates the class on the first deploy; never edit or remove it, only add new ones.
+  "durable_objects": {
+    "bindings": [{ "name": "VISITS", "class_name": "VisitCounter" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["VisitCounter"] }],
+  "workers_dev": true // keep the <name>.<account>.workers.dev test address on
+}

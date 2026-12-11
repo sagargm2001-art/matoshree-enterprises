@@ -351,6 +351,51 @@
     stats.forEach((el) => io.observe(el));
   }
 
+  /* ---------- hidden visit counter (worker/index.js) ----------
+     Every device is counted once per India day. Tapping the footer's © line twice quickly shows the numbers under it,
+     and they then stay on that device (which stops counting itself); twice again hides them. #visits also shows them. */
+  const vLine = $("[data-visits]");
+  if (vLine) {
+    const istDay = () => new Date(Date.now() + 5.5 * 36e5).toISOString().slice(0, 10);
+    const owner = () => store.get("tje-visits") === "1";
+    let box = null;
+    const n = (x) => new Intl.NumberFormat("en-IN").format(x);
+    const show = () => {
+      if (!box) { box = document.createElement("p"); box.className = "visits"; box.setAttribute("role", "status"); vLine.after(box); }
+      box.textContent = "Visitors: loading…";
+      fetch("/api/visits", { cache: "no-store" }).then((r) => (r.ok ? r.json() : Promise.reject())).then((v) => {
+        const since = v.since ? new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(v.since)).replace(/ /g, " ") : ""; // the date never breaks over two lines
+        box.textContent = `Visitors: ${n(v.total)} in all · ${n(v.today)} today · ${n(v.yesterday)} yesterday${since ? ` · counting since ${since}` : ""}`;
+      }).catch(() => { box.textContent = "Visit counter not available right now."; });
+    };
+    const hide = () => { if (box) { box.remove(); box = null; } };
+    const fromHash = () => {
+      if (location.hash !== "#visits") return false;
+      store.set("tje-visits", "1");
+      history.replaceState(null, "", location.pathname + location.search);
+      return true;
+    };
+    fromHash(); // before counting, so opening #visits on a new device never counts it
+    if (!owner() && store.get("tje-v") !== istDay() && !navigator.webdriver) {
+      let id = store.get("tje-vid");
+      if (!id) { id = Array.from(crypto.getRandomValues(new Uint8Array(12)), (b) => b.toString(16).padStart(2, "0")).join(""); store.set("tje-vid", id); }
+      const day = istDay();
+      setTimeout(() => fetch("/api/hit", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id }), keepalive: true })
+        .then((r) => r.ok && store.set("tje-v", day)).catch(() => {}), 1500);
+    }
+    if (owner()) show();
+    window.addEventListener("hashchange", () => fromHash() && show());
+    let last = 0;
+    vLine.addEventListener("click", () => {
+      const now = Date.now();
+      if (now - last > 500) { last = now; return; }
+      last = 0;
+      const sel = window.getSelection && window.getSelection();
+      if (sel) sel.removeAllRanges(); // a double click selects a word on computers
+      if (owner()) { store.set("tje-visits", "0"); hide(); } else { store.set("tje-visits", "1"); show(); }
+    });
+  }
+
   /* ---------- map facade (no Google requests until asked) ---------- */
   $$("[data-map]").forEach((btn) => btn.addEventListener("click", () => {
     const box = btn.closest(".map");

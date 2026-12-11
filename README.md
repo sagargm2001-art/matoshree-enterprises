@@ -5,7 +5,7 @@ A static, multi-page website for Matoshree Enterprises, an Aaple Sarkar Seva Ken
 ```
 npm run build     # node build.mjs        → dist/
 npm run check     # node tools/check.mjs  → SEO / a11y / contrast checks on dist/
-npm run preview   # node serve.mjs 4321   → http://localhost:4321 (behaves like Cloudflare Pages)
+npm run preview   # node serve.mjs 4321   → http://localhost:4321 (behaves like Cloudflare, visit counter included)
 npm run logo      # node tools/make-logo.mjs → src/brand/logo-original.png → header/footer WebP, trimmed PNG, "e" mark (needs Chrome/Edge)
 npm run images    # node tools/make-images.mjs → og.png, icons, favicon.ico from the logo (needs Chrome/Edge)
 npm run banners   # node tools/make-banners.mjs → src/banners-src/* → responsive WebP (needs Chrome/Edge)
@@ -30,6 +30,7 @@ npm run banners   # node tools/make-banners.mjs → src/banners-src/* → respon
   - An "Open now / closes 9 pm" status, worked out in India time, with today highlighted in the hours table.
   - An enquiry form that opens WhatsApp with the message already written.
   - Floating Call and WhatsApp buttons, bottom right. On service pages the WhatsApp message names the service. On phones they slide away while someone is typing in a form.
+  - A **hidden visit counter**: tap the © line at the bottom of any page twice quickly (see section 3).
   - A larger-text toggle. Cards slide in gently on scroll; they only move and never fade, so text contrast always stays full.
   - **Trust numbers band (off).** `site.json → stats` can show figures such as certificates issued, counting up on scroll (home and About). It is empty until the owner gives figures from the centre's own records; overstated figures are a consumer-protection risk.
 - **Security and speed:** `_headers` sets a strict CSP (hash-pinned styles, `script-src 'self'`, Trusted Types), HSTS, XFO, COOP, nosniff and Permissions-Policy. System fonts and inline SVG icons, one small deferred script, CSS inlined, images cached for a year under hashed names. The Google map loads only when someone taps "Show map here".
@@ -53,16 +54,28 @@ npm run banners   # node tools/make-banners.mjs → src/banners-src/* → respon
 - [ ] **Domain email** (for example on Zoho Mail's free plan) once the domain is registered. Then set `email`.
 - [ ] Real photos of the shop front and counter (optional). Add them as WebP files under 100 KB each, with `width`/`height` set.
 
-## 3. Deploy (Cloudflare Pages, free)
+## 3. Deploy (Cloudflare Workers, free)
+
+The site runs as a Cloudflare **Worker** with static assets, named `matoshree-enterprises`. Its only code is the hidden visit counter (`worker/index.js`, see below); every page and file is served straight from `dist/`. `wrangler.jsonc` tells Cloudflare to serve `dist/`, to give unknown URLs `404.html`, and to serve `/about` from `about.html`. `_headers` (CSP, HSTS) and `_redirects` in `dist/` apply as they are. (Cloudflare Pages and Netlify can still serve `dist/`, but without the counter: it needs the Worker's Durable Object.)
 
 1. Register the domain in the owner's name.
-2. Cloudflare Pages → Create project → upload `dist/` (or connect a Git repo with build command `node build.mjs` and output directory `dist`). `_headers` and `_redirects` are picked up automatically, and Netlify reads the same files.
-3. Test on `*.pages.dev`: every Call and WhatsApp link on a real phone, the form, and the checklist share.
+2. Cloudflare → Workers & Pages → Create → Import a repository → this repo. Build settings: build command `node build.mjs && node tools/check.mjs`; deploy command `npx wrangler deploy`; root directory `/`; build variable `NODE_VERSION` = `22`. If the checks fail, the deploy stops and the live site stays as it was.
+3. Test on `matoshree-enterprises.<account>.workers.dev`: every Call and WhatsApp link on a real phone, the form, and the checklist share.
 4. Add a custom domain: the apex, plus a redirect from `www` to the apex (Cloudflare redirect rule).
 5. Search Console: verify through DNS, submit `https://<domain>/sitemap.xml`. Add the website link to the Google Business Profile.
 6. Run PageSpeed Insights on the live URL (mobile and desktop).
 
-**Shareable preview (GitHub Pages):** every push to `main` runs `.github/workflows/pages.yml`. It builds and checks the site, then builds a preview with `PAGES_URL=https://<owner>.github.io/<repo>` and publishes it to the `gh-pages` branch. In that build all links carry the `/<repo>/` prefix, WhatsApp previews point at the preview, and every page is `noindex`. GitHub Pages ignores `_headers` and `_redirects`, so the CSP and security headers only apply on Cloudflare Pages or Netlify.
+### Hidden visit counter
+
+Every page counts the visitor once per device per India day (midnight to midnight IST). Crawlers and link-preview bots are not counted. Nobody sees the numbers until they **tap or click the © line at the very bottom of any page twice quickly**: a line then appears under it, for example *Visitors: 1,234 in all · 23 today · 31 yesterday · counting since 11 Dec 2026*. It stays on that phone or computer (and that device stops counting itself); tap the © line twice again to hide it. Opening any page with `#visits` at the end of the address shows it too.
+
+- How it works: `src/app.js` sends one `POST /api/hit` a day; `worker/index.js` keeps the totals in a Durable Object (SQLite storage, Workers Free plan: 100,000 requests a day, far more than this site needs). `GET /api/visits` returns the numbers as JSON.
+- Privacy: no cookies and no personal data. Each day the server tells visitors apart by a hash of IP + browser + a random number the browser keeps, mixed with a random key that is deleted, together with all that day's hashes, when the next day starts. One IP address can add at most 40 new visitors a day, so nobody can inflate the count much. The privacy policy says this in plain words.
+- Locally, `node serve.mjs` runs the same Worker code with the numbers in memory (they reset when the server stops).
+- The GitHub Pages preview has no Worker, so there the © line does nothing and nothing is counted.
+- Never edit or remove the `migrations` entry in `wrangler.jsonc`: it creates the counter's storage on the first deploy.
+
+**Shareable preview (GitHub Pages):** every push to `main` runs `.github/workflows/pages.yml`. It builds and checks the site, then builds a preview with `PAGES_URL=https://<owner>.github.io/<repo>` and publishes it to the `gh-pages` branch. In that build all links carry the `/<repo>/` prefix, WhatsApp previews point at the preview, and every page is `noindex`. GitHub Pages ignores `_headers` and `_redirects`, so the CSP and security headers only apply on Cloudflare.
 
 **Note:** the CSP pins the exact hash of the inline CSS. Always deploy the `dist/` that a single `node build.mjs` run produced. If you hand-edit CSS inside `dist/`, the browser will refuse to load it.
 
@@ -78,6 +91,8 @@ src/static/              og.png, icons, favicon.ico (from tools/make-images.mjs)
 src/brand/               logo-original.png; logo.png + logo-mark.png and src/static/logo/ + src/data/logo.json are generated by tools/make-logo.mjs
 src/banners-src/         banner originals (PNG, JPEG or WebP); src/static/banners/ + src/data/banners.json are generated from them
 build.mjs                generator → dist/
-serve.mjs                local preview with the real headers, redirects and compression
+serve.mjs                local preview with the real headers, redirects and compression (and /api/… through worker/index.js)
+worker/index.js          the hidden visit counter: Cloudflare Worker + Durable Object (the only server code)
+wrangler.jsonc           Cloudflare config: dist/ as static assets, the Worker, the counter storage
 tools/check.mjs          pre-launch checks
 ```

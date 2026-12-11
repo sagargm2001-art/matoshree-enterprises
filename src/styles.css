@@ -371,6 +371,12 @@ address{font-style:normal;line-height:1.6;margin-bottom:16px}
 .ftr-logo{display:inline-block;background:#fff;border-radius:12px;padding:8px 12px;margin-bottom:16px;box-shadow:0 0 0 3px rgb(255 255 255/.12)}
 .ftr-logo .logo{width:124px}
 .ftr .note{margin-top:28px;padding-top:20px;border-top:1px solid rgb(255 255 255/.15);color:#b8c4da}
+/* hidden visit counter: shown under the © line after a double tap on it (src/app.js); left-aligned, clear of the
+   floating buttons (bottom right) */
+.ftr .note[data-visits]{-webkit-tap-highlight-color:transparent}
+.ftr .visits{margin:10px 0 0;font-size:.82rem;color:#b8c4da;font-variant-numeric:tabular-nums}
+@media (min-width:720px){.ftr .visits{padding-right:84px}}
+@media (min-width:1240px){.ftr .visits{padding-right:0}}
 
 /* trust numbers band (home + about) */
 .stats{position:relative;isolation:isolate;overflow:hidden;background:var(--navy-deep);color:#fff;padding:44px 0 36px}

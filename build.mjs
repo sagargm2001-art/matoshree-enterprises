@@ -195,6 +195,9 @@ const fab = (waHref) => `<nav class="fab" aria-label="Quick contact">
 <a class="fab-btn fab-wa" href="${waHref}" ${ext} aria-label="Chat on WhatsApp"><span class="fab-lbl" aria-hidden="true">Chat on WhatsApp</span><span class="fab-ico">${ic("whatsapp")}</span></a>
 </nav>`;
 
+// The © line (data-visits) hides the visit counter: tap or click it twice quickly and src/app.js shows the visitor
+// numbers under it, read from the Worker (worker/index.js). Twice again hides them. The GitHub Pages preview has no
+// Worker, so it leaves data-visits out and neither counts nor shows anything.
 const footer = (waHref = waGeneral) => `
 <footer class="ftr"><div class="wrap">
 <div class="ftr-grid">
@@ -204,7 +207,7 @@ const footer = (waHref = waGeneral) => `
 <div><h2>Licences &amp; legal</h2><ul>${services.filter((s) => ["biz", "legal"].includes(s.category) && s.popular).concat(services.filter((s) => s.slug === "udyam-registration-msme")).slice(0, 6).map((s) => `<li><a href="${svcUrl(s)}">${esc(s.name)}</a></li>`).join("")}<li><a href="/services">All ${services.length} services</a></li></ul></div>
 <div><h2>About</h2><ul><li><a href="/about">About us</a></li><li><a href="/contact">Contact &amp; directions</a></li><li><a href="/feedback">Feedback &amp; reviews</a></li><li><a href="/privacy-policy">Privacy policy</a></li></ul></div>
 </div>
-<p class="note">© ${YEAR} ${esc(site.name)}. ${site.centreId ? `Aaple Sarkar Seva Kendra, Centre ID ${esc(site.centreId)}. A privately run centre in ${esc(AREA)}, ${esc(site.address.city)}, not a government office.` : `A private facilitation centre in ${esc(AREA)}, ${esc(site.address.city)}. Not a government office.`} Government fees as per official rates; service charges apply.</p>
+<p class="note"${PAGES_URL ? "" : " data-visits"}>© ${YEAR} ${esc(site.name)}. ${site.centreId ? `Aaple Sarkar Seva Kendra, Centre ID ${esc(site.centreId)}. A privately run centre in ${esc(AREA)}, ${esc(site.address.city)}, not a government office.` : `A private facilitation centre in ${esc(AREA)}, ${esc(site.address.city)}. Not a government office.`} Government fees as per official rates; service charges apply.</p>
 </div></footer>
 ${fab(waHref)}`;
 
@@ -678,7 +681,7 @@ emit("/privacy-policy", "privacy-policy.html", {
 </div></section>
 <section class="sec pt-xs"><div class="wrap"><article class="prose maxw">
 <h2>This website</h2>
-<p>This website does not use cookies, advertising trackers or analytics that identify you. The enquiry form does not send anything to our server: it opens WhatsApp on your phone with your message filled in, and you choose whether to send it. Document checklist ticks are saved only in your own browser.</p>
+<p>This website does not use cookies, advertising trackers or analytics that identify you. The enquiry form does not send anything to our server: it opens WhatsApp on your phone with your message filled in, and you choose whether to send it. Document checklist ticks are saved only in your own browser. A simple visit counter counts each device once a day: your browser keeps a random number for it, and our server keeps only a scrambled code made with a key that is thrown away every day, so a visit can never be traced back to you.</p>
 <h2>Information you give us</h2>
 <p>When you contact us or apply for a service, we collect only what the application needs, such as your name, mobile number, address and the documents the government department requires. We use this information only to prepare, file and follow up your application, and to contact you about it.</p>
 <h2>Sharing</h2>
@@ -716,7 +719,7 @@ if (PAGES_URL) {
   write(".nojekyll", ""); // publish files exactly as built
 }
 
-write("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${site.url}/sitemap.xml\n`);
+write("robots.txt", `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${site.url}/sitemap.xml\n`);
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map((p) => `<url><loc>${abs(p)}</loc><lastmod>${BUILD_DATE}</lastmod></url>`).join("\n")}\n</urlset>\n`);
 write("llms.txt", `# ${site.name}\n\n> Private government-services facilitation centre (${site.descriptor}), ${addrLine}. Phone/WhatsApp ${site.phoneDisplay}. Not a government office.\n\n## Services\n\n${services.map((s) => `- [${s.name}](${abs(svcUrl(s))}): ${s.summary}`).join("\n")}\n\n## Pages\n\n- [About](${abs("/about")})\n- [Contact and opening hours](${abs("/contact")})\n- [Privacy policy](${abs("/privacy-policy")})\n`);
 // Cloudflare Pages / Netlify config
