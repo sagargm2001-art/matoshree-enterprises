@@ -12,6 +12,9 @@
   if (!list || !slot || !tpl) return;
 
   const qs = new URLSearchParams(location.search);
+  const MR = document.documentElement.lang.startsWith("mr"); // Marathi page: every message below comes in both languages
+  const T = (en, mr) => (MR ? mr : en);
+  const langLinks = Array.from(document.querySelectorAll("a[data-lang]")); // the EN | मराठी switch follows the selected service
   const live = root.querySelector("[data-live]");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   const items = Array.from(list.querySelectorAll(".arc-item"));
@@ -148,9 +151,9 @@
     fill(node, "summary", s.sum);
     fill(node, "cat", s.catname);
     const none = !+s.docs;
-    fill(node, "docCount", none ? "Checklist on WhatsApp" : `${s.docs} documents`);
-    fill(node, "docsInline", none ? "Tell us your case and we send the list." : s.first);
-    fill(node, "sr", ` for ${s.name}`);
+    fill(node, "docCount", none ? T("Checklist on WhatsApp", "यादी WhatsApp वर") : T(`${s.docs} documents`, `${s.docs} कागदपत्रे`));
+    fill(node, "docsInline", none ? T("Tell us your case and we send the list.", "तुमचे काम सांगा, आम्ही यादी पाठवू.") : s.first);
+    fill(node, "sr", T(` for ${s.name}`, `: ${s.name}`));
     node.querySelectorAll('[data-f="icon"]').forEach((n) => n.replaceChildren(icon(s.icon)));
     node.querySelectorAll('[data-f="wa"]').forEach((a) => { a.href = s.wa; });
     node.querySelectorAll('[data-f="link"]').forEach((a) => { a.href = s.href; });
@@ -207,6 +210,7 @@
     links[i].tabIndex = 0;
     const first = current < 0;
     current = i;
+    langLinks.forEach((a) => { a.dataset.s = S[i].slug; });
     if (first) {
       const c = buildCard(i);
       c.classList.add("card-now");
@@ -214,7 +218,7 @@
       shown = i;
       if (!reduce.matches) c.animate(anim(1, mode === "left").in, { duration: 900, delay: 150, easing: "cubic-bezier(.2,.75,.25,1)", fill: "backwards" });
     } else requestCard();
-    if (announce && live) live.textContent = `${S[i].name}, ${i + 1} of ${N}`;
+    if (announce && live) live.textContent = T(`${S[i].name}, ${i + 1} of ${N}`, `${S[i].name}, ${N} पैकी ${i + 1}`);
   }
   function go(t, user = true) {
     target = t;
@@ -323,7 +327,7 @@
   let auto = !reduce.matches, hold = 0, seen = true, autoT = 0;
   const paintPlay = () => playBtns.forEach((b) => {
     b.setAttribute("aria-pressed", String(auto));
-    b.setAttribute("aria-label", auto ? "Pause the wheel" : "Play the wheel");
+    b.setAttribute("aria-label", auto ? T("Pause the wheel", "चाक थांबवा") : T("Play the wheel", "चाक सुरू करा"));
     b.replaceChildren(icon(auto ? "pause" : "play"));
   });
   function schedule() {

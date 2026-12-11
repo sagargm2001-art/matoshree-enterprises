@@ -11,6 +11,23 @@
   const norm = (s) => s.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").trim();
   const matches = (hay, q) => norm(q).split(/\s+/).filter(Boolean).every((t) => hay.includes(t));
   const site = JSON.parse(($("#site-data") || {}).textContent || "{}");
+  // The Marathi pages (/mr/…) have <html lang="mr-IN">; every message below comes in both languages.
+  const MR = document.documentElement.lang.startsWith("mr");
+  const T = (en, mr) => (MR ? mr : en);
+
+  /* ---------- language switch: keep the query (?s=, ?q=) and #hash when moving to the other language ---------- */
+  $$("a[data-lang]").forEach((a) => {
+    const base = a.getAttribute("href").split(/[?#]/)[0];
+    const sync = () => {
+      const q = new URLSearchParams(location.search);
+      if (a.dataset.s) q.set("s", a.dataset.s); // the home wheel: open the same service in the other language
+      const qs = q.toString();
+      a.href = base + (qs ? "?" + qs : "") + location.hash;
+    };
+    sync();
+    window.addEventListener("hashchange", sync);
+    ["click", "pointerdown", "focus", "mouseenter"].forEach((ev) => a.addEventListener(ev, sync));
+  });
 
   /* ---------- larger text ---------- */
   const big = $("#textsize");
@@ -32,25 +49,27 @@
       timeZone: "Asia/Kolkata", weekday: "long", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
     }).formatToParts(new Date()).map((p) => [p.type, p.value]));
     const today = parts.weekday;
+    const onDay = { Monday: "सोमवारी", Tuesday: "मंगळवारी", Wednesday: "बुधवारी", Thursday: "गुरुवारी", Friday: "शुक्रवारी", Saturday: "शनिवारी", Sunday: "रविवारी" };
     const mins = (+parts.hour) * 60 + (+parts.minute);
     const toMin = (t) => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
     const nice = (t) => {
       const [h, m] = t.split(":").map(Number);
       const hh = ((h + 11) % 12) + 1;
-      return hh + (m ? ":" + String(m).padStart(2, "0") : "") + (h < 12 ? " am" : " pm");
+      const n = hh + (m ? ":" + String(m).padStart(2, "0") : "");
+      return T(n + (h < 12 ? " am" : " pm"), (h < 12 ? "सकाळी " : h < 16 ? "दुपारी " : h < 20 ? "सायंकाळी " : "रात्री ") + n);
     };
     const idx = week.findIndex((d) => d.day === today);
     const d = week[idx];
     let open = false, text;
     if (d && d.open && mins >= toMin(d.open) && mins < toMin(d.close)) {
       open = true;
-      text = "Open now · closes " + nice(d.close);
+      text = T("Open now · closes " + nice(d.close), "आता उघडे · " + nice(d.close) + " वाजता बंद होईल");
     } else if (d && d.open && mins < toMin(d.open)) {
-      text = "Closed now · opens today at " + nice(d.open);
+      text = T("Closed now · opens today at " + nice(d.open), "आता बंद · आज " + nice(d.open) + " वाजता उघडेल");
     } else {
       for (let i = 1; i <= 7; i++) {
         const n = week[(idx + i) % 7];
-        if (n.open) { text = "Closed now · opens " + (i === 1 ? "tomorrow" : n.day) + " at " + nice(n.open); break; }
+        if (n.open) { text = T("Closed now · opens " + (i === 1 ? "tomorrow" : n.day) + " at " + nice(n.open), "आता बंद · " + (i === 1 ? "उद्या" : onDay[n.day]) + " " + nice(n.open) + " वाजता उघडेल"); break; }
       }
     }
     $$("[data-status]").forEach((el) => {
@@ -134,7 +153,7 @@
       if (!term) {
         $$("[data-svc]", desk).forEach((r) => { r.hidden = false; });
         show(current, false);
-        if (count) count.textContent = `All ${total} services`;
+        if (count) count.textContent = T(`All ${total} services`, `सर्व ${total} सेवा`);
         if (empty) empty.classList.remove("show");
         return;
       }
@@ -146,7 +165,7 @@
         p.hidden = m === 0;
         n += m;
       });
-      if (count) count.textContent = n ? `${n} matching service${n > 1 ? "s" : ""}` : "";
+      if (count) count.textContent = n ? T(`${n} matching service${n > 1 ? "s" : ""}`, `${n} सेवा जुळल्या`) : "";
       if (empty) empty.classList.toggle("show", n === 0);
     };
     q.addEventListener("input", run);
@@ -169,8 +188,8 @@
       const done = boxes.filter((b) => b.checked).length;
       bar.style.width = (boxes.length ? (done / boxes.length) * 100 : 0) + "%";
       label.textContent = done === boxes.length
-        ? "All " + boxes.length + " documents ready. Bring them to the counter."
-        : done + " of " + boxes.length + " ready";
+        ? T("All " + boxes.length + " documents ready. Bring them to the counter.", "सर्व " + boxes.length + " कागदपत्रे तयार. ती घेऊन केंद्रावर या.")
+        : T(done + " of " + boxes.length + " ready", boxes.length + " पैकी " + done + " तयार");
       store.set(key, JSON.stringify(boxes.map((b, i) => (b.checked ? i : -1)).filter((i) => i >= 0)));
     };
     boxes.forEach((b) => b.addEventListener("change", update));
@@ -179,7 +198,7 @@
     const share = $("[data-share]", list);
     share && share.addEventListener("click", () => {
       const lines = boxes.map((b) => (b.checked ? "✅ " : "⬜ ") + b.closest("label").textContent.trim());
-      const msg = `Documents for ${list.dataset.name}\n\n${lines.join("\n")}\n\n${site.name}, ${site.area} · Call/WhatsApp ${site.phone}\n${location.href}`;
+      const msg = T(`Documents for ${list.dataset.name}`, `कागदपत्रांची यादी: ${list.dataset.name}`) + `\n\n${lines.join("\n")}\n\n${site.name}, ${site.area} · ${T("Call/WhatsApp", "कॉल/WhatsApp")} ${site.phone}\n${location.href}`;
       window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank", "noopener");
     });
     const print = $("[data-print]", list);
@@ -204,22 +223,22 @@
       const note = form.elements.namedItem("text");
       const digits = phone.value.replace(/\D/g, "").replace(/^(91|0)(?=\d{10}$)/, "");
       let bad = null;
-      setErr(name, name.value.trim() ? "" : "Please enter your name.");
+      setErr(name, name.value.trim() ? "" : T("Please enter your name.", "कृपया तुमचे नाव लिहा."));
       if (!name.value.trim()) bad = bad || name;
       const okPhone = /^[6-9]\d{9}$/.test(digits);
-      setErr(phone, okPhone ? "" : "Enter a 10-digit mobile number.");
+      setErr(phone, okPhone ? "" : T("Enter a 10-digit mobile number.", "10 अंकी मोबाइल क्रमांक लिहा."));
       if (!okPhone) bad = bad || phone;
       if (bad) { bad.focus(); return; }
       const text = [
-        `Hello ${site.name}, I need help with: ${service && service.value ? service.value : "a service"}.`,
-        `Name: ${name.value.trim()}`,
-        `Mobile: ${digits}`,
-        note && note.value.trim() ? `Message: ${note.value.trim()}` : "",
+        T(`Hello ${site.name}, I need help with: ${service && service.value ? service.value : "a service"}.`, `नमस्कार ${site.name}, मला यासाठी मदत हवी आहे: ${service && service.value ? service.value : "एक सेवा"}.`),
+        T("Name: ", "नाव: ") + name.value.trim(),
+        T("Mobile: ", "मोबाइल: ") + digits,
+        note && note.value.trim() ? T("Message: ", "संदेश: ") + note.value.trim() : "",
       ].filter(Boolean).join("\n");
       const url = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
       const w = window.open(url, "_blank", "noopener");
       if (!w) location.href = url;
-      if (msg) msg.textContent = "Opening WhatsApp… If nothing happens, call us on " + site.phone + ".";
+      if (msg) msg.textContent = T("Opening WhatsApp… If nothing happens, call us on " + site.phone + ".", "WhatsApp उघडत आहे… काही झाले नाही तर " + site.phone + " वर फोन करा.");
     });
   });
 
@@ -268,8 +287,8 @@
     $(".car-prev", car).addEventListener("click", () => { go(index - 1); start(); });
     $(".car-next", car).addEventListener("click", () => { go(index + 1); start(); });
     dots.forEach((d, k) => d.addEventListener("click", () => { go(k); start(); }));
-    const setPaused = (p) => { userPaused = p; pauseBtn.textContent = p ? "Play" : "Pause"; start(); };
-    pauseBtn.textContent = userPaused ? "Play" : "Pause";
+    const setPaused = (p) => { userPaused = p; pauseBtn.textContent = p ? T("Play", "सुरू करा") : T("Pause", "थांबवा"); start(); };
+    pauseBtn.textContent = userPaused ? T("Play", "सुरू करा") : T("Pause", "थांबवा");
     pauseBtn.addEventListener("click", () => setPaused(!userPaused));
     car.addEventListener("pointerenter", () => { hovering = true; stop(); });
     car.addEventListener("pointerleave", () => { hovering = false; start(); });
@@ -294,11 +313,11 @@
   if (zooms.length && typeof HTMLDialogElement === "function") {
     const dlg = document.createElement("dialog");
     dlg.className = "zoom";
-    dlg.setAttribute("aria-label", "Banner, full size");
+    dlg.setAttribute("aria-label", T("Banner, full size", "बॅनर, पूर्ण आकारात"));
     const shut = document.createElement("button");
     shut.type = "button";
     shut.className = "zoom-close";
-    shut.textContent = "Close";
+    shut.textContent = T("Close", "बंद करा");
     const big = document.createElement("img");
     big.decoding = "async";
     dlg.append(shut, big);
@@ -356,7 +375,7 @@
     const box = btn.closest(".map");
     const f = document.createElement("iframe");
     f.src = btn.dataset.map;
-    f.title = "Map showing " + site.name + " in " + site.area;
+    f.title = T("Map showing " + site.name + " in " + site.area, "नकाशा: " + site.name + ", " + site.area);
     f.loading = "lazy";
     f.referrerPolicy = "no-referrer-when-downgrade";
     f.allowFullscreen = true;

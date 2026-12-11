@@ -70,3 +70,4 @@
 - [About](https://matoshreeenterprises.in/about)
 - [Contact and opening hours](https://matoshreeenterprises.in/contact)
 - [Privacy policy](https://matoshreeenterprises.in/privacy-policy)
+- [Marathi version (मराठी)](https://matoshreeenterprises.in/mr): every page is also in Marathi under /mr/…
