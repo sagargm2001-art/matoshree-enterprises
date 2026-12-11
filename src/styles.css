@@ -73,6 +73,10 @@ p{margin:0 0 1em;text-wrap:pretty}
 @media (max-width:479px){.brand b{white-space:normal;line-height:1;font-size:1.15rem}.brand small{display:none}}
 @media (min-width:720px){.logo{width:70px}.brand{gap:12px}.brand b{font-size:1.35rem}}
 @media (min-width:1180px){.brand b{font-size:1.5rem}}
+/* Header with the EN|मराठी toggle: stack the name on two lines instead of truncating it (2026-12-11) */
+@media (min-width:720px){.brand b{white-space:normal;line-height:1.02;font-size:1.3rem;max-width:11.5ch}}
+@media (min-width:720px){.hdr .brand small{display:none}}
+@media (min-width:880px) and (max-width:1279px){.tools .hdr-call{padding-inline:12px}.hdr-call-num{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 .nav{display:none;gap:4px}
 .nav a{color:var(--ink);text-decoration:none;font:700 1.05rem/1 var(--cond);letter-spacing:.01em;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap;padding:0 14px;border-radius:999px;border:var(--bw) solid transparent}
 .nav a:hover{background:var(--cream-2);color:var(--ink);border-color:var(--ink)}

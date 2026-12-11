@@ -164,6 +164,8 @@ const ICONS = {
   star: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
   bell: '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/>',
   users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.4 3.2-5.5 6.5-5.5s5.9 2.1 6.5 5.5M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c2 .7 3.2 2.5 3.5 5.2"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21v-1a7 7 0 0 1 16 0v1"/>',
+  "hand-coins": '<path d="M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17"/><path d="m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 16 6 6"/><circle cx="16" cy="9" r="2.9"/><circle cx="6" cy="5" r="3"/>',
   award: '<circle cx="12" cy="9" r="6"/><path d="m8.6 13.9-1.6 7.6 5-2.6 5 2.6-1.6-7.6"/><path d="m9.7 9 1.6 1.6 3-3"/>',
   zoom: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/>',
   up: '<path d="m6 15 6-6 6 6"/>', down: '<path d="m6 9 6 6 6-6"/>', left: '<path d="m15 6-6 6 6 6"/>', right: '<path d="m9 6 6 6-6 6"/>',
@@ -280,7 +282,7 @@ const header = (path) => path === "/" ? homeHeader(path) : `
 <div class="tools">
 ${langSwitch(path, "lang")}
 <button class="iconbtn" id="textsize" type="button" aria-pressed="false" title="${T("Larger text", "मोठा मजकूर")}"><span aria-hidden="true">A+</span><span class="sr">${T("Larger text", "मोठा मजकूर")}</span></button>
-<a class="btn btn-primary btn-sm hdr-call" href="${tel}">${ic("phone")}${esc(site.phoneDisplay)}</a>
+<a class="btn btn-primary btn-sm hdr-call" href="${tel}">${ic("phone")}<span class="hdr-call-num">${esc(site.phoneDisplay)}</span></a>
 <details class="menu"><summary class="iconbtn" aria-label="${T("Menu", "मेनू")}">${ic("menu")}</summary><div class="menu-pop">${NAV.map(([h, t]) => `<a href="${P(h)}">${t}</a>`).join("")}<a href="${tel}">${callTxt}</a>${tel2 ? `<a href="${tel2}">${T("Call", "कॉल करा")} ${esc(site.phone2Display)}</a>` : ""}</div></details>
 </div>
 </div></header>`;
