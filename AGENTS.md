@@ -3,7 +3,7 @@
 For AI agents. Maintained by Sagar's agency factory (`sagargm2001-art/agency-factory`, client slug `matoshree-enterprises`). Humans: see `README.md`.
 
 ## About
-Aaple Sarkar Seva Kendra / CSC facilitation centre in Parel, Mumbai: 29 government and legal document services. Goal: free document check on WhatsApp, then one visit. Languages: English, Marathi (Hindi spoken at the counter).
+Aaple Sarkar Seva Kendra / CSC facilitation centre in Parel, Mumbai: 60 government and legal document services (count comes from `src/data/services.json`). Goal: free document check on WhatsApp, then one visit. Languages: English, Marathi (Hindi spoken at the counter).
 
 - Profile: `local-leadgen` · Modifiers: `multilingual-in` · Extra skill: `motion-subtle`
 - Primary CTA: WhatsApp (pre-filled per service) · Secondary: Call
@@ -21,9 +21,11 @@ No framework, no dependencies. `node build.mjs` → `dist/` (36 pages); `node to
 - Strict CSP: no inline scripts, no third-party requests on load, `script-src 'self'`.
 - Every page works without JavaScript. Respect `prefers-reduced-motion`. AA contrast, 44px tap targets, works at 360px.
 
-## Preview
-Branch `sunrise` → `.github/workflows/preview-branch.yml` publishes to
-`https://sagargm2001-art.github.io/matoshree-enterprises/sunrise/`. `main` is the client-facing preview; change it only on `/approve matoshree-enterprises ship`.
+## Deploy (since 2026-12-12)
+- **Production: Cloudflare Workers, project `matoshree-enterprises`, production branch `sunrise`.** Every push to `sunrise` goes LIVE (build `npm run build` = build + checks, deploy `npx wrangler deploy`, config `wrangler.jsonc`, static assets from `dist/`). Domain: matoshreeenterprises.in (being connected).
+- So: never push to `sunrise` without the owner's go-ahead; work on a feature branch and merge when approved.
+- Preview copy: `.github/workflows/preview-branch.yml` also publishes `sunrise` to `https://sagargm2001-art.github.io/matoshree-enterprises/sunrise/` (noindex).
+- `main` holds the older design + the visit-counter Worker; it is NOT what Cloudflare deploys for this project.
 
 ## Screenshots (local)
 `node build.mjs && node serve.mjs 4321 &` then use Python Playwright with `/usr/bin/google-chrome` to capture 360×800, 768×1024 and 1440×900.
