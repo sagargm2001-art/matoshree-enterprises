@@ -126,7 +126,23 @@ const hoursSummaryText = () => {
   const open = site.hours.week.filter((d) => d.open);
   const same = open.every((d) => d.open === open[0].open && d.close === open[0].close);
   if (same && open.length === 6 && !site.hours.week[6].open) return `${T("Mon–Sat", "सोम–शनि")}, ${nice(open[0].open)} – ${nice(open[0].close)}`;
-  return T("See opening hours", "कामकाजाच्या वेळा पाहा");
+  // Mixed hours: group consecutive days with the same times, e.g. "Tue–Sat 10 am – 9 pm · Sun–Mon 10 am – 7 pm".
+  const SHORT = { Monday: ["Mon", "सोम"], Tuesday: ["Tue", "मंगळ"], Wednesday: ["Wed", "बुध"], Thursday: ["Thu", "गुरु"], Friday: ["Fri", "शुक्र"], Saturday: ["Sat", "शनि"], Sunday: ["Sun", "रवि"] };
+  const wk = site.hours.week, key = (d) => (d.open ? `${d.open}-${d.close}` : "closed");
+  // Start the cycle right after a change of times, so a run that wraps the week (Sun–Mon) stays together.
+  let start = wk.findIndex((d, i) => key(d) !== key(wk[(i + 6) % 7]));
+  if (start < 0) start = 0;
+  const groups = [];
+  for (let i = 0; i < 7; i++) {
+    const d = wk[(start + i) % 7], g = groups[groups.length - 1];
+    if (g && g.key === key(d)) g.days.push(d); else groups.push({ key: key(d), days: [d] });
+  }
+  const sh = (d) => T(SHORT[d.day][0], SHORT[d.day][1]);
+  return groups.map((g) => {
+    const range = g.days.length === 1 ? sh(g.days[0]) : `${sh(g.days[0])}–${sh(g.days[g.days.length - 1])}`;
+    const d = g.days[0];
+    return `${range} ${d.open ? `${nice(d.open)} – ${nice(d.close)}` : T("closed", "बंद")}`;
+  }).join(" · ");
 };
 if (!site.hours.confirmed) warnings.push("Opening hours are sample values (site.json → hours.confirmed = false).");
 if (!site.email) warnings.push("No email set (site.json → email). Pages show phone/WhatsApp only.");
@@ -566,14 +582,14 @@ const sunrise = () => {
 <div class="tk-stub"><span class="tk-lbl">${T("Token", "टोकन")}</span><b class="tk-no" data-f="no"></b><span class="tk-of">${T('of <span data-f="total"></span>', '<span data-f="total"></span> पैकी')}</span><span class="tk-ico" data-f="icon"></span><span class="tk-bar" aria-hidden="true"></span></div>
 <div class="tk-body"><p class="tk-cat" data-f="cat"></p><h2 class="tk-name" data-f="name"></h2><p class="tk-mr" lang="${other()}" data-f="mr"></p><p class="tk-sum" data-f="summary"></p>
 <p class="tk-docs"><b data-f="docCount"></b> <span data-f="docsInline"></span></p>
-<div class="tk-acts"><a class="btn btn-ink" href="${waGeneral}" data-f="wa" ${ext}><i>${ic("whatsapp")}</i>${T("Get it done", "काम करून घ्या")}<span class="sr" data-f="sr"></span></a><a class="tk-link" href="${P("/services")}" data-f="link">${T("Checklist", "यादी")}<span class="sr" data-f="sr"></span> <i>${ic("arrow")}</i></a></div>
+<div class="tk-acts"><a class="btn btn-wa" href="${waGeneral}" data-f="wa" ${ext}><i>${ic("whatsapp")}</i>${T("Get it done", "काम करून घ्या")}<span class="sr" data-f="sr"></span></a><a class="tk-link" href="${P("/services")}" data-f="link">${T("Checklist", "यादी")}<span class="sr" data-f="sr"></span> <i>${ic("arrow")}</i></a></div>
 </div></article></div></template>`;
   return `<section class="sun" data-arc-root data-interval="3400" aria-labelledby="sun-h">
 <div class="sun-copy">
 <p class="sun-eyebrow">${T("Documents &amp; e-Seva centre", "कागदपत्रे व ई-सेवा केंद्र")}</p>
 <h1 id="sun-h">${T('Paperwork, <span class="sun-mark">sorted.</span>', 'कागदपत्रांचे काम, <span class="sun-mark">फत्ते.</span>')}</h1>
 <p class="sun-lede">${T(`<b>${n}</b> government and legal services at one counter. We check every document before it is filed.`, `<b>${n}</b> सरकारी व कायदेशीर सेवा एकाच काउंटरवर. अर्ज दाखल करण्यापूर्वी प्रत्येक कागद आम्ही तपासतो.`)}</p>
-<div class="sun-ctas"><a class="btn btn-ink" href="${waGeneral}" ${ext}>${ic("whatsapp")}${T("WhatsApp us", "WhatsApp करा")}</a><a class="btn btn-paper" href="${tel}">${ic("phone")}${T("Call", "कॉल करा")}</a></div>
+<div class="sun-ctas"><a class="btn btn-wa" href="${waGeneral}" ${ext}>${ic("whatsapp")}${T("WhatsApp us", "WhatsApp करा")}</a><a class="btn btn-paper" href="${tel}">${ic("phone")}${T("Call", "कॉल करा")}</a></div>
 </div>
 <div class="arc" data-arc>
 <div class="ring r-glow" aria-hidden="true"></div><div class="ring r-rays spin" aria-hidden="true"></div><div class="ring r-halo" aria-hidden="true"></div><div class="ring r-sun" aria-hidden="true"></div><div class="ring r-core" aria-hidden="true"></div><div class="ring r-rim spin" aria-hidden="true"></div>

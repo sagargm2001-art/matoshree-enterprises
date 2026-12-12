@@ -1,7 +1,7 @@
 /* Matoshree Enterprises: single stylesheet, inlined into every page at build time.
    "Sunrise Token" look: cream paper, ink outlines with hard offset shadows, condensed poster type,
    saffron / marigold accents, sun-ray dividers, queue-token cards. Light theme only. */
-:root{
+:root{--wa-green:#15803d;
   --cream:#fff4e4;--cream-2:#ffe9cc;--paper:#fff8ec;--ink:#1d130c;--brown:#4a3628;--muted:#6b4f3a;
   --saffron:#f25c12;--saffron-text:#a83a05;--marigold:#ffb627;--mari-soft:#ffecc2;--pink:#ff5c8a;
   --c-cert:#d9530b;--c-biz:#0e8a66;--c-legal:#5b3bd1;--c-id:#1a6bc9;--c-other:#d12a63;--c-citizen:#b7791f;--c-loan:#6b7d12;
@@ -74,7 +74,7 @@ p{margin:0 0 1em;text-wrap:pretty}
 @media (min-width:720px){.logo{width:70px}.brand{gap:12px}.brand b{font-size:1.35rem}}
 @media (min-width:1180px){.brand b{font-size:1.5rem}}
 /* Header with the EN|मराठी toggle: stack the name on two lines instead of truncating it (2026-12-11) */
-@media (min-width:720px){.brand b{white-space:normal;line-height:1.02;font-size:1.3rem;max-width:11.5ch}}
+@media (min-width:720px){.brand b{white-space:normal;line-height:1.02;font-size:1.3rem;width:min-content;max-width:none;overflow:visible;text-overflow:clip}}
 @media (min-width:720px){.hdr .brand small{display:none}}
 @media (min-width:880px) and (max-width:1279px){.tools .hdr-call{padding-inline:12px}.hdr-call-num{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 .nav{display:none;gap:4px}
@@ -102,7 +102,10 @@ p{margin:0 0 1em;text-wrap:pretty}
 .btn-primary,.btn-primary:hover{background:var(--ink);color:var(--cream)}
 .btn-primary{box-shadow:4px 4px 0 var(--saffron)}
 .btn-primary:hover{box-shadow:6px 6px 0 var(--saffron)}
-.btn-wa,.btn-wa:hover,.btn-saffron,.btn-saffron:hover{background:var(--saffron);color:var(--ink)}
+.btn-saffron,.btn-saffron:hover{background:var(--saffron);color:var(--ink)}
+/* Every WhatsApp button is WhatsApp green so people spot it at once (client request, 12 Dec 2026). White on #15803d = 5.0:1 (AA). */
+.btn-wa,.btn-wa:hover,.cta-card .btn-wa,.cta-card .btn-wa:hover{background:var(--wa-green);color:#fff}
+.btn-wa .ico{color:#fff}
 .btn-yellow,.btn-yellow:hover{background:var(--marigold);color:var(--ink)}
 .btn-ghost,.btn-ghost:hover{background:var(--paper);color:var(--ink)}
 .btn-sm{min-height:44px;padding:0 16px;font-size:1.02rem}
@@ -375,7 +378,7 @@ address{font-style:normal;line-height:1.6;margin-bottom:16px}
 .cta-card p{color:var(--ink);font-size:.98rem;font-weight:500}
 .cta-card .btn{width:100%}
 .cta-card .btn-ghost,.cta-card .btn-ghost:hover{background:var(--paper)}
-.cta-card .btn-wa,.cta-card .btn-wa:hover{background:var(--ink);color:var(--cream)}
+
 .cta-card .btn-row{flex-direction:column}
 .aside .panel{margin-top:20px}
 .related{list-style:none;margin:0;padding:0;display:grid;gap:0}
@@ -441,7 +444,7 @@ address{font-style:normal;line-height:1.6;margin-bottom:16px}
 .fab-btn{display:flex;align-items:center;gap:10px;text-decoration:none;-webkit-tap-highlight-color:transparent}
 .fab-ico{position:relative;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:var(--ink);border:var(--bw) solid var(--ink);box-shadow:var(--sh-sm);transition:transform .18s ease,box-shadow .18s ease}
 .fab-ico .ico{width:24px;height:24px}
-.fab-wa .fab-ico{background:#25d366}
+.fab-wa .fab-ico{background:var(--wa-green)}
 .fab-wa .fab-ico .ico{width:30px;height:30px}
 .fab-call .fab-ico{background:var(--ink);color:var(--marigold);width:48px;height:48px;margin-right:4px}
 .fab-call .fab-ico .ico{width:21px;height:21px}

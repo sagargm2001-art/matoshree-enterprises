@@ -27,6 +27,8 @@
 .sunhdr .sh-call{min-height: 44px; padding: 0 18px; font-size: 15.5px;}
 .sun .btn-ink{background: var(--ink); color: #fff; box-shadow: 4px 4px 0 var(--saffron);}
 .sun .btn-ink:hover{box-shadow: 6px 6px 0 var(--saffron);}
+.sun .btn-wa,.sun .btn-wa:hover{background: var(--wa-green); color: #fff; box-shadow: 4px 4px 0 var(--saffron);}
+.sun .btn-wa:hover{box-shadow: 6px 6px 0 var(--saffron);}
 .sun .btn-paper{background: #fff8ec;}
 .sun .btn:focus-visible,.sunhdr .sh-call:focus-visible,.sunhdr .sh-nav a:focus-visible,.sun .nb:focus-visible,.sun .tk-link:focus-visible,.sunhdr .sh-brand:focus-visible{outline: 3px solid var(--ink); outline-offset: 3px;}
 .sun{position: relative; min-height: 100svh; overflow: hidden; isolation: isolate;
