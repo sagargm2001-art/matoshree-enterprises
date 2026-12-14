@@ -358,20 +358,9 @@ address{font-style:normal;line-height:1.6;margin-bottom:16px}
 .checklist-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap;background:var(--saffron);margin:0 -20px;padding:14px 20px;border-bottom:var(--bw) dashed var(--ink)}
 .checklist h2{margin:0;font-size:1.7rem;color:var(--ink)}
 .checklist-head .note{color:var(--ink);font-weight:600}
-.progress{height:14px;border-radius:99px;background:#fff;border:2px solid var(--ink);overflow:hidden;margin:16px 0 6px}
-.progress i{display:block;height:100%;width:0;background:var(--marigold);border-right:2px solid var(--ink);transition:width .35s ease}
-.progress[aria-hidden]{}
-.progress-label{font-size:.92rem;color:var(--muted);font-weight:700}
-.docs,.prose .docs{list-style:none;margin:12px 0 16px;padding:0;display:grid;gap:8px}
-.prose .docs li{margin:0}
-.docs label{display:flex;gap:12px;align-items:flex-start;padding:11px 12px;min-height:48px;border-radius:12px;border:2px solid var(--ink);background:#fff;cursor:pointer;transition:background-color .15s ease,transform .15s}
-.docs label:hover{background:var(--mari-soft)}
-.docs input{appearance:none;flex:none;width:26px;height:26px;margin:0;border:var(--bw) solid var(--ink);border-radius:8px;background:#fff;display:grid;place-items:center;cursor:pointer;transition:background-color .15s ease}
-.docs input::after{content:"";width:7px;height:13px;border:solid var(--cream);border-width:0 3px 3px 0;rotate:45deg;translate:0 -1px;scale:0;transition:scale .15s ease}
-.docs input:checked{background:var(--ink)}
-.docs input:checked::after{scale:1;border-color:var(--marigold)}
-.docs label:has(input:checked){background:var(--mari-soft)}
-.docs label:has(input:checked) span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--ink);text-decoration-thickness:2px}
+.docs,.prose .docs{list-style:disc;margin:14px 0 16px;padding-left:1.4em;display:grid;gap:8px}
+.prose .docs li{margin:0;padding-left:4px}
+.docs li::marker{color:var(--saffron)}
 .cta-card{background:var(--saffron);color:var(--ink);border:var(--bw) solid var(--ink);border-radius:18px;padding:24px;position:relative;overflow:hidden;box-shadow:var(--sh-lg);isolation:isolate}
 .cta-card::before{content:"";position:absolute;z-index:-1;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;background:repeating-conic-gradient(rgb(255 244 228/.35) 0 3deg,transparent 3deg 14deg)}
 .cta-card h2{font-size:1.8rem;margin-bottom:8px;color:var(--ink)}
@@ -480,7 +469,6 @@ address{font-style:normal;line-height:1.6;margin-bottom:16px}
   .topbar,.hdr,.fab,.ftr,.aside,.btn,.chips,.no-print,.banners{display:none!important}
   body{background:#fff;color:#000}
   .checklist{box-shadow:none;border:0;padding:0}
-  .docs label{border:0;padding:4px 0}
 }
 
 /* utilities (no inline styles: keeps the CSP strict) */

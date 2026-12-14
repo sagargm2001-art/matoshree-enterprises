@@ -26,7 +26,7 @@ npm run banners   # node tools/make-banners.mjs → src/banners-src/* → respon
   - The home page has a "What do you need?" finder with instant search. It matches English, Marathi and transliterated keywords such as *jaat*, *utpanna* and *bhade*.
   - **Service card deck** (home, "Everything we help with"). Every service is a certificate-style card: cream paper, a guilloche border in its category colour, the centre's own "ME" crest and a "Checked" wax seal. These are not government emblems. On phones the cards form a stack you swipe left or right (vertical swipes still scroll the page). On wide screens they form a coverflow you can drag, click or move with ← →. Tap or press Enter/Space to flip the top card. The back lists the first documents, with a pre-filled **WhatsApp** button and a link to the full checklist. Category chips filter the deck, Shuffle re-deals it, and a counter shows "7 / 29". Without JavaScript, the cards are a sideways-scrolling row of links. With reduced motion, nothing animates. Code: `src/deck.js` and `src/deck.css`, loaded only on the home page as hashed files under `assets/`.
   - The service directory has category filters and search.
-  - Each service page has a **document checklist**. Visitors tick what they have and see a progress bar. They can share the list on WhatsApp or print it. Ticks are saved on the device only.
+  - Each service page lists the **documents needed** as a simple bullet list (no tick boxes, share or print buttons; removed on the client's request, 2026-12-14).
   - An "Open now / closes 9 pm" status, worked out in India time, with today highlighted in the hours table.
   - An enquiry form that opens WhatsApp with the message already written.
   - Floating Call and WhatsApp buttons, bottom right. On service pages the WhatsApp message names the service. On phones they slide away while someone is typing in a form.
@@ -57,7 +57,7 @@ npm run banners   # node tools/make-banners.mjs → src/banners-src/* → respon
 
 1. Register the domain in the owner's name.
 2. Cloudflare Pages → Create project → upload `dist/` (or connect a Git repo with build command `node build.mjs` and output directory `dist`). `_headers` and `_redirects` are picked up automatically, and Netlify reads the same files.
-3. Test on `*.pages.dev`: every Call and WhatsApp link on a real phone, the form, and the checklist share.
+3. Test on `*.pages.dev`: every Call and WhatsApp link on a real phone, and the form.
 4. Add a custom domain: the apex, plus a redirect from `www` to the apex (Cloudflare redirect rule).
 5. Search Console: verify through DNS, submit `https://<domain>/sitemap.xml`. Add the website link to the Google Business Profile.
 6. Run PageSpeed Insights on the live URL (mobile and desktop).

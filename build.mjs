@@ -735,15 +735,12 @@ ${crumbsNav([[HOME, "/"], [T("Services", "सेवा"), "/services"], [name]])
 </div></section>
 <div class="wrap detail">
 <article class="prose">
-<form class="checklist" data-checklist data-slug="${s.slug}" data-name="${esc(name)}" aria-labelledby="docs-h">
+<section class="checklist" aria-labelledby="docs-h">
 ${none ? `<div class="checklist-head"><h2 id="docs-h">${T("Document checklist", "कागदपत्रांची यादी")}</h2></div>
 <div class="checklist-wa"><p><strong>${T("Get the document checklist on WhatsApp.", "कागदपत्रांची यादी WhatsApp वर मिळवा.")}</strong> ${T("The papers you need depend on your case. Message us and we reply with the exact list, so you collect everything once.", "लागणारी कागदपत्रे तुमच्या कामावर अवलंबून असतात. आम्हाला संदेश पाठवा, आम्ही अचूक यादी पाठवतो, म्हणजे तुम्ही सगळे एकदाच जमवू शकता.")}</p><div class="btn-row"><a class="btn btn-wa" href="${waSvc}" ${ext}>${ic("chat")}${T("Get the document checklist on WhatsApp", "कागदपत्रांची यादी WhatsApp वर मिळवा")}</a></div></div>` : `<div class="checklist-head"><h2 id="docs-h">${T("Documents you need", "आवश्यक कागदपत्रे")}</h2><span class="note">${T(`${documents.length} items`, `${documents.length} कागदपत्रे`)}</span></div>
-<div class="progress" data-js hidden aria-hidden="true"><i></i></div>
-<p class="progress-label" data-js hidden aria-live="polite"></p>
-<ul class="docs">${documents.map((d, i) => `<li><label><input type="checkbox" name="d${i}"><span>${esc(d)}</span></label></li>`).join("")}</ul>
-<div class="btn-row no-print" data-js hidden><button class="btn btn-wa btn-sm" type="button" data-share>${ic("share")}${T("Share list on WhatsApp", "यादी WhatsApp वर पाठवा")}</button><button class="btn btn-ghost btn-sm" type="button" data-print>${ic("print")}${T("Print", "प्रिंट करा")}</button><button class="btn btn-ghost btn-sm" type="button" data-reset>${T("Clear ticks", "खुणा काढा")}</button></div>`}
-<p class="note mt-s mb-0">${s.documentsNeedReview && !none ? T("Requirements differ by category and purpose. ", "प्रवर्ग आणि उद्देशानुसार लागणारी कागदपत्रे बदलतात. ") : ""}${T("Rules change from time to time. We confirm the final list for your case before you start collecting papers.", "नियम वेळोवेळी बदलतात. तुम्ही कागद जमवायला सुरुवात करण्यापूर्वी तुमच्या कामासाठीची अंतिम यादी आम्ही निश्चित करून देतो.")}${!none ? T(" Your ticks are saved only on this device.", " तुमच्या खुणा फक्त याच डिव्हाइसवर जतन होतात.") : ""}</p>
-</form>
+<ul class="docs">${documents.map((d) => `<li>${esc(d)}</li>`).join("")}</ul>`}
+<p class="note mt-s mb-0">${s.documentsNeedReview && !none ? T("Requirements differ by category and purpose. ", "प्रवर्ग आणि उद्देशानुसार लागणारी कागदपत्रे बदलतात. ") : ""}${T("Rules change from time to time. We confirm the final list for your case before you start collecting papers.", "नियम वेळोवेळी बदलतात. तुम्ही कागद जमवायला सुरुवात करण्यापूर्वी तुमच्या कामासाठीची अंतिम यादी आम्ही निश्चित करून देतो.")}</p>
+</section>
 <h2>${T("About this service", "या सेवेविषयी")}</h2>
 ${sText(s, "intro").map((p) => `<p>${esc(p)}</p>`).join("")}
 ${sections}
@@ -859,7 +856,7 @@ ${crumbsNav([[HOME, "/"], [T("Privacy policy", "गोपनीयता धो�
 <section class="sec pt-xs"><div class="wrap"><article class="prose maxw">
 ${isMr() ? `<p class="note">हा इंग्रजी धोरणाचा मराठी अनुवाद आहे. दोघांमध्ये फरक आढळल्यास <a href="/privacy-policy" lang="en" hreflang="en-IN">इंग्रजी आवृत्ती</a> ग्राह्य धरली जाईल.</p>` : ""}
 <h2>${T("This website", "ही वेबसाइट")}</h2>
-<p>${T("This website does not use cookies, advertising trackers or analytics that identify you. The enquiry form does not send anything to our server: it opens WhatsApp on your phone with your message filled in, and you choose whether to send it. Document checklist ticks are saved only in your own browser.", "ही वेबसाइट कुकीज, जाहिरातींचे ट्रॅकर किंवा तुमची ओळख पटवणारे ॲनालिटिक्स वापरत नाही. चौकशी फॉर्म आमच्या सर्व्हरला काहीही पाठवत नाही: तो तुमच्या फोनवर तुमचा संदेश भरलेले WhatsApp उघडतो, आणि तो पाठवायचा की नाही हे तुम्ही ठरवता. कागदपत्र यादीतील खुणा फक्त तुमच्या स्वतःच्या ब्राउझरमध्ये जतन होतात.")}</p>
+<p>${T("This website does not use cookies, advertising trackers or analytics that identify you. The enquiry form does not send anything to our server: it opens WhatsApp on your phone with your message filled in, and you choose whether to send it.", "ही वेबसाइट कुकीज, जाहिरातींचे ट्रॅकर किंवा तुमची ओळख पटवणारे ॲनालिटिक्स वापरत नाही. चौकशी फॉर्म आमच्या सर्व्हरला काहीही पाठवत नाही: तो तुमच्या फोनवर तुमचा संदेश भरलेले WhatsApp उघडतो, आणि तो पाठवायचा की नाही हे तुम्ही ठरवता.")}</p>
 <h2>${T("Information you give us", "तुम्ही दिलेली माहिती")}</h2>
 <p>${T("When you contact us or apply for a service, we collect only what the application needs, such as your name, mobile number, address and the documents the government department requires. We use this information only to prepare, file and follow up your application, and to contact you about it.", "तुम्ही आमच्याशी संपर्क साधता किंवा एखाद्या सेवेसाठी अर्ज करता तेव्हा आम्ही फक्त अर्जासाठी आवश्यक तेवढीच माहिती घेतो, जसे तुमचे नाव, मोबाइल क्रमांक, पत्ता आणि सरकारी विभागाला लागणारी कागदपत्रे. ही माहिती आम्ही फक्त तुमचा अर्ज तयार करणे, दाखल करणे, त्याचा पाठपुरावा करणे आणि त्याबाबत तुमच्याशी संपर्क साधणे यासाठीच वापरतो.")}</p>
 <h2>${T("Sharing", "माहिती कोणाला दिली जाते")}</h2>

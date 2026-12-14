@@ -4,6 +4,7 @@
 |---|---|---|
 | 2026-12-10 | Home page direction: **Sunrise Token** (concept 3 of `tulajabhavani_website/concepts/home-arc`). A rising sun whose rays are the 29 services; the selected service pops out as a queue token ("Token 07"). Bold, friendly, energetic; chunky ink outlines, offset shadows, condensed poster type. | Client, via Sagar |
 | 2026-12-10 | Apply the Sunrise look to the **whole site** (all 36 pages), not just the home hero. The current site's content, structure and features stay; its plain government-portal colour scheme is replaced. | Sagar |
+| 2026-12-14 | Service pages: the document checklist (tick boxes, progress bar, Share on WhatsApp, Print, Clear ticks) is replaced by a plain bullet list of the documents, on every service page. | Client, via Sarkar |
 | 2026-12-10 | Phone/WhatsApp is **75064 64355** (from `site.json`). The concept's 98929 20688 is stale. | `site.json`, confirmed 2026-12-05 |
 
 ## Sunrise tokens (from the concept)
