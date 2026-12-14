@@ -174,39 +174,6 @@
     run();
   });
 
-  /* ---------- document checklist ---------- */
-  const list = $("[data-checklist]");
-  if (list && $(".progress i", list)) {
-    const key = "tje-docs-" + list.dataset.slug;
-    const boxes = $$("input[type=checkbox]", list);
-    const bar = $(".progress i", list);
-    const label = $(".progress-label", list);
-    let saved = [];
-    try { saved = JSON.parse(store.get(key) || "[]"); } catch { saved = []; }
-    boxes.forEach((b, i) => { b.checked = saved.includes(i); });
-    const update = () => {
-      const done = boxes.filter((b) => b.checked).length;
-      bar.style.width = (boxes.length ? (done / boxes.length) * 100 : 0) + "%";
-      label.textContent = done === boxes.length
-        ? T("All " + boxes.length + " documents ready. Bring them to the counter.", "सर्व " + boxes.length + " कागदपत्रे तयार. ती घेऊन केंद्रावर या.")
-        : T(done + " of " + boxes.length + " ready", boxes.length + " पैकी " + done + " तयार");
-      store.set(key, JSON.stringify(boxes.map((b, i) => (b.checked ? i : -1)).filter((i) => i >= 0)));
-    };
-    boxes.forEach((b) => b.addEventListener("change", update));
-    update();
-    $$("[data-js]", list).forEach((el) => { el.hidden = false; });
-    const share = $("[data-share]", list);
-    share && share.addEventListener("click", () => {
-      const lines = boxes.map((b) => (b.checked ? "✅ " : "⬜ ") + b.closest("label").textContent.trim());
-      const msg = T(`Documents for ${list.dataset.name}`, `कागदपत्रांची यादी: ${list.dataset.name}`) + `\n\n${lines.join("\n")}\n\n${site.name}, ${site.area} · ${T("Call/WhatsApp", "कॉल/WhatsApp")} ${site.phone}\n${location.href}`;
-      window.open("https://wa.me/?text=" + encodeURIComponent(msg), "_blank", "noopener");
-    });
-    const print = $("[data-print]", list);
-    print && print.addEventListener("click", () => window.print());
-    const reset = $("[data-reset]", list);
-    reset && reset.addEventListener("click", () => { boxes.forEach((b) => { b.checked = false; }); update(); });
-  }
-
   /* ---------- enquiry form → WhatsApp ---------- */
   $$("[data-enquiry]").forEach((form) => {
     const msg = $("[data-form-msg]", form);
