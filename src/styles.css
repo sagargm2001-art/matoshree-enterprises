@@ -394,6 +394,11 @@ address{font-style:normal;line-height:1.6;margin-bottom:16px}
 .ftr>.wrap{padding-top:48px}
 @media (min-width:720px){.ftr{padding-bottom:44px}.ftr .note{padding-right:84px}}
 @media (min-width:1240px){.ftr .note{padding-right:0}}
+/* hidden visit counter: shown under the © line after a double tap on it (src/app.js) */
+.ftr .note[data-visits]{-webkit-tap-highlight-color:transparent}
+.ftr .visits{margin:10px 0 0;font-size:.82rem;color:#dcc9b0;font-variant-numeric:tabular-nums}
+@media (min-width:720px){.ftr .visits{padding-right:84px}}
+@media (min-width:1240px){.ftr .visits{padding-right:0}}
 .ftr-grid{display:grid;gap:30px}
 @media (min-width:880px){.ftr-grid{grid-template-columns:1.3fr 1fr 1fr 1fr}}
 .ftr h2{font-size:1.35rem;margin-bottom:12px;color:var(--marigold)}

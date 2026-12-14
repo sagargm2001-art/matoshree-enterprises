@@ -25,7 +25,7 @@ No framework, no dependencies. `node build.mjs` → `dist/` (36 pages); `node to
 - **Production: Cloudflare Workers, project `matoshree-enterprises`, production branch `sunrise`.** Every push to `sunrise` goes LIVE (build `npm run build` = build + checks, deploy `npx wrangler deploy`, config `wrangler.jsonc`, static assets from `dist/`). Domain: matoshreeenterprises.in (being connected).
 - So: never push to `sunrise` without the owner's go-ahead; work on a feature branch and merge when approved.
 - Preview copy: `.github/workflows/preview-branch.yml` also publishes `sunrise` to `https://sagargm2001-art.github.io/matoshree-enterprises/sunrise/` (noindex).
-- `main` holds the older design + the visit-counter Worker; it is NOT what Cloudflare deploys for this project.
+- `main` holds the older design; it is NOT what Cloudflare deploys for this project. The hidden visit counter (`worker/index.js` + Durable Object in `wrangler.jsonc`) was brought to `sunrise` on 2026-12-14; never edit or remove its `migrations` entry.
 
 ## Screenshots (local)
 `node build.mjs && node serve.mjs 4321 &` then use Python Playwright with `/usr/bin/google-chrome` to capture 360×800, 768×1024 and 1440×900.
