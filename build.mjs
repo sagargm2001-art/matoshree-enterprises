@@ -239,7 +239,7 @@ function page({ path, title, description, body, schema = [], ogType = "website",
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${url}">
-<meta name="theme-color" content="#12306b">${PAGES_URL ? '\n<meta name="robots" content="noindex">' : ""}
+<meta name="theme-color" content="#12306b">${path === "/" && site.businessProfileVerification ? `\n<meta name="business-profile-verification" content="${esc(site.businessProfileVerification)}">` : ""}${PAGES_URL ? '\n<meta name="robots" content="noindex">' : ""}
 <meta property="og:type" content="${ogType}">
 <meta property="og:site_name" content="${esc(site.name)}">
 <meta property="og:title" content="${esc(title)}">
