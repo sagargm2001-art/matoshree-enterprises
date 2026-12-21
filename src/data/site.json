@@ -5,7 +5,7 @@
     "url: matoshreeenterprises.in is a placeholder. Register the domain (or pick another) and set it here; it is used for canonical links, the sitemap and link previews",
     "since: the year the centre opened (not known yet). Leave it null to hide 'since …' everywhere",
     "centreId (Aaple Sarkar centre / CSC VLE ID). The site shows the Maha e-Seva Kendra logo (the Aaple Sarkar part was removed on request, 2026-12-10) and the banners say 'Aple Sarkar Kendra (CSC Center)', so confirm the centre is authorised",
-    "email: a domain email once the domain is registered",
+    "email: set to the Gmail address (2026-12-21); switch to a domain email later if wanted",
     "geo (exact map coordinates of the shop) and googleReviewUrl (Google Business Profile > Ask for reviews)",
     "banners: the Aadhaar banner shows the State Emblem of India on its sample card; ask the designer for a version without it",
     "stats: none yet. Add figures only from the centre's own records (see README)"
@@ -26,7 +26,7 @@
   "taglineSub": "विश्वासार्ह सेवा | तत्पर सेवा | एकाच ठिकाणी अनेक सुविधा",
   "areaLine": "Serving the Parel–Bhoiwada area",
   "areaLineMr": "परळ–भोईवाडा परिसरातील सर्व शासकीय व ऑनलाइन सेवा एकाच ठिकाणी",
-  "email": null,
+  "email": "matoshreeenterprises1393@gmail.com",
   "centreId": null,
   "since": null,
   "address": {
