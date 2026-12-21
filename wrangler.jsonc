@@ -5,7 +5,7 @@
 // directly too (compatibility_date is after 2025-04-01). Only fetch() calls to URLs with no file reach the Worker:
 // that is the hidden visit counter, /api/hit and /api/visits (worker/index.js).
 {
-  "name": "matoshree-enterprises", // must match the Worker's name in the Cloudflare dashboard
+  "name": "matoshree", // must match the Worker's name in the Cloudflare dashboard
   "main": "worker/index.js",
   "compatibility_date": "2026-12-01",
   "assets": {
